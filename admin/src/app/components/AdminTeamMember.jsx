@@ -147,6 +147,8 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
   const [selectedMonthIndex, setSelectedMonthIndex] = useState(11);
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedMonthYear, setSelectedMonthYear] = useState(monthYear || '');
+   const [dashboarHeaderdData, setDashbaordHeaderData] = useState({});
+
 
   const handleMonthSelect = (monthLabel, index) => {
     setSelectedMonth(monthLabel);
@@ -164,9 +166,12 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
         page,
       };
       const response = await fetchAdminDashboardDetails(params);
-
-      if (response?.code === STATUS_CODES.SUCCESS && response.data) {
-        // handle response
+      if (response?.data?.code === STATUS_CODES.SUCCESS && response.data) {
+        const memberData = response?.data?.data?.memberProjectsData;
+         setDashbaordHeaderData(memberData?.headerData);
+        // setDashbaordMemberHeaderData(
+        //   dashboardData?.memberdData || { totalCounts: 0, memberList: [] }
+        // );
       }
     } catch (error) {
       console.error('Error fetching admin dashboard details:', error);

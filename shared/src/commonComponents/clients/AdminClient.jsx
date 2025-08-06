@@ -36,8 +36,6 @@ export default function AdminClient() {
   const isAdmin = userType === PROJECT_TYPES.ADMIN;
   const isTeamMember = userType === PROJECT_TYPES.TEAM_MEMBER;
 
-
-
   const handleOpenDeleteModal = (memberName, clientId) => {
     setDeleteModal({
       isOpen: true,
@@ -110,12 +108,16 @@ export default function AdminClient() {
         setIsLoading(true);
         const response = await getClientLinkCode(clientId);
 
-
         if (response?.code === STATUS_CODES.SUCCESS) {
           const linkCode = response?.data?.clientLinkCode;
 
           if (linkCode) {
-            const url = `http://192.168.1.79:3001/${linkCode}`;
+            // const url = `http://192.168.1.79:3001/${linkCode}`;
+            // window.open(url, '_blank');
+
+            const baseUrl = process.env.NEXT_PUBLIC_CLIENT_SERVER_LINK || '';
+            const url = `${baseUrl}${linkCode}`;
+            console.log("url",url)
             window.open(url, '_blank');
           }
         } else {
