@@ -1,0 +1,179 @@
+'use client';
+import { useRouter } from 'next/navigation';
+import { useCallback, useContext, useEffect, useState } from 'react';
+import {
+  CommonLayout,
+  MatrixCard,
+  MonthDropdown,
+  ProgressBar,
+} from '@in-detail/shared';
+import { UserContext, STATUS_CODES } from '@in-detail/shared';
+import { fetchAdminDashboardList } from '../../../../shared/src/services/APIClient';
+import { getCurrentMonthLabelAndIndex } from '../../../../shared/src/commonFunction/CommonFunction';
+
+export default function Dashboard() {
+  const router = useRouter();
+  const { setIsLoading } = useContext(UserContext);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [dashboarHeaderdData, setDashbaordHeaderData] = useState({});
+  const [dashboardMemberData, setDashbaordMemberHeaderData] = useState({
+    totalCounts: 0,
+    memberList: [],
+  });
+
+  const { label: currentMonthLabel, index: currentMonthIndex } =
+    getCurrentMonthLabelAndIndex();
+
+  const [selectedMonth, setSelectedMonth] = useState(currentMonthLabel);
+  const [selectedMonthYear, setSelectedMonthYear] = useState(currentMonthLabel);
+  const [selectedMonthIndex, setSelectedMonthIndex] =
+    useState(currentMonthIndex);
+
+  const getAdminDashboardList = useCallback(async () => {
+    try {
+      setIsLoading(true);
+      const params = {
+        monthYear: selectedMonthYear,
+        page: currentPage,
+      };
+
+      const response = await fetchAdminDashboardList(params);
+
+      if (response?.data?.code === STATUS_CODES.SUCCESS) {
+        const dashboardData = response.data?.data?.dashboardData;
+
+        setDashbaordHeaderData(dashboardData?.headerData || {});
+        setDashbaordMemberHeaderData(
+          dashboardData?.memberdData || { totalCounts: 0, memberList: [] }
+        );
+
+     
+      } else {
+        setDashbaordHeaderData({});
+        setDashbaordMemberHeaderData({});
+      }
+    } catch (error) {
+      console.error('Error fetching dashboard list:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [selectedMonthYear, currentPage]);
+
+  useEffect(() => {
+    getAdminDashboardList();
+  }, [getAdminDashboardList]);
+
+  // dynamic matrix card data
+  const matrixMetrics = [
+    {
+      title: 'TARGET HOURS',
+      value: dashboarHeaderdData?.tatalTargetHours ?? 0,
+      themeColor: 'orange',
+    },
+    {
+      title: 'LOGGED HOURS',
+      value: dashboarHeaderdData?.tatalLoggedHours ?? 0,
+      themeColor: 'blueShade',
+    },
+    {
+      title: 'BILLABLE HOURS',
+      value: dashboarHeaderdData?.tatalMemberBillableHours ?? 0,
+      themeColor: 'blueShade',
+    },
+    {
+      title: 'UNDER/OVER',
+      value: dashboarHeaderdData?.underOver ?? 0,
+      themeColor: 'blueShade',
+    },
+  ];
+
+  const handleMonthSelect = (monthLabel, index) => {
+    setSelectedMonth(monthLabel);
+    setSelectedMonthIndex(index);
+    setSelectedMonthYear(monthLabel);
+    setCurrentPage(1);
+  };
+
+  return (
+    <CommonLayout>
+      <div className="mx-auto w-full">
+        <div className="flex w-full px-3 sm:px-8 ">
+          <div className="mt-3 w-full  flex justify-between items-center">
+            <div
+              className="sm:text-[28px] text-[20px] text-black !font-helvetica"
+              style={{ fontWeight: 400 }}
+            >
+              {selectedMonth} Team Timesheet
+            </div>
+
+            <MonthDropdown
+              selectedMonth={selectedMonth}
+              onMonthSelect={handleMonthSelect}
+              className="mb-4"
+            />
+          </div>
+        </div>
+
+        <MatrixCard
+          metrics={matrixMetrics}
+          className="px-3 sm:px-6 md:px-8 mt-4"
+        />
+
+        {/* Progress Bar */}
+        <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
+          <ProgressBar
+            totalBillableHours={dashboarHeaderdData?.tatalTargetHours}
+            totalTargetHours={dashboarHeaderdData?.tatalLoggedHours}
+            totalLoggedHours={dashboarHeaderdData?.tatalMemberBillableHours}
+            loggedPercent={dashboarHeaderdData?.underOver}
+            title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
+              dashboarHeaderdData?.TasksCount || 0
+            } Tasks`}
+          />
+        </div>
+
+        {/* for show member data */}
+
+        <div
+          className="text-[25px] text-black !font-helvetica px-3 sm:px-8 mt-5"
+          style={{ fontWeight: 400 }}
+        >
+          Team Members
+        </div>
+        <div className="px-3 sm:px-8 mt-2 space-y-4">
+          {dashboardMemberData?.memberList?.length > 0 ? (
+            dashboardMemberData.memberList.map((member) => {
+              const {
+                _id,
+                firstName,
+                surname,
+                memberTargetHours,
+                memberBillableHours,
+                memberLoggedHours,
+                profileIcon,
+              } = member;
+
+              return (
+                <ProgressBar
+                  key={_id}
+                  totalBillableHours={memberTargetHours}
+                  totalTargetHours={memberLoggedHours}
+                  totalLoggedHours={memberBillableHours}
+                  loggedPercent={memberLoggedHours}
+                  showUser={true}
+                  userName={`${firstName} ${surname}`}
+                  userImage={profileIcon || '/images/default_user.png'}
+                  redirectTo={`/team-members-details/${_id}?monthYear=${selectedMonthYear}&page=${currentPage}`}
+                />
+              );
+            })
+          ) : (
+            <div className="text-gray-500">No team members found.</div>
+          )}
+        </div>
+
+        <div className="w-10 h-10" />
+      </div>
+    </CommonLayout>
+  );
+}

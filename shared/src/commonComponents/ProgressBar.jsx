@@ -1,0 +1,81 @@
+'use client';
+
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
+import React from 'react';
+
+const ProgressBar = ({
+  totalBillableHours = 0,
+  totalLoggedHours = 0,
+  totalTargetHours = 0,
+  loggedPercent = 0,
+  showUser = false,
+  userName = '',
+  userImage = '',
+  redirectTo = '',
+  title = '',
+}) => {
+  const router = useRouter();
+
+  const handleClick = () => {
+    if (redirectTo) {
+      router.push(redirectTo);
+    }
+  };
+
+  return (
+    <div
+      onClick={handleClick}
+      className={`w-full p-3 sm:p-4 rounded-md border border-[#DEDEDE] ${
+        redirectTo ? 'cursor-pointer hover:shadow-md' : ''
+      } transition-all duration-200`}
+      style={{
+        background:
+          'linear-gradient(180deg, rgba(243, 243, 243, 1) 0%, rgba(226, 226, 226, 1) 100%)',
+      }}
+    >
+      {/* Top Row */}
+      <div className="flex flex-col sm:flex-row sm:justify-between text-[12px] sm:text-[13px] text-black font-Figtree font-medium mb-3 gap-2 sm:gap-0">
+        {showUser ? (
+          <div className="flex items-center gap-2">
+            <Image
+              src={userImage}
+              width={30}
+              height={30}
+              alt={userName}
+              className="w-8 h-8 rounded-full object-cover mr-2"
+            />
+            <span className="truncate">{userName}</span>
+          </div>
+        ) : (
+          <span className="text-[13px] font-normal text-[#000000]">
+            {title}
+          </span>
+        )}
+        <span className="text-left sm:text-right text-[11px] sm:text-[13px]">
+          {totalTargetHours} of {totalBillableHours} billable hours completed
+        </span>
+      </div>
+
+      {/* Progress Bar */}
+      <div className="w-full bg-white h-3 sm:h-[13px] rounded-md overflow-hidden">
+        <div
+          className="h-full bg-[#2489B3] rounded-md transition-all duration-500 ease-out"
+          style={{ width: `${loggedPercent}%` }}
+        />
+      </div>
+
+      {/* Bottom Text */}
+      <div className="flex flex-col sm:flex-row sm:justify-between mt-3 text-[12px] sm:text-[13px] font-Figtree font-medium gap-1 sm:gap-0">
+        <span className="text-blueShade">
+          {totalBillableHours} Hours - {loggedPercent}% Complete
+        </span>
+        <span className="text-blueShade text-left sm:text-right">
+          {loggedPercent}% Logged vs Billable
+        </span>
+      </div>
+    </div>
+  );
+};
+
+export default ProgressBar;

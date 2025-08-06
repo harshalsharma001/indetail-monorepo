@@ -1,0 +1,326 @@
+'use client';
+import Image from 'next/image';
+import ContextualPopup from './contextualPopup';
+import { images } from '../utils/Images';
+import { useState } from 'react';
+import AddTaskModal from '../commonModal/AddTaskModal';
+
+export default function ClientCard({ clientName, project, tasks }) {
+  const [showTaskModal, setShowTaskModal] = useState(false);
+  const getRowColor = (status) => {
+    switch (status) {
+      case 'in-progress':
+        return 'bg-white';
+      case 'pending':
+        return 'bg-white';
+      case 'completed':
+        return 'bg-yellow';
+      case 'closed':
+        return 'bg-white';
+      default:
+        return 'bg-white';
+    }
+  };
+  const renderStatusContent = (status, content) => {
+    switch (status.toLowerCase()) {
+      case 'pending':
+        return (
+          <ContextualPopup
+            triggerIcon={
+              <div className="bg-[#E0F2F9] rounded-full">
+                <Image
+                  src={images.iconPending}
+                  alt="Pending"
+                  width={24}
+                  height={24}
+                  className="p-1"
+                />
+              </div>
+            }
+            options={[
+              {
+                label: 'Log Time',
+                icon: (
+                  <Image
+                    src={images.iconInprogress}
+                    alt="Log Time"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                onClick: () => console.log('Log Time clicked'),
+              },
+              {
+                label: 'Edit Task',
+                icon: (
+                  <Image
+                    src={images.iconAddTask}
+                    alt="Edit Task"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                onClick: () => console.log('Edit clicked'),
+              },
+              {
+                label: 'Complete',
+                icon: (
+                  <Image
+                    src={images.iconAddProject}
+                    alt="Complete"
+                    width={16}
+                    height={16}
+                  />
+                ),
+              },
+              {
+                label: 'Delete Task',
+                icon: (
+                  <Image
+                    src={images.iconDelete}
+                    alt="Delete Task"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                onClick: () => console.log('Delete clicked'),
+              },
+            ]}
+          />
+        );
+      case 'in-progress':
+        return (
+          <div className="bg-[#E2E2E2] rounded-full">
+            <Image
+              src={images.iconInprogress}
+              alt="In Progress"
+              width={24}
+              height={24}
+              className="p-1"
+            />
+          </div>
+        );
+      case 'closed':
+        return (
+          <ContextualPopup
+            triggerIcon={
+              <div className="bg-[#CFDEE5] rounded-full">
+                <Image
+                  src={images.iconClosed}
+                  alt="Closed"
+                  width={24}
+                  height={24}
+                  className="p-1"
+                />
+              </div>
+            }
+            options={[
+              {
+                label: 'Closed',
+                icon: (
+                  <Image
+                    src={images.iconDelete}
+                    alt="Closed"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                onClick: () => console.log('Closed'),
+              },
+            ]}
+          />
+        );
+      case 'completed':
+        return <span className="text-[12px] font-medium">22 Nov 2025</span>;
+      default:
+        return <span className="text-[12px]">{status}</span>;
+    }
+  };
+
+  return (
+    <div>
+      <div className="mb-6 overflow-x-auto">
+        <h2 className="sm:text-[24px] text-[20px] text-blackShade font-[400] font-helvetica">
+          {clientName}
+        </h2>
+
+        <div className="flex flex-wrap overflow-x-auto sm:w-full justify-between bg-bluePrimary px-2 py-2 mt-2">
+          <div className="flex flex-wrap gap-3 items-center text-white text-[14px] font-Figtree">
+            <span className="font-bold">{project}</span>
+            <div className="flex gap-3 font-normal">
+              <span className="text-[12px] bg-[#269CCD] rounded-[3px] py-[3px] px-1">
+                PR00032
+              </span>
+              <span className="text-[12px] bg-[#F39200] rounded-[3px] py-[3px] px-1">
+                CE00032
+              </span>
+              <span className="text-[12px] bg-[#8DA411] rounded-[3px] py-[3px] px-1">
+                IN00032
+              </span>
+            </div>
+          </div>
+          <ContextualPopup
+            triggerIcon={
+              <Image
+                src={images.iconMenuWhite}
+                alt="menu_Icon"
+                width={24}
+                height={24}
+                className="ml-1"
+              />
+            }
+            options={[
+              {
+                label: 'Add Task',
+                icon: (
+                  <Image
+                    src={images.iconAddTask}
+                    alt="Add Task"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                onClick: () => setShowTaskModal(true),
+              },
+              {
+                label: 'Add Project',
+                icon: (
+                  <Image
+                    src={images.iconAddProject}
+                    alt="Add Project"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                onClick: () => setShowProjectModal(true),
+              },
+              {
+                label: 'Add Client',
+                icon: (
+                  <Image
+                    src={images.iconDelete}
+                    alt="Add Client"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                onClick: () => setShowClientModal(true),
+              },
+            ]}
+          />
+          {showTaskModal && (
+            <AddTaskModal onClose={() => setShowTaskModal(false)} />
+          )}
+        </div>
+
+        {/* Table */}
+        <div className="w-full overflow-x-auto">
+          <table className="w-full min-w-[600px] text-[9px] font-Figtree border border-gray-300">
+            <thead className="sticky top-0 text-black font-medium bg-[#C5C5C5]">
+              <tr className="border-b border-gray-300">
+                <th className="text-start min-w-1/2 pl-4 p-1">TASK</th>
+                <th className="text-center">STATUS</th>
+                <th className="text-center">LOGGED</th>
+                <th className="text-center">BILLABLE</th>
+                <th className="text-center">VARIANCE</th>
+                <th className="text-center">TM</th>
+                <th className="text-center">INVOICE</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tasks.map((task, index) => (
+                <tr
+                  key={index}
+                  className={`${getRowColor(
+                    task.status
+                  )} text-black font-Figtree transition-all duration-200 border-b border-gray-300`}
+                >
+                  <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                    {task.task}
+                  </td>
+                  <td className="px-4 py-2 text-center">
+                    <div className="flex justify-center items-center">
+                      {renderStatusContent(task.status)}
+                    </div>
+                  </td>
+                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                    {task.logged}
+                  </td>
+                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                    {task.billable}
+                  </td>
+                  {task.status === 'completed' ? (
+                    <>
+                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+                        {task.variance || 'N/A'}
+                      </td>
+                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+                        {task.tm || 'N/A'}
+                      </td>
+                      <td
+                        colSpan={2}
+                        className="px-4 py-2 text-[12px] font-bold  bg-yellow"
+                      >
+                        <div className="flex justify-between items-center">
+                          <ContextualPopup
+                            triggerIcon={
+                              <Image
+                                src={images.iconMenuBlack}
+                                alt="menu icon black"
+                                width={24}
+                                height={24}
+                                className="ml-4"
+                              />
+                            }
+                            options={[
+                              {
+                                label: 'Edit Log',
+                                icon: (
+                                  <Image
+                                    src={images.iconAddTask}
+                                    alt="edit icon"
+                                    width={14}
+                                    height={14}
+                                  />
+                                ),
+                                onClick: () => console.log('Edit clicked'),
+                              },
+                              {
+                                label: 'Delete Log',
+                                icon: (
+                                  <Image
+                                    src={images.iconDelete}
+                                    alt="delete icon"
+                                    width={14}
+                                    height={14}
+                                  />
+                                ),
+                                onClick: () => console.log('Delete clicked'),
+                              },
+                            ]}
+                          />
+                        </div>
+                      </td>
+                    </>
+                  ) : (
+                    <>
+                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+                        {task.variance}
+                      </td>
+                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+                        {task.tm || 'N/A'}
+                      </td>
+                      <td className="text-center px-4 py-2 text-[12px] font-medium">
+                        {task.invoice}
+                      </td>
+                    </>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}

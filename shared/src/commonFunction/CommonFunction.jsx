@@ -1,0 +1,54 @@
+"use client";
+import React from "react";
+
+import { v4 as uuidv4 } from "uuid";
+
+
+export const getDeviceIdKey = () => {
+  if (typeof window === 'undefined') return null;
+
+  // Determine based on current hostname or a global flag
+  if (window.location.hostname.includes('admin')) {
+    return process.env.NEXT_PUBLIC_DEVICE_ID_KEY_ADMIN;
+  } else {
+    return process.env.NEXT_PUBLIC_DEVICE_ID_KEY_MEMBER;
+  }
+};
+
+
+
+export function getDeviceToken() {
+  if (typeof window === "undefined") {
+    return uuidv4(); 
+  }
+
+  let deviceToken = localStorage.getItem(process.env.NEXT_PUBLIC_DEVICE_TOKEN);
+  if (!deviceToken) {
+    deviceToken = (crypto.randomUUID && crypto.randomUUID()) || uuidv4();
+    localStorage.setItem(process.env.NEXT_PUBLIC_DEVICE_TOKEN, deviceToken);
+  }
+  return deviceToken;
+}
+
+export const validationFieldMsg = (msg, theme = "dark") => {
+  const textColor = theme === "light" ? "text-red-500" : "text-validation-red";
+  return <p className={`${textColor} font-sans text-[12px] mt-1`}>{msg}</p>;
+};
+
+// utils/dateUtils.js
+
+export const getCurrentMonthLabelAndIndex = () => {
+  const date = new Date();
+  const monthIndex = date.getMonth(); // 0 = Jan, 11 = Dec
+  const year = date.getFullYear();
+
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+
+  const label = `${monthNames[monthIndex]} ${year}`;
+  return { label, index: monthIndex };
+};
+
+

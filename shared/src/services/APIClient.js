@@ -1,0 +1,350 @@
+import { PROJECT_TYPES } from '../utils/Constant';
+import {
+  ADD_UPDATE_COLOR,
+  ADD_UPDATE_HOURLY_RATE,
+  FETCH_SETTING,
+  ADMIN_USER_LOGIN,
+  ADMIN_CLIENT_LIST,
+  ADMIN_ADD_CLIENT,
+  ADMIN_UPDATE_CLIENT,
+  ADMIN_DELETE_CLIENT,
+  ADMIN_CLIENT_DETAILS,
+  ADMIN_PROJECT_LIST,
+  ADMIN_ADD_PROJECT,
+  DELETE_MEMBER,
+  FETCH_MEMBERS_LIST,
+  ADD_MEMBER,
+  FETCH_MEMBER_DETAILS,
+  UPDATE_MEMBER_DETAILS,
+  SETTINGS_APPROVAL_TYPE,
+  SETTINGS_SAVE_COLORS,
+  MEMBER_USER_LOGIN,
+  UPDATE_MEMBER_PROFILE,
+  FETCH_MEMBER_PROFILE,
+  MEMBER_LOGOUT,
+  ADMIN_LOGOUT,
+  ADMIN_GENERATE_CLIENT_LINK_CODE,
+  FETCH_MEMBER_CLIENT_LIST,
+  CLIENT_PROJECTS,
+  ADMIN_DASHBOARD_LIST,
+  ADMIN_DASHBOARD_MEMBER_DETAILS,
+} from './APIEndPoints';
+import {
+  deleteMethod,
+  getMethod,
+  patchMethod,
+  postMethod,
+  putMethod,
+} from './APIInstance';
+
+//API:Admin Login
+export const adminLogin = async (data) => {
+  try {
+    const response = await postMethod(ADMIN_USER_LOGIN, data);
+    return response;
+  } catch (error) {}
+};
+
+export const adminLogout = async () => {
+  try {
+    const response = await getMethod(ADMIN_LOGOUT);
+
+    return response;
+  } catch (error) {}
+};
+
+export const fetchSettings = async () => {
+  try {
+    const response = await getMethod(FETCH_SETTING);
+    return response;
+  } catch (error) {}
+};
+
+export const addUpdateColor = async () => {
+  try {
+    const response = await postMethod(ADD_UPDATE_COLOR);
+    return response;
+  } catch (error) {}
+};
+
+export const addUpdateHourlyRate = async (data) => {
+  try {
+    const response = await postMethod(ADD_UPDATE_HOURLY_RATE, data);
+    return response;
+  } catch (error) {}
+};
+
+//admin client module api
+export const addApprovalType = async (data) => {
+  try {
+    const response = await postMethod(SETTINGS_APPROVAL_TYPE, data);
+    return response;
+  } catch (error) {}
+};
+
+export const updateApprovalType = async (data, id) => {
+  try {
+    const response = await putMethod(`${SETTINGS_APPROVAL_TYPE}/${id}`, data);
+
+    return response;
+  } catch (error) {}
+};
+
+export const deleteApprovalType = async (id) => {
+  try {
+    const response = await deleteMethod(`${SETTINGS_APPROVAL_TYPE}/${id}`);
+    return response;
+  } catch (error) {}
+};
+
+export const saveColors = async (data) => {
+  try {
+    const response = await putMethod(SETTINGS_SAVE_COLORS, data);
+    return response;
+  } catch (error) {}
+};
+
+// fetch admin client list api
+
+export const fetchClientList = async (params = {}) => {
+  try {
+    const response = await getMethod(ADMIN_CLIENT_LIST, params);
+    return response?.data || [];
+  } catch (error) {
+    console.error('Error fetching client list:', error);
+    return [];
+  }
+};
+
+export const fetchClientDetails = async (clientId) => {
+  try {
+    const response = await getMethod(`${ADMIN_CLIENT_DETAILS}/${clientId}`);
+    return response?.data || null;
+  } catch (error) {
+    console.error('Error fetching client details:', error);
+    return null;
+  }
+};
+
+export const adminAddClient = async (data) => {
+  try {
+    const response = await postMethod(ADMIN_ADD_CLIENT, data);
+    return response;
+  } catch (error) {}
+};
+
+export const adminUpdateClient = async (id, data) => {
+  try {
+    const response = await putMethod(`${ADMIN_UPDATE_CLIENT}/${id}`, data);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const deleteAdminClient = async (id, formData) => {
+  try {
+    const response = await deleteMethod(
+      `${ADMIN_DELETE_CLIENT}/${id}`,
+      formData
+    );
+    return response;
+  } catch (error) {
+    console.error('Delete API error:', error);
+  }
+};
+
+export const fetchMembersList = async (params = {}) => {
+  try {
+    const response = await getMethod(FETCH_MEMBERS_LIST, params);
+    return response?.data || [];
+  } catch (error) {
+    console.error('Error fetching members list:', error);
+    return [];
+  }
+};
+
+export const addMember = async (data) => {
+  try {
+    const response = await postMethod(ADD_MEMBER, data);
+    return response;
+  } catch (error) {
+    console.error('Error in addMember:', error);
+    throw error;
+  }
+};
+
+//admin project module api
+export const fetchProjectList = async (data) => {
+  try {
+    const response = await getMethod(ADMIN_PROJECT_LIST, data);
+    return response?.data || [];
+  } catch (error) {
+    console.error('Error fetching client list:', error);
+    return [];
+  }
+};
+
+export const fetchProjectDetails = async (id) => {
+  try {
+    const response = await getMethod(`${ADMIN_PROJECT_LIST}/${id}`);
+    return response?.data || [];
+  } catch (error) {
+    return [];
+  }
+};
+
+export const adminAddProject = async (data) => {
+  try {
+    const response = await postMethod(ADMIN_ADD_PROJECT, data);
+    return response;
+  } catch (error) {}
+};
+
+export const getClientLinkCode = async (clientId) => {
+  try {
+    const response = await patchMethod(
+      `${ADMIN_GENERATE_CLIENT_LINK_CODE}/${clientId}/clientLinkCode`
+    );
+    return response;
+  } catch (error) {
+    console.error('Error fetching client details:', error);
+    return null;
+  }
+};
+
+export const fetchAdminDashboardList = async (params) => {
+  try {
+    const response = await getMethod(ADMIN_DASHBOARD_LIST, params);
+    return response;
+  } catch (error) {
+    console.error('Error fetching admin dashboard list:', error);
+    throw error;
+  }
+};
+
+export const fetchAdminDashboardDetails = async (params) => {
+ 
+
+  try {
+   
+
+    const url = `/admin/profile/member/${params?.memberId}?monthYear=${params?.monthYear}&page=${params?.page}`;
+
+    const response = await getMethod(url);
+    return response;
+  } catch (error) {
+    console.error('Error fetching admin dashboard list:', error);
+    throw error;
+  }
+};
+
+export const updateProjectDetails = async (id, data) => {
+  try {
+    const response = await putMethod(`${ADMIN_PROJECT_LIST}/${id}`, data);
+    return response;
+  } catch (error) {
+    return [];
+  }
+};
+
+export const deleteProject = async (id) => {
+  try {
+    const response = await deleteMethod(`${ADMIN_PROJECT_LIST}/${id}`);
+    return response;
+  } catch (error) {
+    return [];
+  }
+};
+
+export const deleteHourlyRate = async (id) => {
+  try {
+    const response = await deleteMethod(`${ADD_UPDATE_HOURLY_RATE}/${id}`);
+    return response;
+  } catch (error) {}
+};
+
+export const deleteAdminProject = async (id, formData) => {
+  try {
+    const response = await deleteMethod(
+      `${ADMIN_DELETE_CLIENT}/${id}`,
+      formData
+    );
+    return response;
+  } catch (error) {
+    console.error('Delete API error:', error);
+  }
+};
+
+export const deleteMember = async (id) => {
+  try {
+    const response = await deleteMethod(`${DELETE_MEMBER}/${id}`);
+    return response;
+  } catch (error) {}
+};
+export const fetchMemberDetails = async (id) => {
+  try {
+    const response = await getMethod(`${FETCH_MEMBER_DETAILS}/${id}`);
+    return response;
+  } catch (error) {}
+};
+export const updateMemberDetails = async (id, data) => {
+  try {
+    const response = await putMethod(`${UPDATE_MEMBER_DETAILS}/${id}`, data);
+    return response;
+  } catch (error) {
+    console.error('Update failed:', error);
+  }
+};
+
+export const memberLogin = async (data) => {
+  try {
+    const response = await postMethod(MEMBER_USER_LOGIN, data);
+    return response;
+  } catch (error) {}
+};
+
+export const memberLogout = async () => {
+  try {
+    const response = await getMethod(MEMBER_LOGOUT);
+
+    return response;
+  } catch (error) {}
+};
+
+export const fetchMemberProfile = async () => {
+  try {
+    const response = await getMethod(FETCH_MEMBER_PROFILE);
+    return response;
+  } catch (error) {}
+};
+
+export const updateMemberProfile = async (data) => {
+  try {
+    const response = await putMethod(UPDATE_MEMBER_PROFILE, data);
+    return response;
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const fetchMemberClientList = async (params = {}) => {
+  try {
+    const response = await getMethod(FETCH_MEMBER_CLIENT_LIST, params);
+    return response?.data || [];
+  } catch (error) {
+    console.error('Error fetching client list:', error);
+    return [];
+  }
+};
+
+// client
+export const fetchClientProjects = async (clientLinkCode) => {
+  try {
+    const response = await getMethod(`${CLIENT_PROJECTS}/${clientLinkCode}`);
+    return response?.data || null;
+  } catch (error) {
+    console.error('Error fetching client details:', error);
+    return null;
+  }
+};
