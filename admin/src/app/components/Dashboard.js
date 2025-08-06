@@ -21,6 +21,7 @@ export default function Dashboard() {
     memberList: [],
   });
 
+
   const { label: currentMonthLabel, index: currentMonthIndex } =
     getCurrentMonthLabelAndIndex();
 
@@ -36,18 +37,13 @@ export default function Dashboard() {
         monthYear: selectedMonthYear,
         page: currentPage,
       };
-
       const response = await fetchAdminDashboardList(params);
-
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         const dashboardData = response.data?.data?.dashboardData;
-
         setDashbaordHeaderData(dashboardData?.headerData || {});
         setDashbaordMemberHeaderData(
           dashboardData?.memberdData || { totalCounts: 0, memberList: [] }
         );
-
-     
       } else {
         setDashbaordHeaderData({});
         setDashbaordMemberHeaderData({});
@@ -67,17 +63,17 @@ export default function Dashboard() {
   const matrixMetrics = [
     {
       title: 'TARGET HOURS',
-      value: dashboarHeaderdData?.tatalTargetHours ?? 0,
+      value: dashboarHeaderdData?.totalTargetHours ?? 0,
       themeColor: 'orange',
     },
     {
       title: 'LOGGED HOURS',
-      value: dashboarHeaderdData?.tatalLoggedHours ?? 0,
+      value: dashboarHeaderdData?.totalLoggedHours ?? 0,
       themeColor: 'blueShade',
     },
     {
       title: 'BILLABLE HOURS',
-      value: dashboarHeaderdData?.tatalMemberBillableHours ?? 0,
+      value: dashboarHeaderdData?.totalMemberBillableHours ?? 0,
       themeColor: 'blueShade',
     },
     {
@@ -121,7 +117,7 @@ export default function Dashboard() {
 
         {/* Progress Bar */}
         <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
-          <ProgressBar
+          {/* <ProgressBar
             totalBillableHours={dashboarHeaderdData?.tatalTargetHours}
             totalTargetHours={dashboarHeaderdData?.tatalLoggedHours}
             totalLoggedHours={dashboarHeaderdData?.tatalMemberBillableHours}
@@ -129,11 +125,23 @@ export default function Dashboard() {
             title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
               dashboarHeaderdData?.TasksCount || 0
             } Tasks`}
+          /> */}
+
+          <ProgressBar
+            totalTargetHours={dashboarHeaderdData?.totalTargetHours}
+            totalMemberBillableHours={
+              dashboarHeaderdData?.totalMemberBillableHours
+            }
+            billableHoursPercentage={
+              dashboarHeaderdData?.billableHoursPercentage
+            }
+            title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
+              dashboarHeaderdData?.TasksCount || 0
+            } Tasks`}
           />
         </div>
 
         {/* for show member data */}
-
         <div
           className="text-[25px] text-black !font-helvetica px-3 sm:px-8 mt-5"
           style={{ fontWeight: 400 }}
@@ -151,15 +159,17 @@ export default function Dashboard() {
                 memberBillableHours,
                 memberLoggedHours,
                 profileIcon,
+                taskBillableHours,
               } = member;
 
               return (
                 <ProgressBar
                   key={_id}
-                  totalBillableHours={memberTargetHours}
-                  totalTargetHours={memberLoggedHours}
-                  totalLoggedHours={memberBillableHours}
-                  loggedPercent={memberLoggedHours}
+                  totalTargetHours={memberTargetHours}
+                  billableHoursPercentage={memberBillableHours}
+                  // totalBillableHours={memberTargetHours}
+                  // totalLoggedHours={memberBillableHours}
+                  // loggedPercent={memberLoggedHours}
                   showUser={true}
                   userName={`${firstName} ${surname}`}
                   userImage={profileIcon || '/images/default_user.png'}
