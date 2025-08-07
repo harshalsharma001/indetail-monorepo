@@ -14,6 +14,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useContext, useEffect, useState } from 'react';
 import { fetchAdminDashboardDetails } from '../../../../shared/src/services/APIClient';
 
+
 const clients = [
   {
     clientName: 'Another Client',
@@ -150,7 +151,8 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
   const [dashboarHeaderdData, setDashbaordHeaderData] = useState({});
   const [dashboardMemberData, setDashbaordMemberData] = useState({});
 
-  console.log('dashboardMemberData', dashboardMemberData);
+
+
 
   const handleMonthSelect = (monthLabel, index) => {
     setSelectedMonth(monthLabel);
@@ -172,6 +174,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
         const memberData = response?.data?.data?.memberProjectsData;
         setDashbaordHeaderData(memberData?.headerData);
         setDashbaordMemberData(memberData?.timeSheetData);
+     
       }
     } catch (error) {
       console.error('Error fetching admin dashboard details:', error);
@@ -289,6 +292,11 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
                     projectNumber={project.projectNumber}
                     estimate={project.estimate}
                     invoice={project.invoice}
+                    approvalTypeId={project.approvalTypeId}
+                     projectId={project.projectId}
+                    teamMembers={project.teamMembers}
+                     refreshDashboard={getAdminDashboardDetails} 
+                    
                   />
                 ))
               )
@@ -296,7 +304,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
               <p className="text-center text-gray-500 text-sm py-6">
                 NO PROJECT FOUND
               </p>
-            )}
+            )} 
           </div>
         </div>
       </CommonLayout>

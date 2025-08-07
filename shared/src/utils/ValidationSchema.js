@@ -1,128 +1,203 @@
 export const sanitizeHtmlTags = () => ({
   validate: (value) =>
-    !/<(\/)?[a-z][\s\S]*>/i.test(value) || "HTML tags are not allowed.",
+    !/<(\/)?[a-z][\s\S]*>/i.test(value) || 'HTML tags are not allowed.',
 });
 
 export const cleanInputSpaces = (e) => {
   let value = e.target.value;
 
   // Remove leading spaces
-  value = value.replace(/^\s+/, "");
+  value = value.replace(/^\s+/, '');
 
   // Replace multiple consecutive spaces with a single space
-  value = value.replace(/\s{2,}/g, " ");
+  value = value.replace(/\s{2,}/g, ' ');
 
   e.target.value = value;
 };
 
 export const ValidationSchema = {
-   emailaddress: {
-    required: "Email is required",
+  emailaddress: {
+    required: 'Email is required',
     minLength: {
       value: 5,
-      message: "Email must be at least 5 character",
+      message: 'Email must be at least 5 character',
     },
     maxLength: {
       value: 150,
-      message: "Email must not exceed 150 characters",
+      message: 'Email must not exceed 150 characters',
     },
     pattern: {
       value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-      message: "Invalid email address",
+      message: 'Invalid email address',
     },
   },
   password: {
-    required: "Password is required",
+    required: 'Password is required',
     minLength: {
       value: 6,
-      message: "Password must be at least 6 characters",
-    },
-     maxLength: {
-      value: 50,
-      message: "Password must not exceed 12 characters",
-    },
-    pattern: {
-    value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9])(?!.*\s).*$/,
-    message:
-      "Password must contain at least one uppercase, lowercase, number, and a special character.",
-  },
-  },
-  firstName: {
-    required: "First name is required",
-    minLength: {
-      value: 1,
-      message: "First name must be at least 1 character",
+      message: 'Password must be at least 6 characters',
     },
     maxLength: {
       value: 50,
-      message: "First name must not exceed 50 characters",
+      message: 'Password must not exceed 12 characters',
+    },
+    pattern: {
+      value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9])(?!.*\s).*$/,
+      message:
+        'Password must contain at least one uppercase, lowercase, number, and a special character.',
+    },
+  },
+  firstName: {
+    required: 'First name is required',
+    minLength: {
+      value: 1,
+      message: 'First name must be at least 1 character',
+    },
+    maxLength: {
+      value: 50,
+      message: 'First name must not exceed 50 characters',
     },
     pattern: {
       value: /^[a-zA-Z\s]+$/,
-      message: "First name can only contain letters and spaces",
+      message: 'First name can only contain letters and spaces',
     },
   },
   surname: {
-    required: "Surname is required",
+    required: 'Surname is required',
     minLength: {
       value: 1,
-      message: "Surname must be at least 1 character",
+      message: 'Surname must be at least 1 character',
     },
     maxLength: {
       value: 50,
-      message: "Surname must not exceed 50 characters",
+      message: 'Surname must not exceed 50 characters',
     },
     pattern: {
       value: /^[a-zA-Z\s]+$/,
-      message: "Surname can only contain letters and spaces",
+      message: 'Surname can only contain letters and spaces',
     },
   },
 
   timeSheetInitials: {
-  required: "Timesheet initials are required",
-  maxLength: {
-    value: 10,
-    message: "Timesheet initials may have a maximum of 10 characters.",
-  }, 
-},
+    required: 'Timesheet initials are required',
+    maxLength: {
+      value: 10,
+      message: 'Timesheet initials may have a maximum of 10 characters.',
+    },
+  },
 
   hourlyRate: {
-    required: "Hourly rate is required",
+    required: 'Hourly rate is required',
     pattern: {
       value: /^\d+(\.\d{1,2})?$/,
-      message: "Please enter a valid hourly rate (e.g., 500 or 500.50)",
+      message: 'Please enter a valid hourly rate (e.g., 500 or 500.50)',
     },
     min: {
       value: 0,
-      message: "Hourly rate must be a positive number",
+      message: 'Hourly rate must be a positive number',
     },
   },
   targetHours: {
-    required: "Target hours is required",
+    required: 'Target hours is required',
     pattern: {
       value: /^\d+$/,
-      message: "Please enter a valid number for target hours",
+      message: 'Please enter a valid number for target hours',
     },
     min: {
       value: 0,
-      message: "Target hours must be a positive number",
+      message: 'Target hours must be a positive number',
     },
   },
 
-
   clientName: {
-    required: "Client name is required",
+    required: 'Client name is required',
     minLength: {
       value: 3,
-      message: "Client name must be at least 3 characters",
+      message: 'Client name must be at least 3 characters',
     },
     maxLength: {
       value: 20,
-      message: "Client name must not exceed 20 characters",
+      message: 'Client name must not exceed 20 characters',
     },
     pattern: {
       value: /^[a-zA-Z\s]+$/,
-      message: "Client name can only contain letters and spaces",
+      message: 'Client name can only contain letters and spaces',
     },
+  },
+  description: {
+    required: 'Description is required',
+    minLength: {
+      value: 1,
+      message: 'Description must be at least 1 characters',
+    },
+    maxLength: {
+      value: 1000,
+      message: 'Description must not exceed 1000 characters',
+    },
+    ...sanitizeHtmlTags(),
+  },
+
+  billableHours: {
+    required: 'Billable hours is required',
+    pattern: {
+      value: /^\d+(\.\d{1,2})?$/,
+      message: 'Enter a valid number (e.g., 4 or 4.5)',
+    },
+    min: {
+      value: 1,
+      message: 'Billable hours must be a positive number',
+    },
+    max: {
+      value: 150,
+      message: 'Billable hours can not be more than 150',
+    },
+  },
+
+  assignTo: {
+    required: 'Assignee is required',
+    pattern: {
+      value: /^[a-zA-Z\s]+$/,
+      message: 'Name can only contain letters and spaces',
+    },
+    minLength: {
+      value: 2,
+      message: 'Name must be at least 2 characters',
+    },
+    maxLength: {
+      value: 50,
+      message: 'Name must not exceed 50 characters',
+    },
+  },
+  approval: {
+    required: 'Approval is required',
+    min: {
+      value: 0,
+      message: 'Approval must be a positive number',
+    },
+  },
+
+  estimate: {
+    required: 'Estimate is required',
+    validate: (value) =>
+      /^\d{5}$/.test(value) || 'Estimate must be a 5-digit number',
+  },
+  invoice: {
+    required: 'Invoice is required',
+    validate: (value) =>
+      /^\d{5}$/.test(value) || 'Invoice must be a 5-digit number',
+  },
+
+  loggedHours: {
+    required: 'Logged hours are required',
+    pattern: {
+      value: /^\d+$/,
+      message: 'Please select valid logged hours',
+    },
+  },
+
+  date: {
+    required: 'Date is required',
+    validate: (value) =>
+      !value || isNaN(new Date(value).getTime()) ? 'Invalid date format' : true,
   },
 };
