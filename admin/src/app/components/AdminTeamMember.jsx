@@ -197,7 +197,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
   const matrixMetrics = [
     {
       title: 'TARGET HOURS',
-      value: dashboarHeaderdData?.tatalTargetHours ?? 0,
+      value: dashboarHeaderdData?.totalTargetHours ?? 0,
       themeColor: 'orange',
     },
     {
@@ -255,7 +255,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
 
           <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
             <ProgressBar
-              totalTargetHours={dashboarHeaderdData?.tatalTargetHours}
+              totalTargetHours={dashboarHeaderdData?.totalTargetHours}
               totalMemberBillableHours={
                 dashboarHeaderdData?.totalMemberBillableHours
               }
@@ -279,14 +279,19 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
             ))} */}
 
             {dashboardMemberData?.projectsList?.length > 0 ? (
-              dashboardMemberData?.projectsList.map((client, index) => (
-                <ClientCard
-                  key={index}
-                  clientName={client.clientName}
-                  project={client.project}
-                  tasks={client.tasks}
-                />
-              ))
+              dashboardMemberData?.projectsList.map((client, clientIndex) =>
+                client.projects.map((project, projectIndex) => (
+                  <ClientCard
+                    key={`${clientIndex}-${projectIndex}`}
+                    clientName={client.clientName}
+                    project={project.projectTitle}
+                    tasks={project.tasks}
+                    projectNumber={project.projectNumber}
+                    estimate={project.estimate}
+                    invoice={project.invoice}
+                  />
+                ))
+              )
             ) : (
               <p className="text-center text-gray-500 text-sm py-6">
                 NO PROJECT FOUND

@@ -6,8 +6,8 @@ import React from 'react';
 
 const ProgressBar = ({
   billableHoursPercentage = 0,
-  totalMemberBillableHours= 0,
   totalTargetHours = 0,
+  loggedHoursPercentage=0,
   showUser = false,
   userName = '',
   userImage = '',
@@ -52,7 +52,7 @@ const ProgressBar = ({
           </span>
         )}
         <span className="text-left sm:text-right text-[11px] sm:text-[13px]">
-          {totalTargetHours} of {totalMemberBillableHours} billable hours completed
+          {totalTargetHours} of {billableHoursPercentage} billable hours completed
         </span>
       </div>
 
@@ -70,7 +70,7 @@ const ProgressBar = ({
           {totalTargetHours} Hours - {billableHoursPercentage}% Complete
         </span>
         <span className="text-blueShade text-left sm:text-right">
-          {billableHoursPercentage}% Logged vs Billable
+          {loggedHoursPercentage}% Logged vs Billable
         </span>
       </div>
     </div>
