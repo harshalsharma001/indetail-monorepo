@@ -4,6 +4,7 @@ import ContextualPopup from './contextualPopup';
 import { images } from '../utils/Images';
 import { useState } from 'react';
 import AddTaskModal from '../commonModal/AddTaskModal';
+import AddLogModal from '../commonModal/AddLogModal';
 
 export default function ClientCard({
   clientName,
@@ -12,9 +13,15 @@ export default function ClientCard({
   projectNumber,
   estimate,
   invoice,
+  teamMembers,
+  projectId,
+  approvalTypeId,
+  refreshDashboard,
 }) {
   const [showTaskModal, setShowTaskModal] = useState(false);
-    const [showLogModal, setShowLogModal] = useState(false);
+  const [showLogModal, setShowLogModal] = useState(false);
+
+
   const getRowColor = (status) => {
     switch (status) {
       case 'in-progress':
@@ -30,10 +37,8 @@ export default function ClientCard({
     }
   };
 
-  console.log('projectproject+++', project);
-
   const renderStatusContent = (status, content) => {
-    switch (status.toLowerCase()) {
+    switch (status?.toLowerCase()) {
       case 'pending':
         return (
           <ContextualPopup
@@ -59,7 +64,7 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
-                 onClick: () => setShowLogModal(true),
+                onClick: () => setShowLogModal(true),
               },
               {
                 label: 'Edit Task',
@@ -225,9 +230,18 @@ export default function ClientCard({
               },
             ]}
           />
-           {showTaskModal && (
-            <AddTaskModal onClose={() => setShowTaskModal(false)} />
+          {showTaskModal && (
+            <AddTaskModal
+              onClose={() => setShowTaskModal(false)}
+              teamMembers={teamMembers}
+              projectId={projectId}
+              estimate={estimate}
+              invoice={invoice}
+              approvalTypeId={approvalTypeId}
+              onSuccess={refreshDashboard}
+            />
           )}
+
           {showLogModal && (
             <AddLogModal onClose={() => setShowLogModal(false)} />
           )}

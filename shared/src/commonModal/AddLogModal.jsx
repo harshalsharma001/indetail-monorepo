@@ -1,3 +1,5 @@
+'use client'
+
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { images } from '../utils/Images';
 import Image from 'next/image';
@@ -32,6 +34,12 @@ const AddLogModal = ({ onClose }) => {
       document.removeEventListener('mousedown', handleOutsideClick);
     };
   }, [onClose]);
+   useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
   const hourlyRateOptions = [
     { _id: '1', value: '1' },
     { _id: '2', value: '2' },
@@ -195,7 +203,6 @@ const AddLogModal = ({ onClose }) => {
             {...descriptionRegister}
             onChange={(e) => {
               setDescriptionCount(e.target.value.length);
-              console.log('dfffdg', e.target.value.length);
               setValue('description', e.target.value, { shouldValidate: true });
             }}
             placeholder="Add optional note"

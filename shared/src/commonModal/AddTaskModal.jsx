@@ -16,8 +16,18 @@ import { STATUS_MSG } from '../utils/statusMsg';
 import { UserContext } from '../Context/UserContext';
 import Select from 'react-select';
 import { fetchSettings as fetchSettingsAPI } from '../services/APIClient';
+import { toast } from 'react-toastify';
+import Toster from '../utils/Toaster';
 
-const AddTaskModal = ({ onClose }) => {
+const AddTaskModal = ({
+  onClose,
+  teamMembers,
+  projectId,
+  estimate,
+  invoice,
+  approvalTypeId,
+  onSuccess
+}) => {
   const { setIsLoading } = useContext(UserContext);
   const [approvalType, setApprovalType] = useState([]);
   const {
@@ -36,8 +46,7 @@ const AddTaskModal = ({ onClose }) => {
   });
   const modalRef = useRef(null);
 
-
-
+ 
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (modalRef.current && !modalRef.current.contains(event.target)) {
@@ -52,32 +61,48 @@ const AddTaskModal = ({ onClose }) => {
     };
   }, [onClose]);
 
-
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
   const [approvalId, setApprovalId] = useState('');
   const onSubmit = async (data) => {
-    console.log('checkkk click');
     try {
       setIsLoading(true);
 
       const formData = new FormData();
-    
+      formData.append('projectId', projectId);
       formData.append('description', data.description);
       formData.append('billableHours', data.billableHours);
-      formData.append('assignees', data.teamMembers);
+      // if (Array.isArray(data.teamMembers)) {
+      //   data.teamMembers.forEach((memberId) => {
+      //     formData.append('assignees', memberId);
+      //   });
+      // }
+
+      if (Array.isArray(data.teamMembers)) {
+        const assigneesString = data.teamMembers.join(','); // join with commas
+        formData.append('assignees', assigneesString);
+      }
+
+      // formData.append('assignees', JSON.stringify(data.teamMembers));
+
       formData.append('approvalTypeId', data.approval);
       formData.append('estimate', data.estimate);
       formData.append('invoice', data.invoice);
-         console.log('FormData contents:');
       for (const [key, value] of formData.entries()) {
-       console.log(`${key}:`, value);
-        }
+      }
 
       const response = await addNewTask(formData);
 
       if (response?.code === STATUS_CODES.SUCCESS) {
-        toast.success('New task added successfully!');
+        Toster('New task added successfully!', 'success');
+         onSuccess?.();
+        onClose();
       } else {
-        response?.code && toast.error(STATUS_MSG[response.code]);
+        response?.code && Toster(STATUS_MSG[response.code]);
       }
 
       setIsLoading(false);
@@ -86,7 +111,6 @@ const AddTaskModal = ({ onClose }) => {
       setIsLoading(false);
     }
   };
-
 
   const [selectedMembers, setSelectedMembers] = useState([]);
   const hourlyRateOptions = Array.from({ length: 150 }, (_, i) => ({
@@ -100,12 +124,7 @@ const AddTaskModal = ({ onClose }) => {
   const [descriptionCount, setDescriptionCount] = useState(0);
 
   const [hours, setHours] = useState('');
-  const teamMembersList = [
-    { memberId: '1', firstName: 'Alice', surname: 'Johnson' },
-    { memberId: '2', firstName: 'Bob', surname: 'Smith' },
-    { memberId: '3', firstName: 'Charlie', surname: 'Lee' },
-    { memberId: '4', firstName: 'Charlie', surname: 'Lee' },
-  ];
+
   const descriptionRegister = register(
     'description',
     ValidationSchema.description
@@ -114,43 +133,43 @@ const AddTaskModal = ({ onClose }) => {
     register('billableHours', ValidationSchema.billableHours);
   }, [register]);
 
-  const [teamMembers, setTeamMembers] = useState([]);
-  const getMembersList = useCallback(async () => {
-    try {
-      setIsLoading(true);
+  // const [teamMembers, setTeamMembers] = useState([]);
+  // const getMembersList = useCallback(async () => {
+  //   try {
+  //     setIsLoading(true);
 
-      let params = {
-        status: '1',
-        page: 0,
-      };
+  //     let params = {
+  //       status: '1',
+  //       page: 0,
+  //     };
 
-      const response = await fetchMembersList(params);
+  //     const response = await fetchMembersList(params);
 
-      if (
-        response?.code === STATUS_CODES.SUCCESS &&
-        Array.isArray(response?.data?.memberList)
-      ) {
-        setTeamMembers(response?.data?.memberList);
-      } else {
-        setTeamMembers([]);
-        response.code && toast.error(STATUS_MSG[response.code]);
-      }
-    } catch (error) {
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-  useEffect(() => {
-    getMembersList();
-  }, []);
+  //     if (
+  //       response?.code === STATUS_CODES.SUCCESS &&
+  //       Array.isArray(response?.data?.memberList)
+  //     ) {
+  //       setTeamMembers(response?.data?.memberList);
+  //     } else {
+  //       setTeamMembers([]);
+  //       response.code && toast.error(STATUS_MSG[response.code]);
+  //     }
+  //   } catch (error) {
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // }, []);
+  // useEffect(() => {
+  //   getMembersList();
+  // }, []);
+
   const [approvalTypesList, setApprovalTypesList] = useState([]);
 
 
-  const fetchSettings = useCallback(async () => {
+  const fetchApprovalTypes = useCallback(async () => {
     try {
       setIsLoading(true);
       const response = await fetchSettingsAPI();
-      console.log('response of fetch settings', response);
       const data = response?.data?.data;
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setApprovalTypesList(data.approvalTypes);
@@ -161,9 +180,32 @@ const AddTaskModal = ({ onClose }) => {
       setIsLoading(false);
     }
   }, [setIsLoading]);
+
   useEffect(() => {
-    fetchSettings();
-  }, [fetchSettings]);
+    fetchApprovalTypes();
+  }, [fetchApprovalTypes]);
+  useEffect(() => {
+    if (estimate) {
+      setValue('estimate', estimate);
+    }
+    if (invoice) {
+      setValue('invoice', invoice);
+    }
+  }, []); // empty dependency => only run once
+
+  useEffect(() => {
+    if (approvalTypesList.length && approvalTypeId) {
+      // Prefill the default selected approval
+      const found = approvalTypesList.find(
+        (type) => type._id === approvalTypeId
+      );
+      if (found) {
+        setApprovalId(found._id); // for controlled select
+        setValue('approval', found._id); // for react-hook-form
+      }
+    }
+  }, [approvalTypesList, approvalTypeId, setValue]);
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
       <form
@@ -177,9 +219,9 @@ const AddTaskModal = ({ onClose }) => {
             ADD TASK
           </h2>
           <div className="flex justify-between">
-            <div className="text-[#217093] font-Regular text-[16px] font-Figtree">
+            {/* <div className="text-[#217093] font-Regular text-[16px] font-Figtree">
               T00034
-            </div>
+            </div> */}
             <Image
               onClick={onClose}
               src={images.iconModalCancel}
@@ -207,7 +249,6 @@ const AddTaskModal = ({ onClose }) => {
             {...descriptionRegister}
             onChange={(e) => {
               setDescriptionCount(e.target.value.length);
-              console.log('dfffdg', e.target.value.length);
               setValue('description', e.target.value, { shouldValidate: true });
             }}
             className="w-full border border-white rounded px-4 py-2 text-[13px] text-black bg-[#F3F3F3] font-normal font-Figtree focus:outline-none"
@@ -231,73 +272,24 @@ const AddTaskModal = ({ onClose }) => {
           >
             Billable Hours
           </label>
-          {/* <div className="relative"> */}
-          {/* <select
-              id="billableHours"
-              {...register('billableHours', ValidationSchema.billableHours)}
-              value={hours}
-              onChange={(e) => {
-                setHours(e.target.value);
-                setValue('billableHours', e.target.value);
-              }}
-              className="appearance-none  mt-1 w-full rounded px-3 py-2 focus:outline-none text-[13px] bg-[#F3F3F3] text-black font-Figtree font-normal cursor-pointer"
-              style={{
-                fontSize: '13px',
-                fontWeight: 400,
-                fontFamily:
-                  'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
-              }}
-            >
-              <option value="">Select Hours</option>
-              {hourlyRateOptions.map((val) => {
-                return (
-                  <option key={val?._id} value={val?.value}>
-                    {val?.value}
-                  </option>
-                );
-              })}
-            </select> */}
 
-          {/* Custom Arrow */}
-          {/* <div className="absolute right-3 top-5 transform -translate-y-1/2 pointer-events-none">
-              <Image
-                src={images.iconhourdropdown}
-                alt="cancel icon"
-                width={11}
-                height={9}
-                className="ml-3 object-contain"
-              />
-            </div> */}
-          {/* </div> */}
-          <Select
-            {...register('billableHours', {
-              required: 'Billable hours is required',
-            })}
-            options={billableHourOptions}
-            onChange={(selectedOption) => {
-              setHours(selectedOption.value);
-              setValue('billableHours', selectedOption.value);
+          <input
+            type="number"
+            id="billableHours"
+            {...register('billableHours', ValidationSchema.billableHours)}
+            className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
+            placeholder="Enter hours"
+            value={hours}
+            onChange={(e) => {
+              setHours(e.target.value);
+              setValue('billableHours', e.target.value, {
+                shouldValidate: true,
+              });
               clearErrors('billableHours');
-            }}
-            value={billableHourOptions.find((opt) => opt.value === hours)}
-            placeholder="Select Hours"
-            styles={{
-              menu: (provided) => ({
-                ...provided,
-                maxHeight: 200,
-                overflowY: 'auto',
-              }),
-              control: (provided) => ({
-                ...provided,
-                backgroundColor: '#F3F3F3',
-                fontSize: '13px',
-                fontFamily:
-                  'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
-              }),
             }}
           />
           {errors.billableHours && (
-            <p className="text-red-600 text-[12px]">
+            <p className="text-red-600 text-[12px] mt-1">
               {errors.billableHours.message}
             </p>
           )}
@@ -346,7 +338,7 @@ const AddTaskModal = ({ onClose }) => {
                       className="cursor-pointer"
                     />
                     <span className="text-[13px] text-black font-figtree">
-                      {member.firstName} {member.surname}
+                      {member.name}
                     </span>
                   </div>
                 );
@@ -358,11 +350,11 @@ const AddTaskModal = ({ onClose }) => {
             )}
           </div>
         </div>
-        {/* {errors.teamMembers && (
+        {errors.teamMembers && (
           <p className="text-red-600 text-[12px]">
             {errors.teamMembers.message}
           </p>
-        )} */}
+        )}
         <div className="my-4 bg-[#217093] W-[400px] h-[4px] rounded" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
@@ -372,7 +364,7 @@ const AddTaskModal = ({ onClose }) => {
               APPROVAL
             </label>
             <div className="relative">
-              <select
+              {/* <select
                 {...register('approval', ValidationSchema.approval)}
                 className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
                 value={approvalId}
@@ -391,13 +383,29 @@ const AddTaskModal = ({ onClose }) => {
                     </option>
                   );
                 })}
-                {/* <option value="Approved">Approved</option>
-                      <option value="Pending">Pending</option>
-                      <option value="Rejected">Rejected</option> */}
+               
+              </select> */}
+
+              <select
+                {...register('approval', ValidationSchema.approval)}
+                className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
+                value={approvalId}
+                onChange={(e) => {
+                  setApprovalId(e.target.value);
+                  setValue('approval', e.target.value);
+                  clearErrors('approval');
+                }}
+              >
+                <option value="">Select</option>
+                {approvalTypesList.map((val) => (
+                  <option key={val._id} value={val._id}>
+                    {val.value}
+                  </option>
+                ))}
               </select>
             </div>
             {errors.approval && (
-              <p className="text-red-600 text-[12px]">
+              <p className="text-red-600 text-[12px] mt-1">
                 {errors.approval.message}
               </p>
             )}
@@ -411,8 +419,15 @@ const AddTaskModal = ({ onClose }) => {
             <div className="relative">
               <input
                 type="text"
+                maxLength={5}
                 // defaultValue="2450"
                 {...register('estimate', ValidationSchema.estimate)}
+                onChange={(e) => {
+                  setValue('estimate', e.target.value, {
+                    shouldValidate: true,
+                  });
+                  clearErrors('estimate');
+                }}
                 className="w-full h-[38px] bg-[#F3F3F3] rounded font-normal px-3 pl-9 text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
                 placeholder="00000"
               />
@@ -421,7 +436,7 @@ const AddTaskModal = ({ onClose }) => {
               </span>
             </div>
             {errors.estimate && (
-              <p className="text-red-600 text-[12px]">
+              <p className="text-red-600 text-[12px] mt-1">
                 {errors.estimate.message}
               </p>
             )}
@@ -435,8 +450,13 @@ const AddTaskModal = ({ onClose }) => {
             <div className="relative">
               <input
                 type="text"
+                maxLength={5}
                 // defaultValue="1800"
                 {...register('invoice', ValidationSchema.invoice)}
+                onChange={(e) => {
+                  setValue('invoice', e.target.value, { shouldValidate: true });
+                  clearErrors('invoice');
+                }}
                 className="w-full h-[38px] bg-[#F3F3F3] font-normal rounded px-3 pl-8 text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
                 placeholder="00000"
               />
@@ -445,7 +465,7 @@ const AddTaskModal = ({ onClose }) => {
               </span>
             </div>
             {errors.invoice && (
-              <p className="text-red-600 text-[12px]">
+              <p className="text-red-600 text-[12px] mt-1">
                 {errors.invoice.message}
               </p>
             )}

@@ -117,7 +117,6 @@ export default function AdminClient() {
 
             const baseUrl = process.env.NEXT_PUBLIC_CLIENT_SERVER_LINK || '';
             const url = `${baseUrl}${linkCode}`;
-            console.log("url",url)
             window.open(url, '_blank');
           }
         } else {
