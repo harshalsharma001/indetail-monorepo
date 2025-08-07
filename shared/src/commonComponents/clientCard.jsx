@@ -4,9 +4,24 @@ import ContextualPopup from './contextualPopup';
 import { images } from '../utils/Images';
 import { useState } from 'react';
 import AddTaskModal from '../commonModal/AddTaskModal';
+import AddLogModal from '../commonModal/AddLogModal';
 
-export default function ClientCard({ clientName, project, tasks }) {
+export default function ClientCard({
+  clientName,
+  project,
+  tasks,
+  projectNumber,
+  estimate,
+  invoice,
+  teamMembers,
+  projectId,
+  approvalTypeId,
+  refreshDashboard,
+}) {
   const [showTaskModal, setShowTaskModal] = useState(false);
+  const [showLogModal, setShowLogModal] = useState(false);
+
+
   const getRowColor = (status) => {
     switch (status) {
       case 'in-progress':
@@ -21,8 +36,9 @@ export default function ClientCard({ clientName, project, tasks }) {
         return 'bg-white';
     }
   };
+
   const renderStatusContent = (status, content) => {
-    switch (status.toLowerCase()) {
+    switch (status?.toLowerCase()) {
       case 'pending':
         return (
           <ContextualPopup
@@ -48,7 +64,7 @@ export default function ClientCard({ clientName, project, tasks }) {
                     height={16}
                   />
                 ),
-                onClick: () => console.log('Log Time clicked'),
+                onClick: () => setShowLogModal(true),
               },
               {
                 label: 'Edit Task',
@@ -148,15 +164,21 @@ export default function ClientCard({ clientName, project, tasks }) {
           <div className="flex flex-wrap gap-3 items-center text-white text-[14px] font-Figtree">
             <span className="font-bold">{project}</span>
             <div className="flex gap-3 font-normal">
-              <span className="text-[12px] bg-[#269CCD] rounded-[3px] py-[3px] px-1">
-                PR00032
-              </span>
-              <span className="text-[12px] bg-[#F39200] rounded-[3px] py-[3px] px-1">
-                CE00032
-              </span>
-              <span className="text-[12px] bg-[#8DA411] rounded-[3px] py-[3px] px-1">
-                IN00032
-              </span>
+              {projectNumber && (
+                <span className="text-[12px] text-[white] bg-[#269CCD] rounded-[3px] py-[3px] px-1">
+                  PR{projectNumber}
+                </span>
+              )}
+              {estimate && (
+                <span className="text-[12px] text-[white] bg-[#F39200] rounded-[3px] py-[3px] px-1">
+                  CE{estimate}
+                </span>
+              )}
+              {invoice && (
+                <span className="text-[12px] text-[white] bg-[#8DA411] rounded-[3px] py-[3px] px-1">
+                  IN{invoice}
+                </span>
+              )}
             </div>
           </div>
           <ContextualPopup
@@ -209,7 +231,19 @@ export default function ClientCard({ clientName, project, tasks }) {
             ]}
           />
           {showTaskModal && (
-            <AddTaskModal onClose={() => setShowTaskModal(false)} />
+            <AddTaskModal
+              onClose={() => setShowTaskModal(false)}
+              teamMembers={teamMembers}
+              projectId={projectId}
+              estimate={estimate}
+              invoice={invoice}
+              approvalTypeId={approvalTypeId}
+              onSuccess={refreshDashboard}
+            />
+          )}
+
+          {showLogModal && (
+            <AddLogModal onClose={() => setShowLogModal(false)} />
           )}
         </div>
 
@@ -227,29 +261,30 @@ export default function ClientCard({ clientName, project, tasks }) {
                 <th className="text-center">INVOICE</th>
               </tr>
             </thead>
+
             <tbody>
-              {tasks.map((task, index) => (
+              {tasks?.map((task, index) => (
                 <tr
                   key={index}
                   className={`${getRowColor(
-                    task.status
+                    task.taskStatus
                   )} text-black font-Figtree transition-all duration-200 border-b border-gray-300`}
                 >
                   <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
-                    {task.task}
+                    {task.description}
                   </td>
                   <td className="px-4 py-2 text-center">
                     <div className="flex justify-center items-center">
-                      {renderStatusContent(task.status)}
+                      {renderStatusContent(task.taskStatus)}
                     </div>
                   </td>
                   <td className="text-center px-4 py-2 text-[12px] font-bold">
-                    {task.logged}
+                    {task.taslLogged}
                   </td>
                   <td className="text-center px-4 py-2 text-[12px] font-bold">
-                    {task.billable}
+                    {task.taskBillable}
                   </td>
-                  {task.status === 'completed' ? (
+                  {task.taskStatus === 'completed' ? (
                     <>
                       <td className="text-center px-4 py-2 text-[12px] font-bold">
                         {task.variance || 'N/A'}
@@ -259,7 +294,7 @@ export default function ClientCard({ clientName, project, tasks }) {
                       </td>
                       <td
                         colSpan={2}
-                        className="px-4 py-2 text-[12px] font-bold  bg-yellow"
+                        className="px-4 py-2 text-[12px] font-bold bg-yellow"
                       >
                         <div className="flex justify-between items-center">
                           <ContextualPopup
@@ -305,7 +340,7 @@ export default function ClientCard({ clientName, project, tasks }) {
                   ) : (
                     <>
                       <td className="text-center px-4 py-2 text-[12px] font-bold">
-                        {task.variance}
+                        {task.variance || 'N/A'}
                       </td>
                       <td className="text-center px-4 py-2 text-[12px] font-bold">
                         {task.tm || 'N/A'}

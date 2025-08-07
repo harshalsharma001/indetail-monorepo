@@ -28,6 +28,8 @@ import {
   CLIENT_PROJECTS,
   ADMIN_DASHBOARD_LIST,
   ADMIN_DASHBOARD_MEMBER_DETAILS,
+  ADMIN_ADD_NEW_TASK,
+  ADMIN_SAVE_LOG_TIME,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -224,11 +226,7 @@ export const fetchAdminDashboardList = async (params) => {
 };
 
 export const fetchAdminDashboardDetails = async (params) => {
- 
-
   try {
-   
-
     const url = `/admin/profile/member/${params?.memberId}?monthYear=${params?.monthYear}&page=${params?.page}`;
 
     const response = await getMethod(url);
@@ -347,4 +345,16 @@ export const fetchClientProjects = async (clientLinkCode) => {
     console.error('Error fetching client details:', error);
     return null;
   }
+};
+export const addNewTask = async (data) => {
+  try {
+    const response = await postMethod(ADMIN_ADD_NEW_TASK, data);
+    return response;
+  } catch (error) {}
+};
+export const saveLogTime = async (data) => {
+  try {
+    const response = await postMethod(ADMIN_SAVE_LOG_TIME, data);
+    return response;
+  } catch (error) {}
 };
