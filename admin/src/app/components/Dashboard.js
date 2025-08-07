@@ -21,7 +21,6 @@ export default function Dashboard() {
     memberList: [],
   });
 
-
   const { label: currentMonthLabel, index: currentMonthIndex } =
     getCurrentMonthLabelAndIndex();
 
@@ -129,12 +128,10 @@ export default function Dashboard() {
 
           <ProgressBar
             totalTargetHours={dashboarHeaderdData?.totalTargetHours}
-            totalMemberBillableHours={
-              dashboarHeaderdData?.totalMemberBillableHours
-            }
             billableHoursPercentage={
               dashboarHeaderdData?.billableHoursPercentage
             }
+            loggedHoursPercentage={dashboarHeaderdData?.loggedHoursPercentage}
             title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
               dashboarHeaderdData?.TasksCount || 0
             } Tasks`}
