@@ -269,14 +269,14 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
           </div>
 
           <div className="px-3 sm:px-6 md:px-8">
-            {/* {clients.map((client, index) => (
+            {clients.map((client, index) => (
               <ClientCard
                 key={index}
                 clientName={client.clientName}
                 project={client.project}
                 tasks={client.tasks}
               />
-            ))} */}
+            ))}
 
             {dashboardMemberData?.projectsList?.length > 0 ? (
               dashboardMemberData?.projectsList.map((client, clientIndex) =>
@@ -296,7 +296,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
               <p className="text-center text-gray-500 text-sm py-6">
                 NO PROJECT FOUND
               </p>
-            )}
+            )} */}
           </div>
         </div>
       </CommonLayout>

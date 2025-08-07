@@ -14,8 +14,6 @@ const path = require('path');
 const dotenvPath = path.resolve(__dirname, '.env.local');
 require('dotenv').config({ path: dotenvPath });
 
-
-
 /** @type {string} */
 const imageDomain = process.env.NEXT_PUBLIC_IMAGE_DOMAIN || '';
 

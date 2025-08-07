@@ -1,6 +1,6 @@
 // APIEndpoints.js
 
-const ADMIN_BASE = "/admin";
+const ADMIN_BASE = '/admin';
 export const ADMIN_USER_LOGIN = `${ADMIN_BASE}/login`;
 export const ADMIN_CLIENT_LIST = `${ADMIN_BASE}/client`;
 export const ADMIN_ADD_CLIENT = `${ADMIN_BASE}/client`;
@@ -28,11 +28,11 @@ export const ADMIN_GENERATE_CLIENT_LINK_CODE = `${ADMIN_BASE}/client`;
 
 export const ADMIN_DASHBOARD_LIST = `${ADMIN_BASE}/profile/dashboard`;
 export const ADMIN_DASHBOARD_MEMBER_DETAILS = `${ADMIN_BASE}/profile/member`;
-
- 
+export const ADMIN_ADD_NEW_TASK = `${ADMIN_BASE}/task`;
+export const ADMIN_SAVE_LOG_TIME = `${ADMIN_BASE}/task/log`;
 
 //member side apis
-const MEMBER_BASE = "member";
+const MEMBER_BASE = 'member';
 export const MEMBER_USER_LOGIN = `${MEMBER_BASE}/auth/login`;
 export const MEMBER_LOGOUT = `${MEMBER_BASE}/profile/logout`;
 export const FETCH_MEMBER_PROFILE = `${MEMBER_BASE}/profile`;
@@ -41,6 +41,3 @@ export const FETCH_MEMBER_CLIENT_LIST = `${MEMBER_BASE}/client`;
 
 const CLIENT_BASE = '/client';
 export const CLIENT_PROJECTS = `${CLIENT_BASE}`;
-
-
-

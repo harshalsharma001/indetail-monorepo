@@ -14,6 +14,7 @@ export default function ClientCard({
   invoice,
 }) {
   const [showTaskModal, setShowTaskModal] = useState(false);
+    const [showLogModal, setShowLogModal] = useState(false);
   const getRowColor = (status) => {
     switch (status) {
       case 'in-progress':
@@ -58,7 +59,7 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
-                onClick: () => console.log('Log Time clicked'),
+                 onClick: () => setShowLogModal(true),
               },
               {
                 label: 'Edit Task',
@@ -224,8 +225,11 @@ export default function ClientCard({
               },
             ]}
           />
-          {showTaskModal && (
+           {showTaskModal && (
             <AddTaskModal onClose={() => setShowTaskModal(false)} />
+          )}
+          {showLogModal && (
+            <AddLogModal onClose={() => setShowLogModal(false)} />
           )}
         </div>
 
