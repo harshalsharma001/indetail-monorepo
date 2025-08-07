@@ -5,6 +5,7 @@ import {
   CommonLayout,
   MatrixCard,
   MonthDropdown,
+  Pagination,
   ProgressBar,
 } from '@in-detail/shared';
 import { UserContext, STATUS_CODES } from '@in-detail/shared';
@@ -29,6 +30,11 @@ export default function Dashboard() {
   const [selectedMonthIndex, setSelectedMonthIndex] =
     useState(currentMonthIndex);
 
+  const [limit] = useState(50);
+  const [offset, setOffset] = useState(0);
+  const [totalRecords, setTotalRecords] = useState(0);
+
+
   const getAdminDashboardList = useCallback(async () => {
     try {
       setIsLoading(true);
@@ -39,10 +45,12 @@ export default function Dashboard() {
       const response = await fetchAdminDashboardList(params);
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         const dashboardData = response.data?.data?.dashboardData;
+
         setDashbaordHeaderData(dashboardData?.headerData || {});
         setDashbaordMemberHeaderData(
           dashboardData?.memberdData || { totalCounts: 0, memberList: [] }
         );
+        setTotalRecords(dashboardData?.memberdData?.totalCounts);
       } else {
         setDashbaordHeaderData({});
         setDashbaordMemberHeaderData({});
@@ -57,6 +65,10 @@ export default function Dashboard() {
   useEffect(() => {
     getAdminDashboardList();
   }, [getAdminDashboardList]);
+
+  const handlePageChange = ({ selected }) => {
+    setOffset(selected);
+  };
 
   // dynamic matrix card data
   const matrixMetrics = [
@@ -157,16 +169,16 @@ export default function Dashboard() {
                 memberLoggedHours,
                 profileIcon,
                 taskBillableHours,
+                billableHoursPercentage,
+                loggedHoursPercentage,
               } = member;
 
               return (
                 <ProgressBar
                   key={_id}
                   totalTargetHours={memberTargetHours}
-                  billableHoursPercentage={memberBillableHours}
-                  // totalBillableHours={memberTargetHours}
-                  // totalLoggedHours={memberBillableHours}
-                  // loggedPercent={memberLoggedHours}
+                  billableHoursPercentage={billableHoursPercentage}
+                  loggedHoursPercentage={loggedHoursPercentage}
                   showUser={true}
                   userName={`${firstName} ${surname}`}
                   userImage={profileIcon || '/images/default_user.png'}
@@ -177,6 +189,15 @@ export default function Dashboard() {
           ) : (
             <div className="text-gray-500">No team members found.</div>
           )}
+        </div>
+
+        <div className="flex w-full px-3 sm:px-8 ">
+          <Pagination
+            totalRecords={totalRecords}
+            limit={limit}
+            offset={offset}
+            onPageChange={handlePageChange}
+          />
         </div>
 
         <div className="w-10 h-10" />

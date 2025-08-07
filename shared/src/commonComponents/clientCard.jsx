@@ -20,24 +20,19 @@ export default function ClientCard({
 }) {
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showLogModal, setShowLogModal] = useState(false);
-
+  const [showProjectModal, setShowProjectModal] = useState(false);
+  const [showClientModal, setShowClientModal] = useState(false);
 
   const getRowColor = (status) => {
     switch (status) {
-      case 'in-progress':
-        return 'bg-white';
-      case 'pending':
-        return 'bg-white';
       case 'completed':
         return 'bg-yellow';
-      case 'closed':
-        return 'bg-white';
       default:
         return 'bg-white';
     }
   };
 
-  const renderStatusContent = (status, content) => {
+  const renderStatusContent = (status) => {
     switch (status?.toLowerCase()) {
       case 'pending':
         return (
@@ -56,66 +51,28 @@ export default function ClientCard({
             options={[
               {
                 label: 'Log Time',
-                icon: (
-                  <Image
-                    src={images.iconInprogress}
-                    alt="Log Time"
-                    width={16}
-                    height={16}
-                  />
-                ),
+                icon: <Image src={images.iconInprogress} alt="Log Time" width={16} height={16} />,
                 onClick: () => setShowLogModal(true),
               },
               {
                 label: 'Edit Task',
-                icon: (
-                  <Image
-                    src={images.iconAddTask}
-                    alt="Edit Task"
-                    width={16}
-                    height={16}
-                  />
-                ),
+                icon: <Image src={images.iconAddTask} alt="Edit Task" width={16} height={16} />,
                 onClick: () => console.log('Edit clicked'),
               },
               {
                 label: 'Complete',
-                icon: (
-                  <Image
-                    src={images.iconAddProject}
-                    alt="Complete"
-                    width={16}
-                    height={16}
-                  />
-                ),
+                icon: <Image src={images.iconAddProject} alt="Complete" width={16} height={16} />,
               },
               {
                 label: 'Delete Task',
-                icon: (
-                  <Image
-                    src={images.iconDelete}
-                    alt="Delete Task"
-                    width={16}
-                    height={16}
-                  />
-                ),
+                icon: <Image src={images.iconDelete} alt="Delete Task" width={16} height={16} />,
                 onClick: () => console.log('Delete clicked'),
               },
             ]}
           />
         );
-      case 'in-progress':
-        return (
-          <div className="bg-[#E2E2E2] rounded-full">
-            <Image
-              src={images.iconInprogress}
-              alt="In Progress"
-              width={24}
-              height={24}
-              className="p-1"
-            />
-          </div>
-        );
+
+      case 'invoiced':
       case 'closed':
         return (
           <ContextualPopup
@@ -123,7 +80,7 @@ export default function ClientCard({
               <div className="bg-[#CFDEE5] rounded-full">
                 <Image
                   src={images.iconClosed}
-                  alt="Closed"
+                  alt="Invoiced"
                   width={24}
                   height={24}
                   className="p-1"
@@ -132,22 +89,27 @@ export default function ClientCard({
             }
             options={[
               {
-                label: 'Closed',
-                icon: (
-                  <Image
-                    src={images.iconDelete}
-                    alt="Closed"
-                    width={16}
-                    height={16}
-                  />
-                ),
-                onClick: () => console.log('Closed'),
+                label: 'Invoiced',
+                icon: <Image src={images.iconDelete} alt="Invoiced" width={16} height={16} />,
+                onClick: () => console.log('Invoiced'),
               },
             ]}
           />
         );
+
       case 'completed':
-        return <span className="text-[12px] font-medium">22 Nov 2025</span>;
+        return (
+          <div className="bg-[#F3F9C3] rounded-full">
+            <Image
+              src={images.iconAddProject}
+              alt="Completed"
+              width={24}
+              height={24}
+              className="p-1"
+            />
+          </div>
+        );
+
       default:
         return <span className="text-[12px]">{status}</span>;
     }
@@ -165,17 +127,17 @@ export default function ClientCard({
             <span className="font-bold">{project}</span>
             <div className="flex gap-3 font-normal">
               {projectNumber && (
-                <span className="text-[12px] text-[white] bg-[#269CCD] rounded-[3px] py-[3px] px-1">
+                <span className="text-[12px] bg-[#269CCD] rounded-[3px] py-[3px] px-1">
                   PR{projectNumber}
                 </span>
               )}
               {estimate && (
-                <span className="text-[12px] text-[white] bg-[#F39200] rounded-[3px] py-[3px] px-1">
+                <span className="text-[12px] bg-[#F39200] rounded-[3px] py-[3px] px-1">
                   CE{estimate}
                 </span>
               )}
               {invoice && (
-                <span className="text-[12px] text-[white] bg-[#8DA411] rounded-[3px] py-[3px] px-1">
+                <span className="text-[12px] bg-[#8DA411] rounded-[3px] py-[3px] px-1">
                   IN{invoice}
                 </span>
               )}
@@ -194,38 +156,17 @@ export default function ClientCard({
             options={[
               {
                 label: 'Add Task',
-                icon: (
-                  <Image
-                    src={images.iconAddTask}
-                    alt="Add Task"
-                    width={16}
-                    height={16}
-                  />
-                ),
+                icon: <Image src={images.iconAddTask} alt="Add Task" width={16} height={16} />,
                 onClick: () => setShowTaskModal(true),
               },
               {
                 label: 'Add Project',
-                icon: (
-                  <Image
-                    src={images.iconAddProject}
-                    alt="Add Project"
-                    width={16}
-                    height={16}
-                  />
-                ),
+                icon: <Image src={images.iconAddProject} alt="Add Project" width={16} height={16} />,
                 onClick: () => setShowProjectModal(true),
               },
               {
                 label: 'Add Client',
-                icon: (
-                  <Image
-                    src={images.iconDelete}
-                    alt="Add Client"
-                    width={16}
-                    height={16}
-                  />
-                ),
+                icon: <Image src={images.iconDelete} alt="Add Client" width={16} height={16} />,
                 onClick: () => setShowClientModal(true),
               },
             ]}
@@ -241,10 +182,7 @@ export default function ClientCard({
               onSuccess={refreshDashboard}
             />
           )}
-
-          {showLogModal && (
-            <AddLogModal onClose={() => setShowLogModal(false)} />
-          )}
+          {showLogModal && <AddLogModal onClose={() => setShowLogModal(false)} />}
         </div>
 
         {/* Table */}
@@ -261,95 +199,35 @@ export default function ClientCard({
                 <th className="text-center">INVOICE</th>
               </tr>
             </thead>
-
             <tbody>
               {tasks?.map((task, index) => (
                 <tr
                   key={index}
-                  className={`${getRowColor(
-                    task.taskStatus
-                  )} text-black font-Figtree transition-all duration-200 border-b border-gray-300`}
+                  className={`${getRowColor(task.taskStatus)} text-black transition-all duration-200 border-b border-gray-300`}
                 >
                   <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
-                    {task.description}
+                    {task.description || 'NA'}
                   </td>
                   <td className="px-4 py-2 text-center">
                     <div className="flex justify-center items-center">
-                      {renderStatusContent(task.taskStatus)}
+                      {renderStatusContent(task.taskStatus || 'NA')}
                     </div>
                   </td>
                   <td className="text-center px-4 py-2 text-[12px] font-bold">
-                    {task.taslLogged}
+                    {task.taskLogged ?? 'NA'}
                   </td>
                   <td className="text-center px-4 py-2 text-[12px] font-bold">
-                    {task.taskBillable}
+                    {task.taskBillable ?? 'NA'}
                   </td>
-                  {task.taskStatus === 'completed' ? (
-                    <>
-                      <td className="text-center px-4 py-2 text-[12px] font-bold">
-                        {task.variance || 'N/A'}
-                      </td>
-                      <td className="text-center px-4 py-2 text-[12px] font-bold">
-                        {task.tm || 'N/A'}
-                      </td>
-                      <td
-                        colSpan={2}
-                        className="px-4 py-2 text-[12px] font-bold bg-yellow"
-                      >
-                        <div className="flex justify-between items-center">
-                          <ContextualPopup
-                            triggerIcon={
-                              <Image
-                                src={images.iconMenuBlack}
-                                alt="menu icon black"
-                                width={24}
-                                height={24}
-                                className="ml-4"
-                              />
-                            }
-                            options={[
-                              {
-                                label: 'Edit Log',
-                                icon: (
-                                  <Image
-                                    src={images.iconAddTask}
-                                    alt="edit icon"
-                                    width={14}
-                                    height={14}
-                                  />
-                                ),
-                                onClick: () => console.log('Edit clicked'),
-                              },
-                              {
-                                label: 'Delete Log',
-                                icon: (
-                                  <Image
-                                    src={images.iconDelete}
-                                    alt="delete icon"
-                                    width={14}
-                                    height={14}
-                                  />
-                                ),
-                                onClick: () => console.log('Delete clicked'),
-                              },
-                            ]}
-                          />
-                        </div>
-                      </td>
-                    </>
-                  ) : (
-                    <>
-                      <td className="text-center px-4 py-2 text-[12px] font-bold">
-                        {task.variance || 'N/A'}
-                      </td>
-                      <td className="text-center px-4 py-2 text-[12px] font-bold">
-                        {task.tm || 'N/A'}
-                      </td>
-                      <td className="text-center px-4 py-2 text-[12px] font-medium">
-                        {task.invoice}
-                      </td>
-                    </>
-                  )}
+                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                    {task.variance ?? 'NA'}
+                  </td>
+                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                    {task.tm ?? 'NA'}
+                  </td>
+                  <td className="text-center px-4 py-2 text-[12px] font-medium">
+                    {task.invoice ?? 'NA'}
+                  </td>
                 </tr>
               ))}
             </tbody>
