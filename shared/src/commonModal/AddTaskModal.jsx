@@ -280,9 +280,15 @@ const AddTaskModal = ({
             maxLength={1000}
             placeholder="Add description"
             {...descriptionRegister}
+            // onChange={(e) => {
+            //   setDescriptionCount(e.target.value.length);
+            //   setValue('description', e.target.value, { shouldValidate: true });
+            // }}
+
             onChange={(e) => {
-              setDescriptionCount(e.target.value.length);
-              setValue('description', e.target.value, { shouldValidate: true });
+              const value = e.target.value.replace(/^\s+/, ''); // Remove leading spaces
+              setDescriptionCount(value.length);
+              setValue('description', value, { shouldValidate: true });
             }}
             className="w-full border border-white rounded px-4 py-2 text-[13px] text-black bg-[#F3F3F3] font-normal font-Figtree focus:outline-none"
           />

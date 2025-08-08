@@ -25,6 +25,7 @@ export default function ClientCard({
 
   const [selectedTask, setSelectedTask] = useState(null);
 
+
   const getRowColor = (status) => {
     switch (status) {
       case 'completed':
@@ -61,7 +62,10 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
-                onClick: () => setShowLogModal(true),
+                onClick: () => {
+                  setSelectedTask(task);
+                  setShowLogModal(true);
+                },
               },
               {
                 label: 'Edit Task',
@@ -106,7 +110,7 @@ export default function ClientCard({
           />
         );
 
-        case 'in-progress':
+      case 'in-progress':
         return (
           <ContextualPopup
             triggerIcon={
@@ -319,7 +323,12 @@ export default function ClientCard({
             />
           )}
           {showLogModal && (
-            <AddLogModal onClose={() => setShowLogModal(false)} />
+            <AddLogModal
+              onClose={() => setShowLogModal(false)}
+              projectId={projectId}
+              selectedTask={selectedTask}
+              onSuccess={refreshDashboard}
+            />
           )}
         </div>
 
