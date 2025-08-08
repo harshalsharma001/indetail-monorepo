@@ -41,6 +41,9 @@ export const MEMBER_LOGOUT = `${MEMBER_BASE}/profile/logout`;
 export const FETCH_MEMBER_PROFILE = `${MEMBER_BASE}/profile`;
 export const UPDATE_MEMBER_PROFILE = `${MEMBER_BASE}/profile`;
 export const FETCH_MEMBER_CLIENT_LIST = `${MEMBER_BASE}/client`;
+export const FETCH_MEMBER_DASHBOARD_LIST = `${MEMBER_BASE}/profile/dashboard`;
 
 const CLIENT_BASE = '/client';
 export const CLIENT_PROJECTS = `${CLIENT_BASE}`;
+
+

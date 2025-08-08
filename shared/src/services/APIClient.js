@@ -32,6 +32,7 @@ import {
   ADMIN_SAVE_LOG_TIME,
   ADMIN_TASK_DETAILS,
   ADMIN_UPDATE_TASK,
+  FETCH_MEMBER_DASHBOARD_LIST,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -381,4 +382,14 @@ export const saveLogTime = async (data) => {
     const response = await postMethod(ADMIN_SAVE_LOG_TIME, data);
     return response;
   } catch (error) {}
+};
+
+export const fetchMemberDashboardList = async (params) => {
+  try {
+    const response = await getMethod(FETCH_MEMBER_DASHBOARD_LIST, params);
+    return response;
+  } catch (error) {
+    console.error('Error fetching admin dashboard list:', error);
+    throw error;
+  }
 };
