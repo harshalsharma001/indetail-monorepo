@@ -193,11 +193,27 @@ export const ValidationSchema = {
       value: /^\d+$/,
       message: 'Please select valid logged hours',
     },
+    min: {
+      value: 1,
+      message: 'Logged hours must be a positive number',
+    },
+    max: {
+      value: 150,
+      message: 'Logged hours can not be more than 150',
+    },
   },
 
   date: {
     required: 'Date is required',
     validate: (value) =>
       !value || isNaN(new Date(value).getTime()) ? 'Invalid date format' : true,
+  },
+
+  descriptionLog: {
+    maxLength: {
+      value: 800,
+      message: 'Description must not exceed 800 characters',
+    },
+    ...sanitizeHtmlTags(),
   },
 };
