@@ -23,16 +23,18 @@ export default function ClientCard({
   const [showProjectModal, setShowProjectModal] = useState(false);
   const [showClientModal, setShowClientModal] = useState(false);
 
+  const [selectedTask, setSelectedTask] = useState(null);
+
   const getRowColor = (status) => {
     switch (status) {
       case 'completed':
         return 'bg-yellow';
       default:
-        return 'bg-white';
+        return 'bg-lightWhite';
     }
   };
 
-  const renderStatusContent = (status) => {
+  const renderStatusContent = (status, task) => {
     switch (status?.toLowerCase()) {
       case 'pending':
         return (
@@ -51,21 +53,123 @@ export default function ClientCard({
             options={[
               {
                 label: 'Log Time',
-                icon: <Image src={images.iconInprogress} alt="Log Time" width={16} height={16} />,
+                icon: (
+                  <Image
+                    src={images.iconInprogress}
+                    alt="Log Time"
+                    width={16}
+                    height={16}
+                  />
+                ),
                 onClick: () => setShowLogModal(true),
               },
               {
                 label: 'Edit Task',
-                icon: <Image src={images.iconAddTask} alt="Edit Task" width={16} height={16} />,
-                onClick: () => console.log('Edit clicked'),
+                icon: (
+                  <Image
+                    src={images.iconAddTask}
+                    alt="Edit Task"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                // onClick: () => console.log('Edit clicked'),
+                onClick: () => {
+                  setSelectedTask(task);
+                  setShowTaskModal(true);
+                },
               },
               {
                 label: 'Complete',
-                icon: <Image src={images.iconAddProject} alt="Complete" width={16} height={16} />,
+                icon: (
+                  <Image
+                    src={images.iconAddProject}
+                    alt="Complete"
+                    width={16}
+                    height={16}
+                  />
+                ),
               },
               {
                 label: 'Delete Task',
-                icon: <Image src={images.iconDelete} alt="Delete Task" width={16} height={16} />,
+                icon: (
+                  <Image
+                    src={images.iconDelete}
+                    alt="Delete Task"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                onClick: () => console.log('Delete clicked'),
+              },
+            ]}
+          />
+        );
+
+        case 'in-progress':
+        return (
+          <ContextualPopup
+            triggerIcon={
+              <div className="bg-[#E0F2F9] rounded-full">
+                <Image
+                  src={images.iconPending}
+                  alt="Pending"
+                  width={24}
+                  height={24}
+                  className="p-1"
+                />
+              </div>
+            }
+            options={[
+              {
+                label: 'Log Time',
+                icon: (
+                  <Image
+                    src={images.iconInprogress}
+                    alt="Log Time"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                onClick: () => setShowLogModal(true),
+              },
+              {
+                label: 'Edit Task',
+                icon: (
+                  <Image
+                    src={images.iconAddTask}
+                    alt="Edit Task"
+                    width={16}
+                    height={16}
+                  />
+                ),
+                // onClick: () => console.log('Edit clicked'),
+                onClick: () => {
+                  setSelectedTask(task);
+                  setShowTaskModal(true);
+                },
+              },
+              {
+                label: 'Complete',
+                icon: (
+                  <Image
+                    src={images.iconAddProject}
+                    alt="Complete"
+                    width={16}
+                    height={16}
+                  />
+                ),
+              },
+              {
+                label: 'Delete Task',
+                icon: (
+                  <Image
+                    src={images.iconDelete}
+                    alt="Delete Task"
+                    width={16}
+                    height={16}
+                  />
+                ),
                 onClick: () => console.log('Delete clicked'),
               },
             ]}
@@ -90,7 +194,14 @@ export default function ClientCard({
             options={[
               {
                 label: 'Invoiced',
-                icon: <Image src={images.iconDelete} alt="Invoiced" width={16} height={16} />,
+                icon: (
+                  <Image
+                    src={images.iconDelete}
+                    alt="Invoiced"
+                    width={16}
+                    height={16}
+                  />
+                ),
                 onClick: () => console.log('Invoiced'),
               },
             ]}
@@ -156,33 +267,60 @@ export default function ClientCard({
             options={[
               {
                 label: 'Add Task',
-                icon: <Image src={images.iconAddTask} alt="Add Task" width={16} height={16} />,
+                icon: (
+                  <Image
+                    src={images.iconAddTask}
+                    alt="Add Task"
+                    width={16}
+                    height={16}
+                  />
+                ),
                 onClick: () => setShowTaskModal(true),
               },
               {
                 label: 'Add Project',
-                icon: <Image src={images.iconAddProject} alt="Add Project" width={16} height={16} />,
+                icon: (
+                  <Image
+                    src={images.iconAddProject}
+                    alt="Add Project"
+                    width={16}
+                    height={16}
+                  />
+                ),
                 onClick: () => setShowProjectModal(true),
               },
               {
                 label: 'Add Client',
-                icon: <Image src={images.iconDelete} alt="Add Client" width={16} height={16} />,
+                icon: (
+                  <Image
+                    src={images.iconDelete}
+                    alt="Add Client"
+                    width={16}
+                    height={16}
+                  />
+                ),
                 onClick: () => setShowClientModal(true),
               },
             ]}
           />
           {showTaskModal && (
             <AddTaskModal
-              onClose={() => setShowTaskModal(false)}
+              onClose={() => {
+                setShowTaskModal(false);
+                setSelectedTask(null);
+              }}
               teamMembers={teamMembers}
               projectId={projectId}
               estimate={estimate}
               invoice={invoice}
               approvalTypeId={approvalTypeId}
               onSuccess={refreshDashboard}
+              selectedTask={selectedTask}
             />
           )}
-          {showLogModal && <AddLogModal onClose={() => setShowLogModal(false)} />}
+          {showLogModal && (
+            <AddLogModal onClose={() => setShowLogModal(false)} />
+          )}
         </div>
 
         {/* Table */}
@@ -203,14 +341,17 @@ export default function ClientCard({
               {tasks?.map((task, index) => (
                 <tr
                   key={index}
-                  className={`${getRowColor(task.taskStatus)} text-black transition-all duration-200 border-b border-gray-300`}
+                  className={`${getRowColor(
+                    task.taskStatus
+                  )} text-black transition-all duration-200 border-b border-gray-300`}
                 >
                   <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
                     {task.description || 'NA'}
                   </td>
                   <td className="px-4 py-2 text-center">
                     <div className="flex justify-center items-center">
-                      {renderStatusContent(task.taskStatus || 'NA')}
+                      {/* {renderStatusContent(task.taskStatus || 'NA')} */}
+                      {renderStatusContent(task.taskStatus || 'NA', task)}
                     </div>
                   </td>
                   <td className="text-center px-4 py-2 text-[12px] font-bold">

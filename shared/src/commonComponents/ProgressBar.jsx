@@ -52,7 +52,7 @@ const ProgressBar = ({
           </span>
         )}
         <span className="text-left sm:text-right text-[11px] sm:text-[13px]">
-          {totalTargetHours} of {billableHoursPercentage} billable hours completed
+          {totalTargetHours} of {billableHoursPercentage?.toFixed(0)} billable hours completed
         </span>
       </div>
 
@@ -60,17 +60,17 @@ const ProgressBar = ({
       <div className="w-full bg-white h-3 sm:h-[13px] rounded-md overflow-hidden">
         <div
           className="h-full bg-[#2489B3] rounded-md transition-all duration-500 ease-out"
-          style={{ width: `${billableHoursPercentage}%` }}
+          style={{ width: `${billableHoursPercentage?.toFixed(0)}%` }}
         />
       </div>
 
       {/* Bottom Text */}
       <div className="flex flex-col sm:flex-row sm:justify-between mt-3 text-[12px] sm:text-[13px] font-Figtree font-medium gap-1 sm:gap-0">
         <span className="text-blueShade">
-          {totalTargetHours} Hours - {billableHoursPercentage}% Complete
+          {totalTargetHours} Hours - {billableHoursPercentage?.toFixed(0)}% Complete
         </span>
         <span className="text-blueShade text-left sm:text-right">
-          {loggedHoursPercentage}% Logged vs Billable
+         {loggedHoursPercentage?.toFixed(0)}% Logged vs Billable
         </span>
       </div>
     </div>

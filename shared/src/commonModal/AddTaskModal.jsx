@@ -10,7 +10,12 @@ import { images } from '../utils/Images';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { ValidationSchema } from '../utils/ValidationSchema';
-import { addNewTask, fetchMembersList } from '../services/APIClient';
+import {
+  addNewTask,
+  fetchMembersList,
+  fetchTaskDetails,
+  updateAdminTask,
+} from '../services/APIClient';
 import { STATUS_CODES } from '../utils/statusCode';
 import { STATUS_MSG } from '../utils/statusMsg';
 import { UserContext } from '../Context/UserContext';
@@ -18,6 +23,7 @@ import Select from 'react-select';
 import { fetchSettings as fetchSettingsAPI } from '../services/APIClient';
 import { toast } from 'react-toastify';
 import Toster from '../utils/Toaster';
+import { useSearchParams } from 'next/navigation';
 
 const AddTaskModal = ({
   onClose,
@@ -26,36 +32,45 @@ const AddTaskModal = ({
   estimate,
   invoice,
   approvalTypeId,
-  onSuccess
+  onSuccess,
+  selectedTask,
 }) => {
   const { setIsLoading } = useContext(UserContext);
   const [approvalType, setApprovalType] = useState([]);
+  const searchParams = useSearchParams();
+  const taskId = selectedTask?.taskId || null;
+  const [descriptionCount, setDescriptionCount] = useState(0);
+  const [hours, setHours] = useState('');
+  const [approvalId, setApprovalId] = useState('');
+  const [approvalTypesList, setApprovalTypesList] = useState([]);
+
   const {
     register,
     handleSubmit,
     setValue,
     watch,
     clearErrors,
-
     formState: { errors },
   } = useForm({
-    mode: 'onBlur',
     defaultValues: {
+      billableHours: '',
       teamMembers: [],
+      description: '',
+      estimate: '',
+      invoice: '',
+      taskStatus: '',
     },
   });
+
   const modalRef = useRef(null);
 
- 
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (modalRef.current && !modalRef.current.contains(event.target)) {
         onClose();
       }
     };
-
     document.addEventListener('mousedown', handleOutsideClick);
-
     return () => {
       document.removeEventListener('mousedown', handleOutsideClick);
     };
@@ -67,27 +82,20 @@ const AddTaskModal = ({
       document.body.style.overflow = '';
     };
   }, []);
-  const [approvalId, setApprovalId] = useState('');
+
+  // function for handle add task api
   const onSubmit = async (data) => {
     try {
       setIsLoading(true);
-
       const formData = new FormData();
       formData.append('projectId', projectId);
       formData.append('description', data.description);
       formData.append('billableHours', data.billableHours);
-      // if (Array.isArray(data.teamMembers)) {
-      //   data.teamMembers.forEach((memberId) => {
-      //     formData.append('assignees', memberId);
-      //   });
-      // }
 
       if (Array.isArray(data.teamMembers)) {
-        const assigneesString = data.teamMembers.join(','); // join with commas
+        const assigneesString = data.teamMembers.join(',');
         formData.append('assignees', assigneesString);
       }
-
-      // formData.append('assignees', JSON.stringify(data.teamMembers));
 
       formData.append('approvalTypeId', data.approval);
       formData.append('estimate', data.estimate);
@@ -95,24 +103,44 @@ const AddTaskModal = ({
       for (const [key, value] of formData.entries()) {
       }
 
-      const response = await addNewTask(formData);
+      // const response = await addNewTask(formData);
+
+      // if (response?.code === STATUS_CODES.SUCCESS) {
+      //   Toster('New task added successfully!', 'success');
+      //   onSuccess?.();
+      //   onClose();
+      // } else {
+      //   response?.code && Toster(STATUS_MSG[response.code]);
+      // }
+
+      let response;
+
+      if (selectedTask?.taskId) {
+        response = await updateAdminTask(selectedTask.taskId, formData);
+      } else {
+        response = await addNewTask(formData);
+      }
 
       if (response?.code === STATUS_CODES.SUCCESS) {
-        Toster('New task added successfully!', 'success');
-         onSuccess?.();
+        Toster(
+          selectedTask?.taskId
+            ? 'Task updated successfully!'
+            : 'New task added successfully!',
+          'success'
+        );
+        onSuccess?.();
         onClose();
       } else {
         response?.code && Toster(STATUS_MSG[response.code]);
       }
-
-      setIsLoading(false);
     } catch (error) {
       console.error('Error adding new task:', error);
+    } finally {
       setIsLoading(false);
     }
   };
 
-  const [selectedMembers, setSelectedMembers] = useState([]);
+  // const [selectedMembers, setSelectedMembers] = useState([]);
   const hourlyRateOptions = Array.from({ length: 150 }, (_, i) => ({
     _id: String(i + 1),
     value: String(i + 1),
@@ -121,9 +149,6 @@ const AddTaskModal = ({
     label: val?.value,
     value: val?.value,
   }));
-  const [descriptionCount, setDescriptionCount] = useState(0);
-
-  const [hours, setHours] = useState('');
 
   const descriptionRegister = register(
     'description',
@@ -133,39 +158,7 @@ const AddTaskModal = ({
     register('billableHours', ValidationSchema.billableHours);
   }, [register]);
 
-  // const [teamMembers, setTeamMembers] = useState([]);
-  // const getMembersList = useCallback(async () => {
-  //   try {
-  //     setIsLoading(true);
-
-  //     let params = {
-  //       status: '1',
-  //       page: 0,
-  //     };
-
-  //     const response = await fetchMembersList(params);
-
-  //     if (
-  //       response?.code === STATUS_CODES.SUCCESS &&
-  //       Array.isArray(response?.data?.memberList)
-  //     ) {
-  //       setTeamMembers(response?.data?.memberList);
-  //     } else {
-  //       setTeamMembers([]);
-  //       response.code && toast.error(STATUS_MSG[response.code]);
-  //     }
-  //   } catch (error) {
-  //   } finally {
-  //     setIsLoading(false);
-  //   }
-  // }, []);
-  // useEffect(() => {
-  //   getMembersList();
-  // }, []);
-
-  const [approvalTypesList, setApprovalTypesList] = useState([]);
-
-
+  // function for fetch approval list api
   const fetchApprovalTypes = useCallback(async () => {
     try {
       setIsLoading(true);
@@ -184,6 +177,8 @@ const AddTaskModal = ({
   useEffect(() => {
     fetchApprovalTypes();
   }, [fetchApprovalTypes]);
+
+  // function for show prefill these fields
   useEffect(() => {
     if (estimate) {
       setValue('estimate', estimate);
@@ -191,7 +186,7 @@ const AddTaskModal = ({
     if (invoice) {
       setValue('invoice', invoice);
     }
-  }, []); // empty dependency => only run once
+  }, []);
 
   useEffect(() => {
     if (approvalTypesList.length && approvalTypeId) {
@@ -199,12 +194,49 @@ const AddTaskModal = ({
       const found = approvalTypesList.find(
         (type) => type._id === approvalTypeId
       );
-      if (found) {
-        setApprovalId(found._id); // for controlled select
-        setValue('approval', found._id); // for react-hook-form
+
+      if (found && !taskId) {
+        setApprovalId(found._id);
+        setValue('approval', found._id);
       }
     }
-  }, [approvalTypesList, approvalTypeId, setValue]);
+  }, [approvalTypesList]);
+
+  // add task details api
+  const fetchAdminTaskDetails = useCallback(async () => {
+    if (!taskId) return;
+    try {
+      setIsLoading(true);
+      const response = await fetchTaskDetails(taskId);
+      if (response?.status === STATUS_CODES.SUCCESS) {
+        const taskData = response?.data?.data;
+
+        if (taskData) {
+          setValue('description', taskData.description || '');
+          setValue('estimate', taskData.estimate || '');
+          setValue('invoice', taskData.invoice || '');
+          setValue('taskStatus', taskData.taskStatus || '');
+          setValue('billableHours', taskData.billableHours ?? '');
+          setHours(taskData.billableHours ?? '');
+          setValue('teamMembers', taskData.assignees || []);
+          setValue('approval', taskData.approvalTypeId);
+          setApprovalId(taskData.approvalTypeId);
+        }
+      } else {
+        response?.code && toast.error(STATUS_MSG[response.code]);
+      }
+    } catch (error) {
+      console.error('Error fetching task details', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [taskId, setIsLoading]);
+
+  useEffect(() => {
+    if (taskId) {
+      fetchAdminTaskDetails(taskId);
+    }
+  }, [taskId, approvalTypeId]);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
@@ -216,12 +248,13 @@ const AddTaskModal = ({
         {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-[#217093] font-bold text-[16px] font-Figtree">
-            ADD TASK
+            {selectedTask?.taskId ? 'EDIT TASK' : 'ADD TASK'}
           </h2>
+
           <div className="flex justify-between">
-            {/* <div className="text-[#217093] font-Regular text-[16px] font-Figtree">
-              T00034
-            </div> */}
+            <div className="text-[#217093] font-Regular text-[16px] font-Figtree">
+              {selectedTask?.taskNumber}
+            </div>
             <Image
               onClick={onClose}
               src={images.iconModalCancel}
@@ -364,28 +397,6 @@ const AddTaskModal = ({
               APPROVAL
             </label>
             <div className="relative">
-              {/* <select
-                {...register('approval', ValidationSchema.approval)}
-                className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
-                value={approvalId}
-                onChange={(e) => {
-                  setApprovalId(e.target.value);
-                  setValue('approval', e.target.value);
-                  clearErrors('approval');
-                }}
-              >
-                <option value="">Select</option>
-
-                {approvalTypesList.map((val) => {
-                  return (
-                    <option key={val?._id} value={val?._id}>
-                      {val?.value}
-                    </option>
-                  );
-                })}
-               
-              </select> */}
-
               <select
                 {...register('approval', ValidationSchema.approval)}
                 className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
@@ -397,7 +408,7 @@ const AddTaskModal = ({
                 }}
               >
                 <option value="">Select</option>
-                {approvalTypesList.map((val) => (
+                {approvalTypesList?.map((val) => (
                   <option key={val._id} value={val._id}>
                     {val.value}
                   </option>

@@ -29,6 +29,9 @@ export const ADMIN_GENERATE_CLIENT_LINK_CODE = `${ADMIN_BASE}/client`;
 export const ADMIN_DASHBOARD_LIST = `${ADMIN_BASE}/profile/dashboard`;
 export const ADMIN_DASHBOARD_MEMBER_DETAILS = `${ADMIN_BASE}/profile/member`;
 export const ADMIN_ADD_NEW_TASK = `${ADMIN_BASE}/task`;
+export const ADMIN_UPDATE_TASK = `${ADMIN_BASE}/task`;
+export const ADMIN_TASK_DETAILS = `${ADMIN_BASE}/task`;
+
 export const ADMIN_SAVE_LOG_TIME = `${ADMIN_BASE}/task/log`;
 
 //member side apis
