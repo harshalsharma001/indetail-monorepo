@@ -29,7 +29,7 @@ module.exports = {
         blue: '#2489B3',
         darkBlue: '#0B5875',
         bluePrimary:"#2489b3",
-        yellow:"#f6f2bb",
+        yellow:"#F6F2BB",
         nuteralGrey:"#f7f7f7",
         ghostWhite:"#F0F0F0",
         softGray:"#e7e7e7",
@@ -38,7 +38,8 @@ module.exports = {
         mediumGray:"#a3a3a3",
         softRed:"#fa626b",
         navLinkColor:"#0A0A0A",
-        navyBlue:"#0b5878"
+        navyBlue:"#0b5878",
+        lightWhite:"#F9F9F9"
 
       },
     },

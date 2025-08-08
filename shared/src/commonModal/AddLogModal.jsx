@@ -1,12 +1,24 @@
-'use client'
+'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { images } from '../utils/Images';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { ValidationSchema } from '../utils/ValidationSchema';
+import { UserContext } from '../Context/UserContext';
+import { saveLogTime } from '../services/APIClient';
+import { STATUS_CODES } from '../utils/statusCode';
+import { STATUS_MSG } from '../utils/statusMsg';
+import Toster from '../utils/Toaster';
 
-const AddLogModal = ({ onClose }) => {
+
+const AddLogModal = ({ onClose, projectId, selectedTask, onSuccess }) => {
   const {
     register,
     setValue,
@@ -18,8 +30,11 @@ const AddLogModal = ({ onClose }) => {
   const modalRef = useRef(null);
   const descriptionRegister = register(
     'description',
-    ValidationSchema.description
+    ValidationSchema.descriptionLog
   );
+  const taskId = selectedTask?.taskId || null;
+  
+
   const [descriptionCount, setDescriptionCount] = useState(0);
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -34,49 +49,46 @@ const AddLogModal = ({ onClose }) => {
       document.removeEventListener('mousedown', handleOutsideClick);
     };
   }, [onClose]);
-   useEffect(() => {
+  useEffect(() => {
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = '';
     };
   }, []);
-  const hourlyRateOptions = [
-    { _id: '1', value: '1' },
-    { _id: '2', value: '2' },
-    { _id: '3', value: '3' },
-    { _id: '4', value: '4' },
-    { _id: '5', value: '5' },
-    { _id: '6', value: '6' },
-  ];
+  const [isBillableHours, setIsBillableHours] = useState('');
+  const [isLoggedHours, setIsLoggedHours] = useState('');
 
-  const onSubmit = (data) => {
-    console.log('Submitted data:', data);
-    onClose();
-  };
-  const saveLogTimeCall = useCallback(async (values) => {
+  const { setIsLoading } = useContext(UserContext);
+
+  const onSubmit = async (data) => {
     try {
       setIsLoading(true);
 
       const formData = new FormData();
-      formData.append('description', values.description);
-      formData.append('billableHours', values.billableHours);
-      formData.append('assignees', values.teamMembers);
-      formData.append('approvalTypeId', values.approvalTypeId);
+      formData.append('projectId', projectId);
+      formData.append('taskId', taskId);
+      formData.append('date', data.date);
+      formData.append('actualHours', data.loggedHours);
+      formData.append('billableHours', data.billableHours);
+     formData.append('note', data.description || '');
 
-      const response = await addNewTask(formData);
+      const response = await saveLogTime(formData);
 
       if (response?.code === STATUS_CODES.SUCCESS) {
-        toast.success('New task added successfully!');
+        Toster('Log time added successfully!', 'success');
+        onSuccess?.();
+        onClose();
       } else {
-        response?.code && toast.error(STATUS_MSG[response.code]);
+        response?.code && Toster(STATUS_MSG[response.code]);
       }
 
       setIsLoading(false);
     } catch (error) {
-      console.error('Error adding new task:', error);
+      console.error('Error adding log Time:', error);
       setIsLoading(false);
     }
-  }, []);
+  };
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
       <form
@@ -118,71 +130,60 @@ const AddLogModal = ({ onClose }) => {
 
         {/* Logged + Billable Hours */}
         <div className="flex gap-2">
-          <div className="mt-2 flex-1">
-            <label className="text-[13px] text-black font-Figtree">
+          <div className="mt-2">
+            <label
+              htmlFor="billableHours"
+              className="font-Medium text-[13px] text-[#000000] font-Figtree "
+            >
               Logged Hours
             </label>
-            <div className="relative">
-              <select
-                {...register('loggedHours', {
-                  required: 'Logged hours is required',
-                })}
-                className="appearance-none mt-1 w-full rounded px-1 sm:px-3 py-2 text-[13px] bg-[#F3F3F3] text-black font-Figtree cursor-pointer"
-              >
-                <option value="">Select logged hours</option>
-                {hourlyRateOptions.map((val) => (
-                  <option key={val._id} value={val.value}>
-                    {val.value}
-                  </option>
-                ))}
-              </select>
-              <div className="absolute inset-y-0 right-1 flex items-center justify-center top-5 ml-2 -translate-y-1/2 pointer-events-none">
-                <Image
-                  src={images.iconhourdropdown}
-                  alt="arrow"
-                  width={11}
-                  height={9}
-                  className="ml-3 object-contain"
-                />
-              </div>
-            </div>
+
+            <input
+              type="number"
+              id="loggedHours"
+              {...register('loggedHours', ValidationSchema.loggedHours)}
+              className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
+              placeholder="Enter logged hours"
+              value={isLoggedHours}
+              onChange={(e) => {
+                setIsLoggedHours(e.target.value);
+                setValue('loggedHours', e.target.value, {
+                  shouldValidate: true,
+                });
+                clearErrors('loggedHours');
+              }}
+            />
             {errors.loggedHours && (
-              <p className="text-red-500 text-xs mt-1">
+              <p className="text-red-600 text-[12px] mt-1">
                 {errors.loggedHours.message}
               </p>
             )}
           </div>
-
-          <div className="mt-2 flex-1">
-            <label className="text-[13px] text-black font-Figtree">
+          <div className="mt-2">
+            <label
+              htmlFor="billableHours"
+              className="font-Medium text-[13px] text-[#000000] font-Figtree "
+            >
               Billable Hours
             </label>
-            <div className="relative">
-              <select
-                {...register('billableHours', {
-                  required: 'Billable hours is required',
-                })}
-                className="appearance-none mt-1 w-full rounded px-1 sm:px-3 py-2 text-[13px] bg-[#F3F3F3] text-black font-Figtree cursor-pointer"
-              >
-                <option value="">Select billable hours</option>
-                {hourlyRateOptions.map((val) => (
-                  <option key={val._id} value={val.value}>
-                    {val.value}
-                  </option>
-                ))}
-              </select>
-              <div className="absolute inset-y-0 right-1 flex items-center justify-center top-5 ml-2 -translate-y-1/2 pointer-events-none">
-                <Image
-                  src={images.iconhourdropdown}
-                  alt="arrow"
-                  width={11}
-                  height={9}
-                  className="ml-3 object-contain"
-                />
-              </div>
-            </div>
+
+            <input
+              type="number"
+              id="billableHours"
+              {...register('billableHours', ValidationSchema.billableHours)}
+              className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
+              placeholder="Enter billable hours"
+              value={isBillableHours}
+              onChange={(e) => {
+                setIsBillableHours(e.target.value);
+                setValue('billableHours', e.target.value, {
+                  shouldValidate: true,
+                });
+                clearErrors('billableHours');
+              }}
+            />
             {errors.billableHours && (
-              <p className="text-red-500 text-xs mt-1">
+              <p className="text-red-600 text-[12px] mt-1">
                 {errors.billableHours.message}
               </p>
             )}
@@ -209,11 +210,16 @@ const AddLogModal = ({ onClose }) => {
             className="w-full border border-white rounded px-4 py-2 text-[13px] text-black bg-[#F3F3F3] font-Figtree focus:outline-none"
           />
         </div>
-
+       
         <div className="text-[11px] text-[#217093] font-Figtree font-medium  flex justify-between">
           <span>Max 800 characters</span>
           <span>Count {descriptionCount}</span>
         </div>
+             {errors.description && (
+            <p className="text-red-600 text-[12px]">
+              {errors.description.message}
+            </p>
+          )}
         {/* Buttons */}
         <div className="flex justify-between items-center mt-3">
           <button

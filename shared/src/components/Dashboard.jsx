@@ -8,14 +8,7 @@ import ProgressBar from '../commonComponents/ProgressBar';
 
 export default function Dashboard() {
   const router = useRouter();
-  // useEffect(() => {
-  //   const authToken = Cookies.get("authToken");
-  //   console.log("authToken", authToken);
 
-  //   if (!authToken) {
-  //     router.push("/authStack/login");
-  //   }
-  // }, []);
   const [selectedMonth, setSelectedMonth] = useState('December 2025');
   const [selectedMonthIndex, setSelectedMonthIndex] = useState(11);
 
@@ -69,9 +62,7 @@ export default function Dashboard() {
         >
           Team Members
         </div>
-       
-      
-       
+
         <div className="w-10 h-10" />
       </div>
     </CommonLayout>
