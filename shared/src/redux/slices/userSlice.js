@@ -23,10 +23,15 @@ export const handleAdminLogin = createAsyncThunk(
 
 //  Member Login
 export const handleMemberLogin = createAsyncThunk(
+
+ 
   'user/handleMemberLogin',
   async (formData, { rejectWithValue }) => {
+   
     try {
       const response = await memberLogin(formData);
+
+      console.log('Member login response:', response);
       return response;
     } catch (error) {
       return rejectWithValue(error?.response?.data || error.message);
@@ -60,7 +65,7 @@ const userSlice = createSlice({
       .addCase(handleAdminLogin.fulfilled, (state, { payload }) => {
         state.isLoading = false;
         state.userDetail = {
-          ...payload.data,
+          ...payload?.data,
           type: PROJECT_TYPES.ADMIN,
         };
       })
@@ -76,7 +81,7 @@ const userSlice = createSlice({
       .addCase(handleMemberLogin.fulfilled, (state, { payload }) => {
         state.isLoading = false;
         state.userDetail = {
-          ...payload.data,
+          ...payload?.data,
           type: PROJECT_TYPES.TEAM_MEMBER,
         };
       })
