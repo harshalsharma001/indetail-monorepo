@@ -57,10 +57,10 @@ export const ValidationSchema = {
       value: 50,
       message: 'First name must not exceed 50 characters',
     },
-    pattern: {
-      value: /^[a-zA-Z\s]+$/,
-      message: 'First name can only contain letters and spaces',
-    },
+    // pattern: {
+    //   value: /^[a-zA-Z\s]+$/,
+    //   message: 'First name can only contain letters and spaces',
+    // },
   },
   surname: {
     required: 'Surname is required',
@@ -72,10 +72,10 @@ export const ValidationSchema = {
       value: 50,
       message: 'Surname must not exceed 50 characters',
     },
-    pattern: {
-      value: /^[a-zA-Z\s]+$/,
-      message: 'Surname can only contain letters and spaces',
-    },
+    // pattern: {
+    //   value: /^[a-zA-Z\s]+$/,
+    //   message: 'Surname can only contain letters and spaces',
+    // },
   },
 
   timeSheetInitials: {
@@ -176,10 +176,10 @@ export const ValidationSchema = {
 
   assignTo: {
     required: 'Assignee is required',
-    pattern: {
-      value: /^[a-zA-Z\s]+$/,
-      message: 'Name can only contain letters and spaces',
-    },
+    // pattern: {
+    //   value: /^[a-zA-Z\s]+$/,
+    //   message: 'Name can only contain letters and spaces',
+    // },
     minLength: {
       value: 2,
       message: 'Name must be at least 2 characters',
