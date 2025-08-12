@@ -246,14 +246,14 @@ export default function AdminSetting() {
       />
       <div className="mx-auto w-full">
         <div className="flex w-full px-3 sm:px-8 ">
-          <div className="bg-whiteflex flex-col mt-5  sm:mt-8  w-full    ">
+          <div className="bg-whiteflex flex-col mt-3  sm:mt-3  w-full    ">
             <div
               className="sm:text-[28px] text-[20px] text-black !font-helvetica"
               style={{ fontWeight: 400 }}
             >
               Settings
             </div>
-            <div className="flex gap-1 mt-5 mb-2 text-[12px] font-Figtree font-medium">
+            <div className="flex gap-1 mt-4 mb-2 text-[12px] font-Figtree font-medium">
               {tabOptions.map((tab, index) => (
                 <React.Fragment key={tab}>
                   <span
