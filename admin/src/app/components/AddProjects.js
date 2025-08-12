@@ -863,20 +863,23 @@ export default function AddProjects() {
                       className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 pl-9 text-[13px] text-black font-figtree"
                       placeholder="00000"
                       {...register('estimate', {
-                        required: 'Estimate is required',
+                        minLength: {
+                          value: 5,
+                          message: 'Estimate must be a 5-digit number',
+                        },
                       })}
-                      // {...register("estimate")}
                       onInput={(e) => {
                         e.target.value = e.target.value
-                          .replace(/[^0-9]/g, '')
-                          .slice(0, 5); // Only digits, max 5
-                        cleanInputSpaces?.(e); // Optional: keep your existing cleaning function
+                          .replace(/[^0-9]/g, '') // Only allow digits
+                          .slice(0, 5); // Limit input to 5 digits
+                        cleanInputSpaces?.(e); // Optional: clean any spaces if needed
                       }}
                     />
                     <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[13px] font-bold text-black font-figtree">
                       CE
                     </span>
                   </div>
+
                   {errors.estimate && (
                     <span className="text-red-500 text-xs">
                       {errors.estimate.message}
@@ -893,7 +896,11 @@ export default function AddProjects() {
                       className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 pl-8 text-[13px] text-black font-figtree"
                       placeholder="00000"
                       {...register('invoice', {
-                        required: 'Invoice is required',
+                        // required: 'Invoice is required',
+                        minLength: {
+                          value: 5,
+                          message: 'Invoice must be a 5-digit number',
+                        },
                       })}
                       onInput={(e) => {
                         e.target.value = e.target.value
