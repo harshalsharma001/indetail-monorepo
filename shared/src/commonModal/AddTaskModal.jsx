@@ -154,9 +154,9 @@ const AddTaskModal = ({
     'description',
     ValidationSchema.description
   );
-  useEffect(() => {
-    register('billableHours', ValidationSchema.billableHours);
-  }, [register]);
+  // useEffect(() => {
+  //   register('billableHours', ValidationSchema.billableHours);
+  // }, [register]);
 
   // function for fetch approval list api
   const fetchApprovalTypes = useCallback(async () => {
@@ -312,7 +312,7 @@ const AddTaskModal = ({
             Billable Hours
           </label>
 
-          <input
+          {/* <input
             type="number"
             id="billableHours"
             {...register('billableHours', ValidationSchema.billableHours)}
@@ -329,6 +329,41 @@ const AddTaskModal = ({
           />
           {errors.billableHours && (
             <p className="text-red-600 text-[12px] mt-1">
+              {errors.billableHours.message}
+            </p>
+          )} */}
+
+          <div className="relative">
+            <select
+              id="billableHours"
+              aria-label="Target Hours"
+              className="w-full h-[38px] bg-[#F3F3F3] text-[13px] font-normal text-black rounded-[4px] px-[12px] appearance-none outline-none pr-8 cursor-pointer font-[HelveticaNeue, -apple-system, Roboto, Helvetica, sans-serif]"
+              {...register('billableHours', {
+                required: 'Target hours is required',
+              })}
+            >
+              <option value="">Select Hours</option>
+              {Array.from({ length: 150 }, (_, i) => i + 1).map((hour) => (
+                <option key={hour} value={hour}>
+                  {hour} {hour > 1 ? 'hours' : 'hour'}
+                </option>
+              ))}
+            </select>
+            {/* Custom Arrow */}
+            <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+              <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
+                <path
+                  fillRule="evenodd"
+                  clipRule="evenodd"
+                  d="M5.25 9L0 0L10.5 0L5.25 9Z"
+                  fill="#D1D1D1"
+                />
+              </svg>
+            </div>
+          </div>
+
+          {errors.billableHours && (
+            <p className="text-red-500 text-xs mt-1">
               {errors.billableHours.message}
             </p>
           )}

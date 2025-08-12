@@ -617,7 +617,7 @@ export default function AddTeamMembers() {
                           'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
                       }}
                     >
-                      EDIT PROFILE
+                    SAVE PROFILE
                     </button>
                   )}
                 </div>
