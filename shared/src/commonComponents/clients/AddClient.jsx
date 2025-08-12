@@ -280,7 +280,12 @@ export default function AddClient() {
                     id="notes"
                     rows={4}
                     placeholder="Client Notes..."
-                    {...register('notes', sanitizeHtmlTags())}
+
+                     {...register('notes', {
+                      ...ValidationSchema.notes,
+                      ...sanitizeHtmlTags(),
+                    })}
+                    // {...register('notes', sanitizeHtmlTags())}
                     className="w-full border border-white rounded px-4 py-2 text-[13px] text-black bg-white font-normal font-Figtree focus:outline-none"
                     style={{
                       fontFamily:

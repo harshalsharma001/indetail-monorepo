@@ -57,10 +57,10 @@ export const ValidationSchema = {
       value: 50,
       message: 'First name must not exceed 50 characters',
     },
-    pattern: {
-      value: /^[a-zA-Z\s]+$/,
-      message: 'First name can only contain letters and spaces',
-    },
+    // pattern: {
+    //   value: /^[a-zA-Z\s]+$/,
+    //   message: 'First name can only contain letters and spaces',
+    // },
   },
   surname: {
     required: 'Surname is required',
@@ -72,10 +72,10 @@ export const ValidationSchema = {
       value: 50,
       message: 'Surname must not exceed 50 characters',
     },
-    pattern: {
-      value: /^[a-zA-Z\s]+$/,
-      message: 'Surname can only contain letters and spaces',
-    },
+    // pattern: {
+    //   value: /^[a-zA-Z\s]+$/,
+    //   message: 'Surname can only contain letters and spaces',
+    // },
   },
 
   timeSheetInitials: {
@@ -109,6 +109,18 @@ export const ValidationSchema = {
     },
   },
 
+   billableHours: {
+    required: 'Target hours is required',
+    pattern: {
+      value: /^\d+$/,
+      message: 'Please enter a valid number for target hours',
+    },
+    min: {
+      value: 0,
+      message: 'Target hours must be a positive number',
+    },
+  },
+
   clientName: {
     required: 'Client name is required',
     minLength: {
@@ -116,13 +128,22 @@ export const ValidationSchema = {
       message: 'Client name must be at least 3 characters',
     },
     maxLength: {
-      value: 20,
-      message: 'Client name must not exceed 20 characters',
+      value: 100,
+      message: 'Client name must not exceed 100 characters',
     },
-    pattern: {
-      value: /^[a-zA-Z\s]+$/,
-      message: 'Client name can only contain letters and spaces',
+    // pattern: {
+    //   value: /^[a-zA-Z\s]+$/,
+    //   message: 'Client name can only contain letters and spaces',
+    // },
+  },
+
+  notes: {
+   
+    maxLength: {
+      value: 500,
+      message: 'Notes must not exceed 500 characters',
     },
+    
   },
   description: {
     required: 'Description is required',
@@ -155,10 +176,10 @@ export const ValidationSchema = {
 
   assignTo: {
     required: 'Assignee is required',
-    pattern: {
-      value: /^[a-zA-Z\s]+$/,
-      message: 'Name can only contain letters and spaces',
-    },
+    // pattern: {
+    //   value: /^[a-zA-Z\s]+$/,
+    //   message: 'Name can only contain letters and spaces',
+    // },
     minLength: {
       value: 2,
       message: 'Name must be at least 2 characters',

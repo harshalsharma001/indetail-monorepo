@@ -178,7 +178,7 @@ export default function AdminClient() {
         <div className="flex w-full px-3 sm:px-8">
           <div className="flex flex-col w-full bg-white">
             {/* Header */}
-            <div className="mt-5 sm:mt-4 w-full flex justify-between items-center">
+            <div className="mt-3 sm:mt-3 w-full flex justify-between items-center">
               <div
                 className="sm:text-[28px] text-[20px] text-black font-helvetica"
                 style={{ fontWeight: 400 }}
@@ -211,7 +211,7 @@ export default function AdminClient() {
             </div>
 
             {/* Tabs */}
-            <div className="ml-1.5 flex items-center gap-2 text-[12px] font-figtree font-medium mt-4">
+            <div className=" flex items-center gap-2 text-[12px] font-figtree font-medium mt-4">
               <button
                 onClick={() => setActiveTab('ACTIVE')}
                 className={`px-3 py-1  transition duration-200 ${

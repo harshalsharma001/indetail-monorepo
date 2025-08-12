@@ -24,27 +24,27 @@ export default function AddProjects() {
   const { setIsLoading } = useContext(UserContext);
 
   const searchParams = useSearchParams();
-  const projectId = searchParams.get("id");
+  const projectId = searchParams.get('id');
 
-  const [projectType, setProjectType] = useState("single");
+  const [projectType, setProjectType] = useState('single');
 
   const currentYear = new Date().getFullYear();
   // generate the next 6 years dynamically starting from the current year
   const years = Array.from({ length: 6 }, (_, i) => currentYear + i);
 
   const months = [
-    { title: "Jan", value: 1 },
-    { title: "Feb", value: 2 },
-    { title: "Mar", value: 3 },
-    { title: "Apr", value: 4 },
-    { title: "May", value: 5 },
-    { title: "Jun", value: 6 },
-    { title: "Jul", value: 7 },
-    { title: "Aug", value: 8 },
-    { title: "Sep", value: 9 },
-    { title: "Oct", value: 10 },
-    { title: "Nov", value: 11 },
-    { title: "Dec", value: 12 },
+    { title: 'Jan', value: 1 },
+    { title: 'Feb', value: 2 },
+    { title: 'Mar', value: 3 },
+    { title: 'Apr', value: 4 },
+    { title: 'May', value: 5 },
+    { title: 'Jun', value: 6 },
+    { title: 'Jul', value: 7 },
+    { title: 'Aug', value: 8 },
+    { title: 'Sep', value: 9 },
+    { title: 'Oct', value: 10 },
+    { title: 'Nov', value: 11 },
+    { title: 'Dec', value: 12 },
   ];
 
   // const [selectedData, setSelectedData] = useState([]);
@@ -60,11 +60,11 @@ export default function AddProjects() {
   const [hourlyRate, setHourlyRate] = useState([]);
   const [approvalType, setApprovalType] = useState([]);
   const [teamMembers, setTeamMembers] = useState([]);
-  const [client, setClient] = useState("");
-  const [rate, setRate] = useState("");
-  const [approvalId, setSetApprovalId] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [endDate, setEndDate] = useState("");
+  const [client, setClient] = useState('');
+  const [rate, setRate] = useState('');
+  const [approvalId, setSetApprovalId] = useState('');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [deleteModal, setDeleteModal] = useState({
     isOpen: false,
   });
@@ -82,17 +82,17 @@ export default function AddProjects() {
     clearErrors,
   } = useForm({
     defaultValues: {
-      client: "",
-      projectTitle: "",
-      projectType: "single",
-      startDate: "",
-      endDate: "",
-      brief: "",
-      hourlyRate: "",
-      poNumber: "",
-      approval: "",
-      estimate: "",
-      invoice: "",
+      client: '',
+      projectTitle: '',
+      projectType: 'single',
+      startDate: '',
+      endDate: '',
+      brief: '',
+      hourlyRate: '',
+      poNumber: '',
+      approval: '',
+      estimate: '',
+      invoice: '',
       teamMembers: [],
       addTasks: true,
       clientView: true,
@@ -100,12 +100,12 @@ export default function AddProjects() {
     },
   });
 
-  const projectTypeWatch = watch("projectType");
+  const projectTypeWatch = watch('projectType');
 
   const getClientList = useCallback(async () => {
     try {
       let params = {
-        status: "1",
+        status: '1',
         page: 0,
       };
       const response = await fetchClientList(params);
@@ -136,7 +136,7 @@ export default function AddProjects() {
       setIsLoading(true);
 
       let params = {
-        status: "1",
+        status: '1',
         page: 0,
       };
 
@@ -164,22 +164,22 @@ export default function AddProjects() {
   }, []);
 
   useEffect(() => {
-    const typeParam = searchParams.get("type");
+    const typeParam = searchParams.get('type');
     if (
-      pathname === "/repeating-projects/add-projects-repeating-admin" ||
-      typeParam === "repeating"
+      pathname === '/repeating-projects/add-projects-repeating-admin' ||
+      typeParam === 'repeating'
     ) {
-      setProjectType("repeating");
-      setValue("projectType", "repeating");
-      setValue("startDate", "");
-      setValue("endDate", "");
+      setProjectType('repeating');
+      setValue('projectType', 'repeating');
+      setValue('startDate', '');
+      setValue('endDate', '');
     }
   }, [pathname, searchParams]);
 
   function convertToMonthInputFormat(monthStr) {
     const date = new Date(monthStr); // Parses "Jul 2025"
     const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0"); // Month is 0-indexed
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
     return `${year}-${month}`; // Returns "2025-07"
   }
 
@@ -189,17 +189,17 @@ export default function AddProjects() {
       const response = await fetchProjectDetails(projectId);
       if (response?.code === STATUS_CODES.SUCCESS && response.data) {
         const data = response.data?.project;
-        setValue("client", data.clientId || "");
-        setClient(data.clientId || "");
-        setValue("projectTitle", data.projectTitle);
-        setValue("projectType", data.projectType);
+        setValue('client', data.clientId || '');
+        setClient(data.clientId || '');
+        setValue('projectTitle', data.projectTitle);
+        setValue('projectType', data.projectType);
         setProjectType(data.projectType);
 
-        if (data.projectType == "single") {
+        if (data.projectType == 'single') {
           setStartDate(data.startDate);
           setEndDate(data.deadlineDate);
-          setValue("startDate", data.startDate);
-          setValue("endDate", data.deadlineDate);
+          setValue('startDate', data.startDate);
+          setValue('endDate', data.deadlineDate);
         } else {
           // setStartDate(convertToMonthInputFormat(data.startMonth));
           // setEndDate(convertToMonthInputFormat(data.endMonth));
@@ -214,18 +214,18 @@ export default function AddProjects() {
             }) || []
           );
         }
-        setValue("brief", data.brief);
-        setValue("hourlyRate", data.defaultHourlyRate?.toString() || "");
-        setRate(data.defaultHourlyRate?.toString() || "");
-        setValue("poNumber", data.purchaseOrderNumber);
-        setValue("approval", data?.approvalTypeId);
+        setValue('brief', data.brief);
+        setValue('hourlyRate', data.defaultHourlyRate?.toString() || '');
+        setRate(data.defaultHourlyRate?.toString() || '');
+        setValue('poNumber', data.purchaseOrderNumber);
+        setValue('approval', data?.approvalTypeId);
         setSetApprovalId(data?.approvalTypeId);
-        setValue("estimate", data.estimate);
-        setValue("invoice", data.invoice);
-        setValue("teamMembers", data.teamMembers || []);
-        setValue("addTasks", data.addTasks);
-        setValue("clientView", data.clientView);
-        setValue("active", data.isActive);
+        setValue('estimate', data.estimate);
+        setValue('invoice', data.invoice);
+        setValue('teamMembers', data.teamMembers || []);
+        setValue('addTasks', data.addTasks);
+        setValue('clientView', data.clientView);
+        setValue('active', data.isActive);
       }
     } catch (error) {
     } finally {
@@ -241,21 +241,21 @@ export default function AddProjects() {
 
   // Add this helper function near the top of the component
   function formatMonthYear(ym) {
-    if (!ym) return "";
-    const [year, month] = ym.split("-");
+    if (!ym) return '';
+    const [year, month] = ym.split('-');
     const monthNames = [
-      "Jan",
-      "Feb",
-      "Mar",
-      "Apr",
-      "May",
-      "Jun",
-      "Jul",
-      "Aug",
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec",
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return `${monthNames[parseInt(month, 10) - 1]} ${year}`;
   }
@@ -266,13 +266,13 @@ export default function AddProjects() {
       setIsLoading(true);
 
       const formData = new FormData();
-      formData.append("clientId", data.client);
-      formData.append("projectTitle", data.projectTitle);
-      formData.append("projectType", data.projectType);
+      formData.append('clientId', data.client);
+      formData.append('projectTitle', data.projectTitle);
+      formData.append('projectType', data.projectType);
 
-      if (data.projectType == "single") {
-        formData.append("startDate", data.startDate);
-        formData.append("deadlineDate", data.endDate);
+      if (data.projectType == 'single') {
+        formData.append('startDate', data.startDate);
+        formData.append('deadlineDate', data.endDate);
       } else {
         // formData.append("startMonth", formatMonthYear(data.startDate));
         // formData.append("endMonth", formatMonthYear(data.endDate));
@@ -281,29 +281,29 @@ export default function AddProjects() {
           (item) => item.months.length > 0
         );
 
-        if (!hasAtLeastOneMonth && projectType == "repeating") {
-          setError("repeatingMonths", {
-            type: "manual",
-            message: "Select at least one month.",
+        if (!hasAtLeastOneMonth && projectType == 'repeating') {
+          setError('repeatingMonths', {
+            type: 'manual',
+            message: 'Select at least one month.',
           });
           return;
         } else {
-          clearErrors("repeatingMonths");
+          clearErrors('repeatingMonths');
         }
 
-        formData.append("repeatingMonths", JSON.stringify(selectedData));
+        formData.append('repeatingMonths', JSON.stringify(selectedData));
       }
 
-      formData.append("brief", data.brief);
-      formData.append("defaultHourlyRate", data.hourlyRate);
-      formData.append("purchaseOrderNumber", data.poNumber);
-      formData.append("approvalTypeId", data.approval);
-      data.estimate && formData.append("estimate", data.estimate);
-      data.invoice && formData.append("invoice", data.invoice);
-      formData.append("teamMembers", data.teamMembers);
-      formData.append("addTasks", data.addTasks);
-      formData.append("clientView", data.clientView);
-      formData.append("isActive", data.active ? 1 : 0);
+      formData.append('brief', data.brief);
+      formData.append('defaultHourlyRate', data.hourlyRate);
+      formData.append('purchaseOrderNumber', data.poNumber);
+      formData.append('approvalTypeId', data.approval);
+      data.estimate && formData.append('estimate', data.estimate);
+      data.invoice && formData.append('invoice', data.invoice);
+      formData.append('teamMembers', data.teamMembers);
+      formData.append('addTasks', data.addTasks);
+      formData.append('clientView', data.clientView);
+      formData.append('isActive', data.active ? 1 : 0);
 
       const response = projectId
         ? await updateProjectDetails(projectId, formData)
@@ -312,14 +312,14 @@ export default function AddProjects() {
       if (response?.code === STATUS_CODES.SUCCESS) {
         Toster(
           projectId
-            ? "Project updated successfully!"
-            : "Project added successfully!",
-          "success"
+            ? 'Project updated successfully!'
+            : 'Project added successfully!',
+          'success'
         );
-        if (data.projectType == "single") {
-         router.push('/projects/single-projects-admin');
+        if (data.projectType == 'single') {
+          router.push('/projects/single-projects-admin');
         } else {
-          router.push("/projects/repeating-projects-admin");
+          router.push('/projects/repeating-projects-admin');
         }
       }
     } catch (error) {
@@ -333,12 +333,12 @@ export default function AddProjects() {
       setIsLoading(true);
       const response = await deleteProject(projectId);
       if (response?.code === STATUS_CODES.SUCCESS) {
-        Toster("Project deleted successfully.", "success");
+        Toster('Project deleted successfully.', 'success');
         handleCloseModal();
-        if (projectType == "single") {
-          router.push("/projects/single-projects-admin");
+        if (projectType == 'single') {
+          router.push('/projects/single-projects-admin');
         } else {
-          router.push("/projects/repeating-projects-admin");
+          router.push('/projects/repeating-projects-admin');
         }
       }
     } catch (error) {
@@ -393,7 +393,7 @@ export default function AddProjects() {
         return [...prev, { year: selectedYear, months: [monthValue] }];
       }
     });
-    clearErrors("repeatingMonths"); // Clear error when user interacts
+    clearErrors('repeatingMonths'); // Clear error when user interacts
   };
 
   useEffect(() => {
@@ -401,13 +401,13 @@ export default function AddProjects() {
       (item) => item?.months?.length > 0
     );
 
-    if (!hasAtLeastOneMonth && isSubmitted && projectType == "repeating") {
-      setError("repeatingMonths", {
-        type: "manual",
-        message: "Select at least one month.",
+    if (!hasAtLeastOneMonth && isSubmitted && projectType == 'repeating') {
+      setError('repeatingMonths', {
+        type: 'manual',
+        message: 'Select at least one month.',
       });
     } else {
-      clearErrors("repeatingMonths");
+      clearErrors('repeatingMonths');
     }
   }, [selectedData, isSubmitted, projectType]);
 
@@ -451,12 +451,12 @@ export default function AddProjects() {
                 <div className="relative">
                   <select
                     className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 text-[13px] text-black font-figtree appearance-none cursor-pointer"
-                    {...register("client", { required: "Client is required" })}
+                    {...register('client', { required: 'Client is required' })}
                     value={client}
                     onChange={(e) => {
                       setClient(e.target.value);
-                      setValue("client", e.target.value);
-                      clearErrors("client"); // Clear error when user interacts
+                      setValue('client', e.target.value);
+                      clearErrors('client'); // Clear error when user interacts
                     }}
                   >
                     <option value="">Select Client</option>
@@ -495,8 +495,8 @@ export default function AddProjects() {
                   type="text"
                   className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-figtree"
                   placeholder="Input Project Title"
-                  {...register("projectTitle", {
-                    required: "Project title is required",
+                  {...register('projectTitle', {
+                    required: 'Project title is required',
                   })}
                   onInput={cleanInputSpaces}
                 />
@@ -514,28 +514,28 @@ export default function AddProjects() {
                 </label>
                 <div className="flex flex-wrap gap-y-3 gap-x-4 max-w-full md:max-w-[700px]">
                   {/* Single Project */}
-                  {showProjectType("single") && (
+                  {showProjectType('single') && (
                     <div
                       className={`flex items-center space-x-3 px-4 py-3 rounded border cursor-pointer w-full md:w-[calc(50%-8px)] ${
-                        projectType === "single"
-                          ? "border-[#269CCD] bg-white"
-                          : "border-[#D2D2D2] bg-white"
+                        projectType === 'single'
+                          ? 'border-[#269CCD] bg-white'
+                          : 'border-[#D2D2D2] bg-white'
                       }`}
                       onClick={() => {
-                        setProjectType("single");
-                        setValue("projectType", "single");
-                        setValue("startDate", "");
-                        setValue("endDate", "");
+                        setProjectType('single');
+                        setValue('projectType', 'single');
+                        setValue('startDate', '');
+                        setValue('endDate', '');
                       }}
                     >
                       <div
                         className={`w-3 h-3 rounded-full ${
-                          projectType === "single"
-                            ? "bg-[#269CCD]"
-                            : "border border-[#CECECE] bg-[#E7E7E7]"
+                          projectType === 'single'
+                            ? 'bg-[#269CCD]'
+                            : 'border border-[#CECECE] bg-[#E7E7E7]'
                         } flex items-center justify-center`}
                       >
-                        {projectType === "single" && (
+                        {projectType === 'single' && (
                           <div className="w-1 h-1 bg-white rounded-full"></div>
                         )}
                       </div>
@@ -545,28 +545,28 @@ export default function AddProjects() {
                     </div>
                   )}
                   {/* Repeating Project */}
-                  {showProjectType("repeating") && (
+                  {showProjectType('repeating') && (
                     <div
                       className={`flex items-center space-x-3 px-4 py-3 rounded border cursor-pointer w-full md:w-[calc(50%-8px)] ${
-                        projectType === "repeating"
-                          ? "border-[#269CCD] bg-white"
-                          : "border-[#D2D2D2] bg-white"
+                        projectType === 'repeating'
+                          ? 'border-[#269CCD] bg-white'
+                          : 'border-[#D2D2D2] bg-white'
                       }`}
                       onClick={() => {
-                        setProjectType("repeating");
-                        setValue("projectType", "repeating");
-                        setValue("startDate", "");
-                        setValue("endDate", "");
+                        setProjectType('repeating');
+                        setValue('projectType', 'repeating');
+                        setValue('startDate', '');
+                        setValue('endDate', '');
                       }}
                     >
                       <div
                         className={`w-3 h-3 rounded-full ${
-                          projectType === "repeating"
-                            ? "bg-[#269CCD]"
-                            : "border border-[#CECECE] bg-[#E7E7E7]"
+                          projectType === 'repeating'
+                            ? 'bg-[#269CCD]'
+                            : 'border border-[#CECECE] bg-[#E7E7E7]'
                         } flex items-center justify-center`}
                       >
-                        {projectType === "repeating" && (
+                        {projectType === 'repeating' && (
                           <div className="w-1 h-1 bg-white rounded-full"></div>
                         )}
                       </div>
@@ -579,23 +579,23 @@ export default function AddProjects() {
               </div>
 
               {/* Date Fields */}
-              {projectType === "single" && (
+              {projectType === 'single' && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
                   <div>
                     <label className="block text-[12px] text-black mb-2 font-figtree">
-                      {projectType === "single" ? "Start Date" : "Start Month"}
+                      {projectType === 'single' ? 'Start Date' : 'Start Month'}
                     </label>
                     <div className="relative">
                       <input
-                        type={projectType === "single" ? "date" : "month"}
+                        type={projectType === 'single' ? 'date' : 'month'}
                         className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
-                        {...register("startDate", {
+                        {...register('startDate', {
                           validate: (value) => {
-                            if (projectTypeWatch === "single" && !value) {
-                              return "Start date is required";
+                            if (projectTypeWatch === 'single' && !value) {
+                              return 'Start date is required';
                             }
-                            if (projectTypeWatch === "repeating" && !value) {
-                              return "Start month is required";
+                            if (projectTypeWatch === 'repeating' && !value) {
+                              return 'Start month is required';
                             }
                             return true;
                           },
@@ -603,8 +603,8 @@ export default function AddProjects() {
                         value={startDate}
                         onChange={(e) => {
                           setStartDate(e.target.value);
-                          setValue("startDate", e.target.value);
-                          clearErrors("startDate"); // Clear error when user interacts
+                          setValue('startDate', e.target.value);
+                          clearErrors('startDate'); // Clear error when user interacts
                         }}
                         // min={
                         //   projectType === "single"
@@ -621,24 +621,24 @@ export default function AddProjects() {
                   </div>
                   <div>
                     <label className="block text-[12px] text-black mb-2 font-figtree">
-                      {projectType === "single" ? "Deadline Date" : "End Month"}
+                      {projectType === 'single' ? 'Deadline Date' : 'End Month'}
                     </label>
                     <input
-                      type={projectType === "single" ? "date" : "month"}
+                      type={projectType === 'single' ? 'date' : 'month'}
                       className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
-                      {...register("endDate", {
+                      {...register('endDate', {
                         validate: (value) => {
-                          const start = getValues("startDate");
-                          if (projectTypeWatch === "single" && !value) {
-                            return "Deadline date is required";
+                          const start = getValues('startDate');
+                          if (projectTypeWatch === 'single' && !value) {
+                            return 'Deadline date is required';
                           }
-                          if (projectTypeWatch === "repeating" && !value) {
-                            return "End month is required";
+                          if (projectTypeWatch === 'repeating' && !value) {
+                            return 'End month is required';
                           }
                           if (start && value && value < start) {
-                            return projectTypeWatch === "single"
-                              ? "Deadline date must be after or equal to start Date"
-                              : "End month must be after or equal to start Month";
+                            return projectTypeWatch === 'single'
+                              ? 'Deadline date must be after or equal to start Date'
+                              : 'End month must be after or equal to start Month';
                           }
                           return true;
                         },
@@ -646,21 +646,21 @@ export default function AddProjects() {
                       value={endDate}
                       onChange={(e) => {
                         setEndDate(e.target.value);
-                        setValue("endDate", e.target.value);
-                        clearErrors("endDate"); // Clear error when user interacts
+                        setValue('endDate', e.target.value);
+                        clearErrors('endDate'); // Clear error when user interacts
                       }}
                       min={
-                        getValues("startDate")
+                        getValues('startDate')
                           ? new Date(
-                              new Date(getValues("startDate")).getTime() +
+                              new Date(getValues('startDate')).getTime() +
                                 86400000
                             )
                               .toISOString()
-                              .split("T")[0]
-                          : projectType === "single"
+                              .split('T')[0]
+                          : projectType === 'single'
                           ? new Date(Date.now() + 86400000)
                               .toISOString()
-                              .split("T")[0]
+                              .split('T')[0]
                           : new Date().toISOString().slice(0, 7)
                       }
                     />
@@ -674,7 +674,7 @@ export default function AddProjects() {
               )}
 
               {/* Month Selection for Repeating Project */}
-              {projectType === "repeating" && (
+              {projectType === 'repeating' && (
                 <div className="mb-6">
                   <div className="bg-[#E7E7E7] rounded p-4">
                     {/* Year Selector */}
@@ -688,8 +688,8 @@ export default function AddProjects() {
                           <div
                             className={`text-[14px] px-1 ${
                               selectedYear === year
-                                ? "text-black"
-                                : "text-gray-500"
+                                ? 'text-black'
+                                : 'text-gray-500'
                             } font-bold font-figtree`}
                           >
                             {year}
@@ -697,8 +697,8 @@ export default function AddProjects() {
                           <div
                             className={`h-[2px] mt-1 w-full ${
                               selectedYear === year
-                                ? "bg-[#217093]"
-                                : "bg-[#CECECE]"
+                                ? 'bg-[#217093]'
+                                : 'bg-[#CECECE]'
                             }`}
                           ></div>
                         </div>
@@ -714,8 +714,8 @@ export default function AddProjects() {
                           className={`flex items-center justify-center px-3 py-1 text-sm font-medium text-center cursor-pointer rounded-md uppercase
             ${
               isMonthSelected(selectedYear, month.value)
-                ? "bg-[#269CCD] text-white"
-                : "bg-white text-black"
+                ? 'bg-[#269CCD] text-white'
+                : 'bg-white text-black'
             }`}
                         >
                           {month.title}
@@ -740,7 +740,7 @@ export default function AddProjects() {
                 <textarea
                   className="w-full h-[126px] bg-white rounded border-0 p-3 text-[13px] text-black font-figtree resize-none"
                   placeholder="Add a Project Brief"
-                  {...register("brief")}
+                  {...register('brief')}
                   onInput={cleanInputSpaces}
                 />
               </div>
@@ -754,14 +754,14 @@ export default function AddProjects() {
                   <div className="relative">
                     <select
                       className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 text-[13px] text-black font-helvetica appearance-none cursor-pointer"
-                      {...register("hourlyRate", {
-                        required: "Hourly rate is required",
+                      {...register('hourlyRate', {
+                        required: 'Hourly rate is required',
                       })}
                       value={rate}
                       onChange={(e) => {
                         setRate(e.target.value);
-                        setValue("hourlyRate", e.target.value);
-                        clearErrors("hourlyRate"); // Clear error when user interacts
+                        setValue('hourlyRate', e.target.value);
+                        clearErrors('hourlyRate'); // Clear error when user interacts
                       }}
                     >
                       <option value="">Select Rate</option>
@@ -798,7 +798,7 @@ export default function AddProjects() {
                     type="text"
                     className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 text-[13px] text-black font-helvetica"
                     placeholder="Input PO Number (alphanumeric)"
-                    {...register("poNumber")}
+                    {...register('poNumber')}
                     onInput={cleanInputSpaces}
                   />
                 </div>
@@ -813,14 +813,14 @@ export default function AddProjects() {
                   <div className="relative">
                     <select
                       className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 text-[13px] text-black font-figtree appearance-none cursor-pointer"
-                      {...register("approval", {
-                        required: "Approval type is required",
+                      {...register('approval', {
+                        required: 'Approval type is required',
                       })}
                       value={approvalId}
                       onChange={(e) => {
                         setSetApprovalId(e.target.value);
-                        setValue("approval", e.target.value);
-                        clearErrors("approval"); // Clear error when user interacts
+                        setValue('approval', e.target.value);
+                        clearErrors('approval'); // Clear error when user interacts
                       }}
                     >
                       <option value="">Select Option</option>
@@ -862,10 +862,13 @@ export default function AddProjects() {
                       type="text"
                       className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 pl-9 text-[13px] text-black font-figtree"
                       placeholder="00000"
-                      {...register("estimate")}
+                      {...register('estimate', {
+                        required: 'Estimate is required',
+                      })}
+                      // {...register("estimate")}
                       onInput={(e) => {
                         e.target.value = e.target.value
-                          .replace(/[^0-9]/g, "")
+                          .replace(/[^0-9]/g, '')
                           .slice(0, 5); // Only digits, max 5
                         cleanInputSpaces?.(e); // Optional: keep your existing cleaning function
                       }}
@@ -874,6 +877,11 @@ export default function AddProjects() {
                       CE
                     </span>
                   </div>
+                  {errors.estimate && (
+                    <span className="text-red-500 text-xs">
+                      {errors.estimate.message}
+                    </span>
+                  )}
                 </div>
                 <div>
                   <label className="block text-[13px] text-black mb-2 font-figtree">
@@ -884,10 +892,12 @@ export default function AddProjects() {
                       type="text"
                       className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 pl-8 text-[13px] text-black font-figtree"
                       placeholder="00000"
-                      {...register("invoice")}
+                      {...register('invoice', {
+                        required: 'Invoice is required',
+                      })}
                       onInput={(e) => {
                         e.target.value = e.target.value
-                          .replace(/[^0-9]/g, "")
+                          .replace(/[^0-9]/g, '')
                           .slice(0, 5); // Only digits, max 5
                         cleanInputSpaces?.(e); // Optional: keep your existing cleaning function
                       }}
@@ -896,6 +906,11 @@ export default function AddProjects() {
                       IN
                     </span>
                   </div>
+                  {errors.invoice && (
+                    <span className="text-red-500 text-xs">
+                      {errors.invoice.message}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -904,10 +919,10 @@ export default function AddProjects() {
                 <label className="block text-[13px] text-black mb-4 font-helvetica">
                   Team Members
                 </label>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="h-[300px] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
                   {teamMembers && teamMembers.length > 0 ? (
                     teamMembers.map((member) => {
-                      const checked = watch("teamMembers")?.includes(
+                      const checked = watch('teamMembers')?.includes(
                         member.memberId
                       );
                       return (
@@ -915,7 +930,7 @@ export default function AddProjects() {
                           key={member.memberId}
                           className="flex items-center space-x-3 bg-[#E7E7E7] rounded px-3 py-2 mb-2 cursor-pointer"
                           onClick={() => {
-                            let newValue = watch("teamMembers") || [];
+                            let newValue = watch('teamMembers') || [];
                             if (checked) {
                               newValue = newValue.filter(
                                 (v) => v !== member.memberId
@@ -923,21 +938,21 @@ export default function AddProjects() {
                             } else {
                               newValue = [...newValue, member.memberId];
                             }
-                            setValue("teamMembers", newValue, {
+                            setValue('teamMembers', newValue, {
                               shouldValidate: true,
                             });
-                            clearErrors("teamMembers"); // Clear error when user interacts
+                            clearErrors('teamMembers'); // Clear error when user interacts
                           }}
                         >
                           <input
                             type="checkbox"
                             value={member.memberId}
-                            {...register("teamMembers", {
+                            {...register('teamMembers', {
                               validate: (value) =>
                                 (Array.isArray(value)
                                   ? value.length > 0
                                   : !!value) ||
-                                "At least one team member is required",
+                                'At least one team member is required',
                             })}
                             checked={checked}
                             onClick={(e) => e.stopPropagation()}
@@ -969,13 +984,13 @@ export default function AddProjects() {
                   <div className="flex items-center space-x-3 flex-wrap">
                     <div
                       className={`w-14 h-7 ${
-                        watch("addTasks") ? "bg-[#CAE3A5]" : "bg-[#E7E7E7]"
+                        watch('addTasks') ? 'bg-[#CAE3A5]' : 'bg-[#E7E7E7]'
                       } border border-[#C7C7C7] rounded-full relative cursor-pointer transition-colors`}
-                      onClick={() => setValue("addTasks", !watch("addTasks"))}
+                      onClick={() => setValue('addTasks', !watch('addTasks'))}
                     >
                       <div
                         className={`w-7 h-7 -top-[1px] bg-white border border-[#C5C5C5] rounded-full absolute transition-transform ${
-                          watch("addTasks") ? "right-0" : "left-0"
+                          watch('addTasks') ? 'right-0' : 'left-0'
                         }`}
                       ></div>
                     </div>
@@ -989,15 +1004,15 @@ export default function AddProjects() {
                   <div className="flex items-center space-x-3 flex-wrap">
                     <div
                       className={`w-14 h-7 ${
-                        watch("clientView") ? "bg-[#CAE3A5]" : "bg-[#E7E7E7]"
+                        watch('clientView') ? 'bg-[#CAE3A5]' : 'bg-[#E7E7E7]'
                       } border border-[#C7C7C7] rounded-full relative cursor-pointer transition-colors`}
                       onClick={() =>
-                        setValue("clientView", !watch("clientView"))
+                        setValue('clientView', !watch('clientView'))
                       }
                     >
                       <div
                         className={`w-7 h-7 -top-[1px] bg-white border border-[#C5C5C5] rounded-full absolute transition-transform ${
-                          watch("clientView") ? "right-0" : "left-0"
+                          watch('clientView') ? 'right-0' : 'left-0'
                         }`}
                       ></div>
                     </div>
@@ -1011,13 +1026,13 @@ export default function AddProjects() {
                   <div className="flex items-center space-x-3 flex-wrap">
                     <div
                       className={`w-14 h-7 ${
-                        watch("active") ? "bg-[#CAE3A5]" : "bg-[#E7E7E7]"
+                        watch('active') ? 'bg-[#CAE3A5]' : 'bg-[#E7E7E7]'
                       } border border-[#C7C7C7] rounded-full relative cursor-pointer transition-colors`}
-                      onClick={() => setValue("active", !watch("active"))}
+                      onClick={() => setValue('active', !watch('active'))}
                     >
                       <div
                         className={`w-7 h-7 -top-[1px] bg-white border border-[#C5C5C5] rounded-full absolute transition-transform ${
-                          watch("active") ? "right-0" : "left-0"
+                          watch('active') ? 'right-0' : 'left-0'
                         }`}
                       ></div>
                     </div>
@@ -1029,7 +1044,6 @@ export default function AddProjects() {
                 </div>
               </div>
 
-            
               {/* Action Buttons */}
               <div className="flex justify-between items-center flex-wrap ">
                 <div className="flex space-x-3 flex-wrap">
@@ -1058,7 +1072,6 @@ export default function AddProjects() {
                 </button>
               </div>
             </div>
-          
           </form>
         </div>
       </div>
@@ -1066,7 +1079,7 @@ export default function AddProjects() {
         isOpen={deleteModal.isOpen}
         onClose={handleCloseModal}
         onConfirm={handleConfirmDelete}
-        headingName={"Project"}
+        headingName={'Project'}
       />
     </CommonLayout>
   );

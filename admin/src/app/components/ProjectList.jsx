@@ -75,7 +75,7 @@ export default function ProjectList({
     <LayoutComponent>
       <div className="mx-auto w-full">
         <div className="flex w-full px-3 sm:px-8 ">
-          <div className="bg-white flex flex-col mt-5 sm:mt-8 w-full">
+          <div className="bg-white flex flex-col mt-3 sm:mt-3 w-full">
             <div className="flex justify-between items-center w-full ">
               <div
                 className="sm:text-[28px] text-[18px] text-black !font-helvetica"
