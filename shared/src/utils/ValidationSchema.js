@@ -198,12 +198,12 @@ export const ValidationSchema = {
   },
 
   estimate: {
-    required: 'Estimate is required',
+    // required: 'Estimate is required',
     validate: (value) =>
       /^\d{5}$/.test(value) || 'Estimate must be a 5-digit number',
   },
   invoice: {
-    required: 'Invoice is required',
+    // required: 'Invoice is required',
     validate: (value) =>
       /^\d{5}$/.test(value) || 'Invoice must be a 5-digit number',
   },
