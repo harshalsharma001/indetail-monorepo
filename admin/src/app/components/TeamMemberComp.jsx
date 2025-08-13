@@ -93,7 +93,7 @@ export default function TeamMemberComp() {
     } catch (error) {
     } finally {
       setIsLoading(false);
-        handleCloseModal();
+      handleCloseModal();
     }
   };
 

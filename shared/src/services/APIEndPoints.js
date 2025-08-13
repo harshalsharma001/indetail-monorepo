@@ -33,6 +33,8 @@ export const ADMIN_UPDATE_TASK = `${ADMIN_BASE}/task`;
 export const ADMIN_TASK_DETAILS = `${ADMIN_BASE}/task`;
 export const ADMIN_SAVE_LOG_TIME = `${ADMIN_BASE}/task/log`;
 
+export const DELETE_TASK = `${ADMIN_BASE}/task`;
+export const DELETE_LOG = `${ADMIN_BASE}/task/log`;
 //member side apis
 const MEMBER_BASE = 'member';
 export const MEMBER_USER_LOGIN = `${MEMBER_BASE}/auth/login`;
