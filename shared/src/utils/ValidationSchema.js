@@ -109,7 +109,7 @@ export const ValidationSchema = {
     },
   },
 
-   billableHours: {
+  billableHours: {
     required: 'Target hours is required',
     pattern: {
       value: /^\d+$/,
@@ -138,12 +138,10 @@ export const ValidationSchema = {
   },
 
   notes: {
-   
     maxLength: {
       value: 500,
       message: 'Notes must not exceed 500 characters',
     },
-    
   },
   description: {
     required: 'Description is required',
@@ -198,14 +196,16 @@ export const ValidationSchema = {
   },
 
   estimate: {
-    // required: 'Estimate is required',
-    validate: (value) =>
-      /^\d{5}$/.test(value) || 'Estimate must be a 5-digit number',
+    minLength: {
+      value: 5,
+      message: 'Estimate must be a 5-digit number',
+    },
   },
   invoice: {
-    // required: 'Invoice is required',
-    validate: (value) =>
-      /^\d{5}$/.test(value) || 'Invoice must be a 5-digit number',
+    minLength: {
+      value: 5,
+      message: 'Invoice must be a 5-digit number',
+    },
   },
 
   loggedHours: {

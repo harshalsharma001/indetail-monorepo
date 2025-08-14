@@ -9,9 +9,12 @@ import { useDispatch } from 'react-redux';
 import Toster from '../utils/Toaster';
 import { ValidationSchema } from '../utils/ValidationSchema';
 import { PROJECT_TYPES } from '../utils/Constant';
+import { useContext } from 'react';
+import { UserContext } from '../Context/UserContext';
 
 const Login = ({ projectType }) => {
 
+   const { setIsLoading } = useContext(UserContext);
  
   const dispatch = useDispatch();
   const router = useRouter();
@@ -23,6 +26,8 @@ const Login = ({ projectType }) => {
 
  
   const onSubmit = async (formDataValues) => {
+      setIsLoading(true);
+
   const formData = new FormData();
   formData.append('email', formDataValues.emailaddress);
   formData.append('password', formDataValues.password);
@@ -40,6 +45,8 @@ const Login = ({ projectType }) => {
       Toster('Login successful', 'success');
       router.push(projectType === PROJECT_TYPES.ADMIN ? '/dashboard' : '/team-dashboard');
     }
+      setIsLoading(false);
+
   } catch (error) {
     console.error('Login failed', error);
     // Toster(error?.message || 'Login failed', 'error');

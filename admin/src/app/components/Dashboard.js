@@ -3,6 +3,7 @@ import { useRouter } from 'next/navigation';
 import { useCallback, useContext, useEffect, useState } from 'react';
 import {
   CommonLayout,
+  images,
   MatrixCard,
   MonthDropdown,
   Pagination,
@@ -10,7 +11,8 @@ import {
 } from '@in-detail/shared';
 import { UserContext, STATUS_CODES } from '@in-detail/shared';
 import { fetchAdminDashboardList } from '../../../../shared/src/services/APIClient';
-import { getCurrentMonthLabelAndIndex } from '../../../../shared/src/commonFunction/CommonFunction';
+import { formatDate } from '../../../../shared/src/commonFunction/CommonFunction';
+import Image from 'next/image';
 
 export default function Dashboard() {
   const router = useRouter();
@@ -22,24 +24,24 @@ export default function Dashboard() {
     memberList: [],
   });
 
-  const { label: currentMonthLabel, index: currentMonthIndex } =
-    getCurrentMonthLabelAndIndex();
-
-  const [selectedMonth, setSelectedMonth] = useState(currentMonthLabel);
-  const [selectedMonthYear, setSelectedMonthYear] = useState(currentMonthLabel);
-  const [selectedMonthIndex, setSelectedMonthIndex] =
-    useState(currentMonthIndex);
+  const [selectedMonth, setSelectedMonth] = useState();
 
   const [limit] = useState(50);
   const [offset, setOffset] = useState(0);
   const [totalRecords, setTotalRecords] = useState(0);
 
+  useEffect(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0'); // 01, 02 ... 12
+    setSelectedMonth(`${year}-${month}`);
+  }, []);
 
-  const getAdminDashboardList = useCallback(async () => {
+  const getAdminDashboardList = async () => {
     try {
       setIsLoading(true);
       const params = {
-        monthYear: selectedMonthYear,
+        monthYear: selectedMonth,
         page: currentPage,
       };
       const response = await fetchAdminDashboardList(params);
@@ -60,11 +62,13 @@ export default function Dashboard() {
     } finally {
       setIsLoading(false);
     }
-  }, [selectedMonthYear, currentPage]);
+  };
 
   useEffect(() => {
-    getAdminDashboardList();
-  }, [getAdminDashboardList]);
+    if (selectedMonth && currentPage) {
+      getAdminDashboardList();
+    }
+  }, [selectedMonth, currentPage]);
 
   const handlePageChange = ({ selected }) => {
     setOffset(selected);
@@ -94,10 +98,9 @@ export default function Dashboard() {
     },
   ];
 
-  const handleMonthSelect = (monthLabel, index) => {
-    setSelectedMonth(monthLabel);
-    setSelectedMonthIndex(index);
-    setSelectedMonthYear(monthLabel);
+  const handleMonthSelect = (value) => {
+    setSelectedMonth(value);
+
     setCurrentPage(1);
   };
 
@@ -110,14 +113,38 @@ export default function Dashboard() {
               className="sm:text-[28px] text-[20px] text-black !font-helvetica"
               style={{ fontWeight: 400 }}
             >
-              {selectedMonth} Team Timesheet
+              {selectedMonth && formatDate(selectedMonth)} Team Timesheet
             </div>
 
-            <MonthDropdown
-              selectedMonth={selectedMonth}
-              onMonthSelect={handleMonthSelect}
-            
-            />
+            <div
+              className="flex flex-col relative"
+              onClick={() =>
+                document.getElementById('month-input')?.showPicker?.()
+              }
+            >
+              <div className="pointer-events-none absolute bg-[#F0F0F0] h-[20px] w-[20px] top-[10px] right-[12px] flex justify-center items-center">
+                <Image
+                  src={images.iconDropdownCalendar}
+                  alt="dropdown icon"
+                  width={11}
+                  height={9}
+                  className="flex-shrink-0"
+                />
+              </div>
+              {selectedMonth ? (
+                <input
+                  id="month-input"
+                  type="month"
+                  value={selectedMonth}
+                  onChange={(e) => {
+                    handleMonthSelect(e.target.value);
+                  }}
+                  className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal  border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
+                />
+              ) : (
+                ''
+              )}
+            </div>
           </div>
         </div>
 
@@ -182,7 +209,7 @@ export default function Dashboard() {
                   showUser={true}
                   userName={`${firstName} ${surname}`}
                   userImage={profileIcon || '/images/default_user.png'}
-                  redirectTo={`/team-members-details/${_id}?monthYear=${selectedMonthYear}&page=${currentPage}`}
+                  redirectTo={`/team-members-details/${_id}?monthYear=${selectedMonth}&page=${currentPage}`}
                 />
               );
             })

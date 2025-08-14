@@ -143,29 +143,36 @@ const clients = [
 const AdminTeamMember = ({ memberId, monthYear, page }) => {
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
-  const [selectedMonth, setSelectedMonth] = useState('December 2025');
-  const [selectedMonthIndex, setSelectedMonthIndex] = useState(11);
+  const [selectedMonth, setSelectedMonth] = useState(monthYear || '');
+
   const [currentPage, setCurrentPage] = useState(1);
-  const [selectedMonthYear, setSelectedMonthYear] = useState(monthYear || '');
+
   const [dashboarHeaderdData, setDashbaordHeaderData] = useState({});
   const [dashboardMemberData, setDashbaordMemberData] = useState({});
 
-  const handleMonthSelect = (monthLabel, index) => {
-    setSelectedMonth(monthLabel);
-    setSelectedMonthIndex(index);
-    setSelectedMonthYear(monthLabel);
+  const handleMonthSelect = (value) => {
+    setSelectedMonth(value);
+
     setCurrentPage(1);
+
+    const params = {
+      memberId,
+      monthYear: value,
+      page,
+    };
+    getAdminDashboardDetails(params);
   };
 
-  const getAdminDashboardDetails = useCallback(async () => {
+  const getAdminDashboardDetails = async (params) => {
+    // sometimes we did'nt pass paramater in function so that's why we manage by it by condition
+    const parameterToPass = params?.memberId
+      ? params
+      : { memberId, monthYear: selectedMonth, page };
+
     try {
       setIsLoading(true);
-      const params = {
-        memberId,
-        monthYear: selectedMonthYear,
-        page,
-      };
-      const response = await fetchAdminDashboardDetails(params);
+
+      const response = await fetchAdminDashboardDetails(parameterToPass);
       if (response?.data?.code === STATUS_CODES.SUCCESS && response.data) {
         const memberData = response?.data?.data?.memberProjectsData;
         setDashbaordHeaderData(memberData?.headerData);
@@ -176,20 +183,22 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
     } finally {
       setIsLoading(false);
     }
-  }, [memberId, selectedMonthYear, page]);
+  };
 
   useEffect(() => {
-    if (memberId && selectedMonthYear) {
-      getAdminDashboardDetails();
-    }
-  }, [memberId, selectedMonthYear, page]);
+    const params = {
+      memberId,
+      monthYear: monthYear,
+      page,
+    };
+    getAdminDashboardDetails(params);
+  }, []);
 
-  useEffect(() => {
-    if (monthYear) {
-      setSelectedMonth(monthYear);
-      setSelectedMonthYear(monthYear);
-    }
-  }, [monthYear]);
+  // useEffect(() => {
+  //   if (monthYear) {
+  //     setSelectedMonth(monthYear);
+  //   }
+  // }, [monthYear]);
 
   // dynamic matrix card data
   const matrixMetrics = [
@@ -226,20 +235,45 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
               </h1>
 
               <div className="flex justify-between items-center">
-                <MonthDropdown
-                  selectedMonth={selectedMonth}
-                  onMonthSelect={handleMonthSelect}
-                />
+                <div
+                  className="flex flex-col relative"
+                  onClick={() =>
+                    document.getElementById('month-input')?.showPicker?.()
+                  }
+                >
+                  <div className="pointer-events-none absolute bg-[#F0F0F0] h-[20px] w-[20px] top-[10px] right-[12px] flex justify-center items-center">
+                    <Image
+                      src={images.iconDropdownCalendar}
+                      alt="dropdown icon"
+                      width={11}
+                      height={9}
+                      className="flex-shrink-0"
+                    />
+                  </div>
+                  {selectedMonth ? (
+                    <input
+                      id="month-input"
+                      type="month"
+                      value={selectedMonth}
+                      onChange={(e) => {
+                        handleMonthSelect(e.target.value);
+                      }}
+                      className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal  border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
+                    />
+                  ) : (
+                    ''
+                  )}
+                </div>
 
                 <div
                   onClick={() => router.push('/projects/add-projects')}
-                  className="w-[26px] h-[26px] sm:w-[36px] sm:h-[36px]  relative"
+                  className=" w-[26px] h-[26px] sm:w-[36px] sm:h-[36px]  relative cursor-pointer "
                 >
                   <Image
                     src={images.iconAdd}
                     alt="icon add"
                     fill
-                    className="object-contain ml-1.5"
+                    className="object-contain ml-1.5 cursor-pointer"
                   />
                 </div>
               </div>
@@ -292,6 +326,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
                     projectId={project.projectId}
                     teamMembers={project.teamMembers}
                     refreshDashboard={getAdminDashboardDetails}
+                    memberId={memberId}
                   />
                 ))
               )

@@ -1,8 +1,7 @@
-"use client";
-import React from "react";
+'use client';
+import React from 'react';
 
-import { v4 as uuidv4 } from "uuid";
-
+import { v4 as uuidv4 } from 'uuid';
 
 export const getDeviceIdKey = () => {
   if (typeof window === 'undefined') return null;
@@ -15,11 +14,9 @@ export const getDeviceIdKey = () => {
   }
 };
 
-
-
 export function getDeviceToken() {
-  if (typeof window === "undefined") {
-    return uuidv4(); 
+  if (typeof window === 'undefined') {
+    return uuidv4();
   }
 
   let deviceToken = localStorage.getItem(process.env.NEXT_PUBLIC_DEVICE_TOKEN);
@@ -30,8 +27,8 @@ export function getDeviceToken() {
   return deviceToken;
 }
 
-export const validationFieldMsg = (msg, theme = "dark") => {
-  const textColor = theme === "light" ? "text-red-500" : "text-validation-red";
+export const validationFieldMsg = (msg, theme = 'dark') => {
+  const textColor = theme === 'light' ? 'text-red-500' : 'text-validation-red';
   return <p className={`${textColor} font-sans text-[12px] mt-1`}>{msg}</p>;
 };
 
@@ -43,12 +40,73 @@ export const getCurrentMonthLabelAndIndex = () => {
   const year = date.getFullYear();
 
   const monthNames = [
-    'January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
   ];
 
   const label = `${monthNames[monthIndex]} ${year}`;
   return { label, index: monthIndex };
 };
 
+// for ex 2024-10 to october 2025
+export const formatDate = (date) => {
+  if (!date) return '';
 
+  // Convert to Date object if it's a string
+  if (typeof date === 'string') {
+    date = new Date(date + '-01'); // Add day to make valid date
+  }
+
+  const month = date.toLocaleString('default', { month: 'long' });
+  const year = date.getFullYear();
+  return `${month} ${year}`;
+};
+
+// commonFunction.js
+export const formatToDDMMYYYY = (dateString) => {
+  if (!dateString) return '';
+
+  const date = new Date(dateString);
+
+  // Ensure it's a valid date
+  if (isNaN(date.getTime())) return '';
+
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+  const year = date.getFullYear();
+
+  return `${day}-${month}-${year}`;
+};
+
+export const formatToYYYYMMDD = (dateString) => {
+  if (!dateString) return '';
+
+  const date = new Date(dateString);
+
+  // Ensure it's a valid date
+  if (isNaN(date.getTime())) return '';
+
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+  const year = date.getFullYear();
+
+  return `${year}-${month}-${day}`;
+};
+
+export const returnColor = (value) => {
+  if (value < 0) {
+    return 'text-[#ff0000]';
+  } else if (value > 0) {
+    return 'text-[#2489b3]';
+  }
+};

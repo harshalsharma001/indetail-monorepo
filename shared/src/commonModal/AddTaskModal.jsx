@@ -5,25 +5,21 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { X } from 'lucide-react';
 import { images } from '../utils/Images';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { ValidationSchema } from '../utils/ValidationSchema';
 import {
   addNewTask,
-  fetchMembersList,
   fetchTaskDetails,
   updateAdminTask,
 } from '../services/APIClient';
 import { STATUS_CODES } from '../utils/statusCode';
 import { STATUS_MSG } from '../utils/statusMsg';
 import { UserContext } from '../Context/UserContext';
-import Select from 'react-select';
 import { fetchSettings as fetchSettingsAPI } from '../services/APIClient';
 import { toast } from 'react-toastify';
 import Toster from '../utils/Toaster';
-import { useSearchParams } from 'next/navigation';
 
 const AddTaskModal = ({
   onClose,
@@ -36,10 +32,8 @@ const AddTaskModal = ({
   selectedTask,
 }) => {
   const { setIsLoading } = useContext(UserContext);
-  const [approvalType, setApprovalType] = useState([]);
-  const searchParams = useSearchParams();
   const taskId = selectedTask?.taskId || null;
-  const [descriptionCount, setDescriptionCount] = useState(0);
+  // const [descriptionCount, setDescriptionCount] = useState(0);
   const [hours, setHours] = useState('');
   const [approvalId, setApprovalId] = useState('');
   const [approvalTypesList, setApprovalTypesList] = useState([]);
@@ -63,7 +57,13 @@ const AddTaskModal = ({
   });
 
   const modalRef = useRef(null);
+  const description = watch('description') || '';
+  const [descriptionCount, setDescriptionCount] = useState(description.length);
+  // const [descriptionCount, setDescriptionCount] = useState(0);
 
+  useEffect(() => {
+    setDescriptionCount(description.length);
+  }, [description]);
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (modalRef.current && !modalRef.current.contains(event.target)) {
@@ -88,6 +88,8 @@ const AddTaskModal = ({
     try {
       setIsLoading(true);
       const formData = new FormData();
+
+      // formData.append("",selectedTask?.taskId)
       formData.append('projectId', projectId);
       formData.append('description', data.description);
       formData.append('billableHours', data.billableHours);
@@ -98,8 +100,12 @@ const AddTaskModal = ({
       }
 
       formData.append('approvalTypeId', data.approval);
-      formData.append('estimate', data.estimate);
-      formData.append('invoice', data.invoice);
+      if (data?.estimate) {
+        formData.append('estimate', data.estimate);
+      }
+      if (data?.invoice) {
+        formData.append('invoice', data.invoice);
+      }
       for (const [key, value] of formData.entries()) {
       }
 
@@ -116,7 +122,7 @@ const AddTaskModal = ({
       let response;
 
       if (selectedTask?.taskId) {
-        response = await updateAdminTask(selectedTask.taskId, formData);
+        response = await updateAdminTask(selectedTask?.taskId, formData);
       } else {
         response = await addNewTask(formData);
       }
@@ -154,11 +160,7 @@ const AddTaskModal = ({
     'description',
     ValidationSchema.description
   );
-  // useEffect(() => {
-  //   register('billableHours', ValidationSchema.billableHours);
-  // }, [register]);
 
-  // function for fetch approval list api
   const fetchApprovalTypes = useCallback(async () => {
     try {
       setIsLoading(true);
@@ -178,7 +180,6 @@ const AddTaskModal = ({
     fetchApprovalTypes();
   }, [fetchApprovalTypes]);
 
-  // function for show prefill these fields
   useEffect(() => {
     if (estimate) {
       setValue('estimate', estimate);
@@ -187,6 +188,15 @@ const AddTaskModal = ({
       setValue('invoice', invoice);
     }
   }, []);
+  // function for show prefill these fields
+  // useEffect(() => {
+  //   if (estimate) {
+  //     setValue('estimate', estimate);
+  //   }
+  //   if (invoice) {
+  //     setValue('invoice', invoice);
+  //   }
+  // }, []);
 
   useEffect(() => {
     if (approvalTypesList.length && approvalTypeId) {

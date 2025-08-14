@@ -33,6 +33,7 @@ import {
   ADMIN_TASK_DETAILS,
   ADMIN_UPDATE_TASK,
   FETCH_MEMBER_DASHBOARD_LIST,
+  ADMIN_DELETE_TASK,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -153,6 +154,15 @@ export const deleteAdminClient = async (id, formData) => {
       `${ADMIN_DELETE_CLIENT}/${id}`,
       formData
     );
+    return response;
+  } catch (error) {
+    console.error('Delete API error:', error);
+  }
+};
+
+export const deleteTask = async (url) => {
+  try {
+    const response = await deleteMethod(url);
     return response;
   } catch (error) {
     console.error('Delete API error:', error);
@@ -356,19 +366,15 @@ export const addNewTask = async (data) => {
   } catch (error) {}
 };
 
-
-
 export const updateAdminTask = async (id, data) => {
   try {
     const response = await putMethod(`${ADMIN_UPDATE_TASK}/${id}`, data);
     return response;
   } catch (error) {
-    console.error('API error in updateAdminTask:', error); 
+    console.error('API error in updateAdminTask:', error);
     throw error;
   }
 };
-
-
 
 export const fetchTaskDetails = async (id) => {
   try {

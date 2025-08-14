@@ -2,9 +2,20 @@
 import Image from 'next/image';
 import ContextualPopup from './contextualPopup';
 import { images } from '../utils/Images';
-import { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import AddTaskModal from '../commonModal/AddTaskModal';
 import AddLogModal from '../commonModal/AddLogModal';
+import {
+  formatToDDMMYYYY,
+  returnColor,
+} from '../commonFunction/CommonFunction';
+import DeleteConfirmationModal from './DeleteConfirmationModal';
+import { deleteAdminClient, deleteTask } from '../services/APIClient';
+import { STATUS_CODES } from '../utils/statusCode';
+import { DELETE_LOG, DELETE_TASK } from '../services/APIEndPoints';
+import { UserContext } from '../Context/UserContext';
+import Toster from '../utils/Toaster';
+import { FiMoreHorizontal } from 'react-icons/fi';
 
 export default function ClientCard({
   clientName,
@@ -17,14 +28,22 @@ export default function ClientCard({
   projectId,
   approvalTypeId,
   refreshDashboard,
+  memberId,
 }) {
+  const { setIsLoading } = useContext(UserContext);
+
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showLogModal, setShowLogModal] = useState(false);
+  const [logDefaultData, setLogDefaultData] = useState({});
+
   const [showProjectModal, setShowProjectModal] = useState(false);
   const [showClientModal, setShowClientModal] = useState(false);
 
   const [selectedTask, setSelectedTask] = useState(null);
 
+  const [isShowDel, setIsShowDel] = useState(false);
+  const [delId, setDelId] = useState('');
+  const [deleteWho, setDeleteWho] = useState('');
 
   const getRowColor = (status) => {
     switch (status) {
@@ -77,8 +96,9 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
-                // onClick: () => console.log('Edit clicked'),
+
                 onClick: () => {
+                  console.log('Edit clicked', task);
                   setSelectedTask(task);
                   setShowTaskModal(true);
                 },
@@ -104,7 +124,11 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
-                onClick: () => console.log('Delete clicked'),
+                onClick: () => {
+                  setIsShowDel(true);
+                  setDelId(task?.taskId);
+                  console.log('Delete clicked', task);
+                },
               },
             ]}
           />
@@ -147,7 +171,7 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
-                // onClick: () => console.log('Edit clicked'),
+
                 onClick: () => {
                   setSelectedTask(task);
                   setShowTaskModal(true);
@@ -227,6 +251,33 @@ export default function ClientCard({
 
       default:
         return <span className="text-[12px]">{status}</span>;
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    try {
+      setIsLoading(true);
+
+      const Delurl =
+        deleteWho === 'log'
+          ? `${DELETE_LOG}/${delId}`
+          : `${DELETE_TASK}/${delId}`;
+
+      const response = await deleteTask(Delurl);
+      if (response?.code === STATUS_CODES.SUCCESS) {
+        const TosterMsg =
+          deleteWho === 'log'
+            ? 'Log deleted successfully'
+            : 'Task deleted successfully';
+        Toster(TosterMsg, 'success');
+        refreshDashboard();
+        setIsLoading(false);
+        setIsShowDel(false);
+        setDeleteWho('');
+      }
+    } catch (error) {
+      console.error(error);
+      setIsLoading(false);
     }
   };
 
@@ -324,10 +375,29 @@ export default function ClientCard({
           )}
           {showLogModal && (
             <AddLogModal
-              onClose={() => setShowLogModal(false)}
+              onClose={() => {
+                setShowLogModal(false);
+                setLogDefaultData({});
+                setSelectedTask({});
+              }}
               projectId={projectId}
               selectedTask={selectedTask}
               onSuccess={refreshDashboard}
+              logDefaultData={logDefaultData}
+              memberId={memberId}
+            />
+          )}
+
+          {delId && (
+            <DeleteConfirmationModal
+              isOpen={isShowDel}
+              onClose={() => {
+                setIsShowDel(false);
+                setDelId('');
+                setDeleteWho('');
+              }}
+              onConfirm={handleConfirmDelete}
+              headingName={deleteWho === 'log' ? 'Log' : 'Task'}
             />
           )}
         </div>
@@ -348,37 +418,114 @@ export default function ClientCard({
             </thead>
             <tbody>
               {tasks?.map((task, index) => (
-                <tr
-                  key={index}
-                  className={`${getRowColor(
-                    task.taskStatus
-                  )} text-black transition-all duration-200 border-b border-gray-300`}
-                >
-                  <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
-                    {task.description || 'NA'}
-                  </td>
-                  <td className="px-4 py-2 text-center">
-                    <div className="flex justify-center items-center">
-                      {/* {renderStatusContent(task.taskStatus || 'NA')} */}
-                      {renderStatusContent(task.taskStatus || 'NA', task)}
-                    </div>
-                  </td>
-                  <td className="text-center px-4 py-2 text-[12px] font-bold">
-                    {task.taskLogged ?? 'NA'}
-                  </td>
-                  <td className="text-center px-4 py-2 text-[12px] font-bold">
-                    {task.taskBillable ?? 'NA'}
-                  </td>
-                  <td className="text-center px-4 py-2 text-[12px] font-bold">
-                    {task.variance ?? 'NA'}
-                  </td>
-                  <td className="text-center px-4 py-2 text-[12px] font-bold">
-                    {task.tm ?? 'NA'}
-                  </td>
-                  <td className="text-center px-4 py-2 text-[12px] font-medium">
-                    {task.invoice ?? 'NA'}
-                  </td>
-                </tr>
+                <React.Fragment key={index}>
+                  <tr
+                    className={`${getRowColor(
+                      task.taskStatus
+                    )} text-black transition-all duration-200 border-b border-gray-300`}
+                  >
+                    <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                      {task.description || 'NA'}
+                    </td>
+                    <td className="px-4 py-2 text-center">
+                      <div className="flex justify-center items-center">
+                        {/* {renderStatusContent(task.taskStatus || 'NA')} */}
+                        {renderStatusContent(task.taskStatus || 'NA', task)}
+                      </div>
+                    </td>
+                    <td className="text-center px-4 py-2 text-[12px] font-bold">
+                      {task.taskLogged ?? 'NA'}
+                    </td>
+                    <td className="text-center px-4 py-2 text-[12px] font-bold">
+                      {task.taskBillable ?? 'NA'}
+                    </td>
+                    <td className="text-center px-4 py-2 text-[12px] font-bold">
+                      {task.variance ?? 'NA'}
+                    </td>
+                    <td className="text-center px-4 py-2 text-[12px] font-bold">
+                      {task.tm ?? 'NA'}
+                    </td>
+                    <td className="text-center px-4 py-2 text-[12px] font-medium">
+                      {task.invoice ?? 'NA'}
+                    </td>
+                  </tr>
+                  {task?.timeLogs?.map((log) => {
+                    return (
+                      <tr
+                        key={log?._id}
+                        className="bg-[#f6f2bb] text-black transition-all duration-200 border-b border-gray-300"
+                      >
+                        <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                          {log?.note || 'NA'}
+                        </td>
+                        <td className="px-4 py-2 text-center">
+                          {formatToDDMMYYYY(log?.date) || 'NA'}
+                        </td>
+                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                          {log?.actualHours ?? 'NA'}
+                        </td>
+                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                          {log?.billableHours ?? 'NA'}
+                        </td>
+                        <td
+                          className={`text-center px-4 py-2 text-[12px] font-bold ${returnColor(
+                            log?.variance
+                          )}`}
+                        >
+                          {log?.variance ?? 'NA'}
+                        </td>
+                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                          <ContextualPopup
+                            triggerIcon={
+                              // <span className="cursor-pointer text-blue-600 underline">
+                              //   Actions
+                              // </span>
+                              <FiMoreHorizontal
+                                size={18}
+                                className="text-black"
+                              />
+                            }
+                            options={[
+                              {
+                                label: 'Edit Log',
+                                icon: (
+                                  <Image
+                                    src={images.iconAddTask}
+                                    alt="Edit Log"
+                                    width={16}
+                                    height={16}
+                                  />
+                                ),
+                                onClick: () => {
+                                  setLogDefaultData(log);
+                                  setSelectedTask(task);
+                                  setShowLogModal(true);
+                                },
+                              },
+                              {
+                                label: 'Delete Log',
+                                icon: (
+                                  <Image
+                                    src={images.iconDelete}
+                                    alt="Delete Log"
+                                    width={16}
+                                    height={16}
+                                  />
+                                ),
+                                onClick: () => {
+                                  setIsShowDel(true);
+                                  setDeleteWho('log');
+                                  setDelId(log?._id);
+                                },
+                              },
+                            ]}
+                          />
+                        </td>
+                        <td></td>
+                      </tr>
+                    );
+                  })}
+                </React.Fragment>
               ))}
             </tbody>
           </table>
