@@ -160,6 +160,15 @@ export const deleteAdminClient = async (id, formData) => {
   }
 };
 
+export const deleteTask = async (url) => {
+  try {
+    const response = await deleteMethod(url);
+    return response;
+  } catch (error) {
+    console.error('Delete API error:', error);
+  }
+};
+
 export const fetchMembersList = async (params = {}) => {
   try {
     const response = await getMethod(FETCH_MEMBERS_LIST, params);

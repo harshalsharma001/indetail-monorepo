@@ -57,13 +57,13 @@ const AddTaskModal = ({
   });
 
   const modalRef = useRef(null);
-// const description = watch('description') || '';
-// const [descriptionCount, setDescriptionCount] = useState(description.length);
-const [descriptionCount, setDescriptionCount] = useState(0);
+  const description = watch('description') || '';
+  const [descriptionCount, setDescriptionCount] = useState(description.length);
+  // const [descriptionCount, setDescriptionCount] = useState(0);
 
-// useEffect(() => {
-//   setDescriptionCount(description.length);
-// }, [description]);
+  useEffect(() => {
+    setDescriptionCount(description.length);
+  }, [description]);
   useEffect(() => {
     const handleOutsideClick = (event) => {
       if (modalRef.current && !modalRef.current.contains(event.target)) {
@@ -83,12 +83,13 @@ const [descriptionCount, setDescriptionCount] = useState(0);
     };
   }, []);
 
-
   // function for handle add task api
   const onSubmit = async (data) => {
     try {
       setIsLoading(true);
       const formData = new FormData();
+
+      // formData.append("",selectedTask?.taskId)
       formData.append('projectId', projectId);
       formData.append('description', data.description);
       formData.append('billableHours', data.billableHours);
@@ -99,8 +100,12 @@ const [descriptionCount, setDescriptionCount] = useState(0);
       }
 
       formData.append('approvalTypeId', data.approval);
-      formData.append('estimate', data.estimate);
-      formData.append('invoice', data.invoice);
+      if (data?.estimate) {
+        formData.append('estimate', data.estimate);
+      }
+      if (data?.invoice) {
+        formData.append('invoice', data.invoice);
+      }
       for (const [key, value] of formData.entries()) {
       }
 
@@ -175,8 +180,6 @@ const [descriptionCount, setDescriptionCount] = useState(0);
     fetchApprovalTypes();
   }, [fetchApprovalTypes]);
 
-
-
   useEffect(() => {
     if (estimate) {
       setValue('estimate', estimate);
@@ -185,6 +188,15 @@ const [descriptionCount, setDescriptionCount] = useState(0);
       setValue('invoice', invoice);
     }
   }, []);
+  // function for show prefill these fields
+  // useEffect(() => {
+  //   if (estimate) {
+  //     setValue('estimate', estimate);
+  //   }
+  //   if (invoice) {
+  //     setValue('invoice', invoice);
+  //   }
+  // }, []);
 
   useEffect(() => {
     if (approvalTypesList.length && approvalTypeId) {
@@ -199,7 +211,7 @@ const [descriptionCount, setDescriptionCount] = useState(0);
       }
     }
   }, [approvalTypesList]);
-  
+
   // add task details api
   const fetchAdminTaskDetails = useCallback(async () => {
     if (!taskId) return;
