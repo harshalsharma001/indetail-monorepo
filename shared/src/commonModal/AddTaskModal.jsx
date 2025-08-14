@@ -30,6 +30,7 @@ const AddTaskModal = ({
   approvalTypeId,
   onSuccess,
   selectedTask,
+  isMember,
 }) => {
   const { setIsLoading } = useContext(UserContext);
   const taskId = selectedTask?.taskId || null;
@@ -109,22 +110,16 @@ const AddTaskModal = ({
       for (const [key, value] of formData.entries()) {
       }
 
-      // const response = await addNewTask(formData);
-
-      // if (response?.code === STATUS_CODES.SUCCESS) {
-      //   Toster('New task added successfully!', 'success');
-      //   onSuccess?.();
-      //   onClose();
-      // } else {
-      //   response?.code && Toster(STATUS_MSG[response.code]);
-      // }
-
       let response;
 
       if (selectedTask?.taskId) {
-        response = await updateAdminTask(selectedTask?.taskId, formData);
+        response = await updateAdminTask(
+          selectedTask?.taskId,
+          formData,
+          isMember
+        );
       } else {
-        response = await addNewTask(formData);
+        response = await addNewTask(formData, isMember);
       }
 
       if (response?.code === STATUS_CODES.SUCCESS) {
@@ -140,7 +135,7 @@ const AddTaskModal = ({
         response?.code && Toster(STATUS_MSG[response.code]);
       }
     } catch (error) {
-      console.error('Error adding new task:', error);
+      console.log('Error adding new task:', error);
     } finally {
       setIsLoading(false);
     }
@@ -180,15 +175,6 @@ const AddTaskModal = ({
     fetchApprovalTypes();
   }, [fetchApprovalTypes]);
 
-  useEffect(() => {
-    if (estimate) {
-      setValue('estimate', estimate);
-    }
-    if (invoice) {
-      setValue('invoice', invoice);
-    }
-  }, []);
-  // function for show prefill these fields
   // useEffect(() => {
   //   if (estimate) {
   //     setValue('estimate', estimate);
@@ -217,7 +203,7 @@ const AddTaskModal = ({
     if (!taskId) return;
     try {
       setIsLoading(true);
-      const response = await fetchTaskDetails(taskId);
+      const response = await fetchTaskDetails(taskId, isMember);
       if (response?.status === STATUS_CODES.SUCCESS) {
         const taskData = response?.data?.data;
 

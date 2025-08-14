@@ -588,6 +588,9 @@ export default function AddProjects() {
                     <div className="relative">
                       <input
                         type={projectType === 'single' ? 'date' : 'month'}
+                        onClick={(e) =>
+                          e?.target?.showPicker && e?.target?.showPicker()
+                        }
                         className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
                         {...register('startDate', {
                           validate: (value) => {
@@ -625,6 +628,9 @@ export default function AddProjects() {
                     </label>
                     <input
                       type={projectType === 'single' ? 'date' : 'month'}
+                      onClick={(e) =>
+                        e?.target?.showPicker && e?.target?.showPicker()
+                      }
                       className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
                       {...register('endDate', {
                         validate: (value) => {

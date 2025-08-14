@@ -37,6 +37,13 @@ export const DELETE_TASK = `${ADMIN_BASE}/task`;
 export const DELETE_LOG = `${ADMIN_BASE}/task/log`;
 //member side apis
 const MEMBER_BASE = 'member';
+export const MEMBER_TASK_DETAILS = `${MEMBER_BASE}/task`;
+
+export const DELETE_LOG_MEMBER = `${MEMBER_BASE}/task/log`;
+export const DELETE_TASK_MEMBER = `${MEMBER_BASE}/task`;
+export const MEMBER_ADD_NEW_TASK = `${MEMBER_BASE}/task`;
+export const MEMBER_UPDATE_TASK = `${MEMBER_BASE}/task`;
+export const MEMBER_SAVE_LOG_TIME = `${MEMBER_BASE}/task/log`;
 export const MEMBER_USER_LOGIN = `${MEMBER_BASE}/auth/login`;
 export const MEMBER_LOGOUT = `${MEMBER_BASE}/profile/logout`;
 export const FETCH_MEMBER_PROFILE = `${MEMBER_BASE}/profile`;

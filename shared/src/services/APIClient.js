@@ -34,6 +34,10 @@ import {
   ADMIN_UPDATE_TASK,
   FETCH_MEMBER_DASHBOARD_LIST,
   ADMIN_DELETE_TASK,
+  MEMBER_ADD_NEW_TASK,
+  MEMBER_SAVE_LOG_TIME,
+  MEMBER_UPDATE_TASK,
+  MEMBER_TASK_DETAILS,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -165,7 +169,7 @@ export const deleteTask = async (url) => {
     const response = await deleteMethod(url);
     return response;
   } catch (error) {
-    console.error('Delete API error:', error);
+    console.log('Delete API error:', error);
   }
 };
 
@@ -359,33 +363,38 @@ export const fetchClientProjects = async (clientLinkCode) => {
     return null;
   }
 };
-export const addNewTask = async (data) => {
+export const addNewTask = async (data, isMember) => {
+  const sendUrl = isMember ? MEMBER_ADD_NEW_TASK : ADMIN_ADD_NEW_TASK;
   try {
-    const response = await postMethod(ADMIN_ADD_NEW_TASK, data);
+    const response = await postMethod(sendUrl, data);
     return response;
   } catch (error) {}
 };
 
-export const updateAdminTask = async (id, data) => {
+export const updateAdminTask = async (id, data, isMember) => {
+  const sendUrl = isMember ? MEMBER_UPDATE_TASK : ADMIN_UPDATE_TASK;
   try {
-    const response = await putMethod(`${ADMIN_UPDATE_TASK}/${id}`, data);
+    const response = await putMethod(`${sendUrl}/${id}`, data);
     return response;
   } catch (error) {
-    console.error('API error in updateAdminTask:', error);
+    console.log('API error in updateAdminTask:', error);
     throw error;
   }
 };
 
-export const fetchTaskDetails = async (id) => {
+export const fetchTaskDetails = async (id, isMember) => {
+  const sendUrl = isMember ? MEMBER_TASK_DETAILS : ADMIN_TASK_DETAILS;
   try {
-    const response = await getMethod(`${ADMIN_TASK_DETAILS}/${id}`);
+    const response = await getMethod(`${sendUrl}/${id}`);
     return response;
   } catch (error) {}
 };
 
-export const saveLogTime = async (data) => {
+export const saveLogTime = async (data, isMember) => {
+  const sendUrl = isMember ? MEMBER_SAVE_LOG_TIME : ADMIN_SAVE_LOG_TIME;
+
   try {
-    const response = await postMethod(ADMIN_SAVE_LOG_TIME, data);
+    const response = await postMethod(sendUrl, data);
     return response;
   } catch (error) {}
 };

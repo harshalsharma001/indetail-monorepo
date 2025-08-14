@@ -23,15 +23,11 @@ export const handleAdminLogin = createAsyncThunk(
 
 //  Member Login
 export const handleMemberLogin = createAsyncThunk(
-
- 
   'user/handleMemberLogin',
   async (formData, { rejectWithValue }) => {
-   
     try {
       const response = await memberLogin(formData);
 
-      console.log('Member login response:', response);
       return response;
     } catch (error) {
       return rejectWithValue(error?.response?.data || error.message);
@@ -46,7 +42,6 @@ const userSlice = createSlice({
   reducers: {
     clearUserData: (state) => {
       state.userDetail = {};
-   
     },
 
     updateUserDetail: (state, action) => {
