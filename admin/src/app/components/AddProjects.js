@@ -932,7 +932,7 @@ export default function AddProjects() {
                 <label className="block text-[13px] text-black mb-4 font-helvetica">
                   Team Members
                 </label>
-                <div className="h-[300px] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="max-h-[300px] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
                   {teamMembers && teamMembers.length > 0 ? (
                     teamMembers.map((member) => {
                       const checked = watch('teamMembers')?.includes(

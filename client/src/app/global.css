@@ -64,7 +64,7 @@ pre {
     0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 .rounded {
-  border-radius: 1.5rem;
+  border-radius: 4px;
 }
 .wrapper {
   width: 100%;
