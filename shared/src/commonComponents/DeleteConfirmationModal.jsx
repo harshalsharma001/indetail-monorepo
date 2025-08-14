@@ -1,5 +1,5 @@
-"use client";
-import { IoClose } from "react-icons/io5";
+'use client';
+import { IoClose } from 'react-icons/io5';
 
 const DeleteConfirmationModal = ({
   isOpen,

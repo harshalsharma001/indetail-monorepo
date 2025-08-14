@@ -62,4 +62,8 @@ export const STATUS_MSG = {
   167: 'Mismatched client ID',
   168: 'Invalid member to add a task',
   169: 'Log not found',
+  170: 'Billable hours exceed task limit',
+  171: 'Member not allowed to add log',
+  172: `Member can't delete the task`,
+  173: `Member can't update the task`,
 };

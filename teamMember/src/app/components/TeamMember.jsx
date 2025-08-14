@@ -3,8 +3,10 @@
 import {
   ClientCard,
   CommonLayout,
+  images,
   MatrixCard,
   MonthDropdown,
+  Pagination,
   ProgressBar,
   UserContext,
 } from '@in-detail/shared';
@@ -15,6 +17,7 @@ import {
 } from '../../../../shared/src/services/APIClient';
 import { STATUS_CODES } from 'http';
 import { getCurrentMonthLabelAndIndex } from '../../../../shared/src/commonFunction/CommonFunction';
+import Image from 'next/image';
 
 const TeamMember = () => {
   const { setIsLoading } = useContext(UserContext);
@@ -22,30 +25,29 @@ const TeamMember = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [dashboarHeaderdData, setDashbaordHeaderData] = useState({});
 
-
   const { label: currentMonthLabel, index: currentMonthIndex } =
     getCurrentMonthLabelAndIndex();
 
-  const [selectedMonth, setSelectedMonth] = useState(currentMonthLabel);
-  const [selectedMonthYear, setSelectedMonthYear] = useState(currentMonthLabel);
-  const [selectedMonthIndex, setSelectedMonthIndex] =
-    useState(currentMonthIndex);
+  const [selectedMonth, setSelectedMonth] = useState('');
 
-     const [dashboardMemberData, setDashbaordMemberData] = useState({});
-
-  const handleMonthSelect = (monthLabel, index) => {
-    setSelectedMonth(monthLabel);
-    setSelectedMonthIndex(index);
-    setSelectedMonthYear(monthLabel);
-    setCurrentPage(1);
-  };
+  const [dashboardMemberData, setDashbaordMemberData] = useState({});
 
   const [limit] = useState(50);
-  const [offset, setOffset] = useState(0);
+
   const [totalRecords, setTotalRecords] = useState(0);
 
+  useEffect(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0'); // 01, 02 ... 12
+    setSelectedMonth(`${year}-${month}`);
+  }, []);
 
+  const handleMonthSelect = (value) => {
+    setSelectedMonth(value);
 
+    setCurrentPage(1);
+  };
 
   const clients = [
     {
@@ -173,22 +175,23 @@ const TeamMember = () => {
     },
   ];
 
-  const getAdminDashboardList = useCallback(async () => {
+  const getMemberDashboardList = async (params) => {
+    const parameterToPass = params?.monthYear
+      ? params
+      : {
+          monthYear: selectedMonth,
+          page: currentPage,
+        };
     try {
       setIsLoading(true);
-      const params = {
-        monthYear: selectedMonthYear,
-        page: currentPage,
-      };
-      const response = await fetchMemberDashboardList(params);
 
-    
+      const response = await fetchMemberDashboardList(parameterToPass);
+
       if (response?.data?.data?.code === STATUS_CODES.SUCCESS) {
         const dashboardData = response.data?.data?.memberDashboard;
-  
+
         setDashbaordHeaderData(dashboardData?.headerData || {});
-        setDashbaordMemberData(dashboardData?.timesheetData)
-       
+        setDashbaordMemberData(dashboardData?.timesheetData);
       } else {
         setDashbaordHeaderData({});
         setDashbaordMemberData({});
@@ -198,23 +201,27 @@ const TeamMember = () => {
     } finally {
       setIsLoading(false);
     }
-  }, [selectedMonthYear, currentPage]);
-
-
-
-  useEffect(() => {
-    getAdminDashboardList();
-  }, [getAdminDashboardList]);
-
-  const handlePageChange = ({ selected }) => {
-    setOffset(selected);
   };
 
+  useEffect(() => {
+    if (selectedMonth) {
+      const params = {
+        monthYear: selectedMonth,
+        page: currentPage,
+      };
 
-    const matrixMetrics = [
+      getMemberDashboardList(params);
+    }
+  }, [selectedMonth, currentPage]);
+
+  const handlePageChange = ({ selected }) => {
+    setCurrentPage(selected);
+  };
+
+  const matrixMetrics = [
     {
       title: 'TARGET HOURS',
-      value: dashboarHeaderdData?.targetHours ?? 0,
+      value: dashboarHeaderdData?.totalTargetHours ?? 0,
       themeColor: 'orange',
     },
     {
@@ -224,7 +231,7 @@ const TeamMember = () => {
     },
     {
       title: 'BILLABLE HOURS',
-      value: dashboarHeaderdData?.totalBillableHours ?? 0,
+      value: dashboarHeaderdData?.totalMemberBillableHours ?? 0,
       themeColor: 'blueShade',
     },
     {
@@ -233,8 +240,6 @@ const TeamMember = () => {
       themeColor: 'blueShade',
     },
   ];
-
-
 
   return (
     <>
@@ -249,11 +254,35 @@ const TeamMember = () => {
                 {selectedMonth} Timesheet
               </div>
 
-              <MonthDropdown
-                selectedMonth={selectedMonth}
-                onMonthSelect={handleMonthSelect}
-                className="mb-4"
-              />
+              <div
+                className="flex flex-col relative"
+                onClick={() =>
+                  document.getElementById('month-input')?.showPicker?.()
+                }
+              >
+                <div className="pointer-events-none absolute bg-[#F0F0F0] h-[20px] w-[20px] top-[10px] right-[12px] flex justify-center items-center">
+                  <Image
+                    src={images.iconDropdownCalendar}
+                    alt="dropdown icon"
+                    width={11}
+                    height={9}
+                    className="flex-shrink-0"
+                  />
+                </div>
+                {selectedMonth ? (
+                  <input
+                    id="month-input"
+                    type="month"
+                    value={selectedMonth}
+                    onChange={(e) => {
+                      handleMonthSelect(e.target.value);
+                    }}
+                    className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal  border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
+                  />
+                ) : (
+                  ''
+                )}
+              </div>
             </div>
           </div>
 
@@ -264,15 +293,15 @@ const TeamMember = () => {
 
           <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
             <ProgressBar
-            totalTargetHours={dashboarHeaderdData?.targetHours}
-            billableHoursPercentage={
-              dashboarHeaderdData?.billableHoursPercentage
-            }
-            loggedHoursPercentage={dashboarHeaderdData?.loggedHoursPercentage}
-            title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
-              dashboarHeaderdData?.tasksCount || 0
-            } Tasks`}
-          />
+              totalTargetHours={dashboarHeaderdData?.totalTargetHours}
+              billableHoursPercentage={
+                dashboarHeaderdData?.billableHoursPercentage
+              }
+              loggedHoursPercentage={dashboarHeaderdData?.loggedHoursPercentage}
+              title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
+                dashboarHeaderdData?.tasksCount || 0
+              } Tasks`}
+            />
           </div>
 
           <div className="flex-1 flex pl-8 items-center flex-wrap gap-x-4 gap-y-2">
@@ -294,7 +323,7 @@ const TeamMember = () => {
           </div>
 
           <div className="px-3 sm:px-6 md:px-8 mt-5">
-             {dashboardMemberData?.projectsList?.length > 0 ? (
+            {dashboardMemberData?.projectsList?.length > 0 ? (
               dashboardMemberData?.projectsList.map((client, clientIndex) =>
                 client.projects.map((project, projectIndex) => (
                   <ClientCard
@@ -308,7 +337,8 @@ const TeamMember = () => {
                     approvalTypeId={project.approvalTypeId}
                     projectId={project.projectId}
                     teamMembers={project.teamMembers}
-                    refreshDashboard={getAdminDashboardDetails}
+                    refreshDashboard={getMemberDashboardList}
+                    isMember={true}
                   />
                 ))
               )
@@ -317,6 +347,15 @@ const TeamMember = () => {
                 NO PROJECT FOUND
               </p>
             )}
+          </div>
+
+          <div className="flex w-full px-3 sm:px-8 ">
+            <Pagination
+              totalRecords={totalRecords}
+              limit={limit}
+              offset={currentPage}
+              onPageChange={handlePageChange}
+            />
           </div>
         </div>
       </CommonLayout>
