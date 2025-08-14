@@ -326,44 +326,61 @@ export default function ClientCard({
                 className="ml-1"
               />
             }
-            options={[
-              {
-                label: 'Add Task',
-                icon: (
-                  <Image
-                    src={images.iconAddTask}
-                    alt="Add Task"
-                    width={16}
-                    height={16}
-                  />
-                ),
-                onClick: () => setShowTaskModal(true),
-              },
-              {
-                label: 'Add Project',
-                icon: (
-                  <Image
-                    src={images.iconAddProject}
-                    alt="Add Project"
-                    width={16}
-                    height={16}
-                  />
-                ),
-                onClick: () => setShowProjectModal(true),
-              },
-              {
-                label: 'Add Client',
-                icon: (
-                  <Image
-                    src={images.iconDelete}
-                    alt="Add Client"
-                    width={16}
-                    height={16}
-                  />
-                ),
-                onClick: () => setShowClientModal(true),
-              },
-            ]}
+            options={
+              isMember
+                ? [
+                    {
+                      label: 'Add Task',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="Add Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => setShowTaskModal(true),
+                    },
+                  ]
+                : [
+                    {
+                      label: 'Add Task',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="Add Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => setShowTaskModal(true),
+                    },
+                    {
+                      label: 'Add Project',
+                      icon: (
+                        <Image
+                          src={images.iconAddProject}
+                          alt="Add Project"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => setShowProjectModal(true),
+                    },
+                    {
+                      label: 'Add Client',
+                      icon: (
+                        <Image
+                          src={images.iconDelete}
+                          alt="Add Client"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => setShowClientModal(true),
+                    },
+                  ]
+            }
           />
           {showTaskModal && (
             <AddTaskModal

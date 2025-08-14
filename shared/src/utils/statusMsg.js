@@ -66,4 +66,5 @@ export const STATUS_MSG = {
   171: 'Member not allowed to add log',
   172: `Member can't delete the task`,
   173: `Member can't update the task`,
+  174: `Member can't delete the log`,
 };

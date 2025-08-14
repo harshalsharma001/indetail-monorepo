@@ -257,7 +257,7 @@ const AddTaskModal = ({
               alt="cancel icon"
               width={12}
               height={12}
-              className="ml-3 object-contain"
+              className="ml-3 object-contain cursor-pointer"
             />
           </div>
         </div>
