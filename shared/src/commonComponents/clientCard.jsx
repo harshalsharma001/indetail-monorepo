@@ -79,6 +79,7 @@ export default function ClientCard({
                 ),
                 // onClick: () => console.log('Edit clicked'),
                 onClick: () => {
+                   console.log('Edit clicked',task)
                   setSelectedTask(task);
                   setShowTaskModal(true);
                 },
