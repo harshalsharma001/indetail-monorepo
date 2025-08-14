@@ -31,7 +31,6 @@ export const ADMIN_DASHBOARD_MEMBER_DETAILS = `${ADMIN_BASE}/profile/member`;
 export const ADMIN_ADD_NEW_TASK = `${ADMIN_BASE}/task`;
 export const ADMIN_UPDATE_TASK = `${ADMIN_BASE}/task`;
 export const ADMIN_TASK_DETAILS = `${ADMIN_BASE}/task`;
-
 export const ADMIN_SAVE_LOG_TIME = `${ADMIN_BASE}/task/log`;
 
 //member side apis
@@ -45,5 +44,3 @@ export const FETCH_MEMBER_DASHBOARD_LIST = `${MEMBER_BASE}/profile/dashboard`;
 
 const CLIENT_BASE = '/client';
 export const CLIENT_PROJECTS = `${CLIENT_BASE}`;
-
-
