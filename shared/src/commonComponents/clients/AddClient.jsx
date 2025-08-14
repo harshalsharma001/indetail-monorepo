@@ -326,7 +326,7 @@ export default function AddClient() {
                     </span>
                   </p>
 
-                  <div className="h-[300px] overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="max-h-[300px] overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* {Array(4)
                       .fill(0)
                       .map((_, i) => (
