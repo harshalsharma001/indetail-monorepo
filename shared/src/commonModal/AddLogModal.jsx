@@ -25,6 +25,7 @@ const AddLogModal = ({
   onSuccess,
   logDefaultData,
   memberId,
+  isMember,
 }) => {
   const {
     register,
@@ -83,9 +84,11 @@ const AddLogModal = ({
       formData.append('actualHours', data.loggedHours);
       formData.append('billableHours', data.billableHours);
       formData.append('note', data.description || '');
-      formData.append('memberId', memberId || '');
+      if (!isMember) {
+        formData.append('memberId', memberId || '');
+      }
 
-      const response = await saveLogTime(formData);
+      const response = await saveLogTime(formData, isMember);
 
       if (response?.code === STATUS_CODES.SUCCESS) {
         if (logDefaultData?._id) {

@@ -12,7 +12,12 @@ import {
 import DeleteConfirmationModal from './DeleteConfirmationModal';
 import { deleteAdminClient, deleteTask } from '../services/APIClient';
 import { STATUS_CODES } from '../utils/statusCode';
-import { DELETE_LOG, DELETE_TASK } from '../services/APIEndPoints';
+import {
+  DELETE_LOG,
+  DELETE_LOG_MEMBER,
+  DELETE_TASK,
+  DELETE_TASK_MEMBER,
+} from '../services/APIEndPoints';
 import { UserContext } from '../Context/UserContext';
 import Toster from '../utils/Toaster';
 import { FiMoreHorizontal } from 'react-icons/fi';
@@ -29,6 +34,7 @@ export default function ClientCard({
   approvalTypeId,
   refreshDashboard,
   memberId,
+  isMember,
 }) {
   const { setIsLoading } = useContext(UserContext);
 
@@ -260,10 +266,11 @@ export default function ClientCard({
 
       const Delurl =
         deleteWho === 'log'
-          ? `${DELETE_LOG}/${delId}`
-          : `${DELETE_TASK}/${delId}`;
+          ? `${isMember ? DELETE_LOG_MEMBER : DELETE_LOG}/${delId}`
+          : `${isMember ? DELETE_TASK_MEMBER : DELETE_TASK}/${delId}`;
 
       const response = await deleteTask(Delurl);
+      setIsLoading(false);
       if (response?.code === STATUS_CODES.SUCCESS) {
         const TosterMsg =
           deleteWho === 'log'
@@ -271,13 +278,13 @@ export default function ClientCard({
             : 'Task deleted successfully';
         Toster(TosterMsg, 'success');
         refreshDashboard();
-        setIsLoading(false);
+
         setIsShowDel(false);
         setDeleteWho('');
       }
     } catch (error) {
-      console.error(error);
       setIsLoading(false);
+      console.error(error);
     }
   };
 
@@ -371,6 +378,7 @@ export default function ClientCard({
               approvalTypeId={approvalTypeId}
               onSuccess={refreshDashboard}
               selectedTask={selectedTask}
+              isMember={isMember}
             />
           )}
           {showLogModal && (
@@ -385,6 +393,7 @@ export default function ClientCard({
               onSuccess={refreshDashboard}
               logDefaultData={logDefaultData}
               memberId={memberId}
+              isMember={isMember}
             />
           )}
 
@@ -475,6 +484,9 @@ export default function ClientCard({
                           {log?.variance ?? 'NA'}
                         </td>
                         <td className="text-center px-4 py-2 text-[12px] font-bold">
+                          {log?.timeSheetInitials ?? 'NA'}
+                        </td>
+                        <td>
                           <ContextualPopup
                             triggerIcon={
                               // <span className="cursor-pointer text-blue-600 underline">
@@ -521,7 +533,6 @@ export default function ClientCard({
                             ]}
                           />
                         </td>
-                        <td></td>
                       </tr>
                     );
                   })}
