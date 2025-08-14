@@ -378,6 +378,7 @@ export default function ClientCard({
               onClose={() => {
                 setShowLogModal(false);
                 setLogDefaultData({});
+                setSelectedTask({});
               }}
               projectId={projectId}
               selectedTask={selectedTask}
@@ -497,6 +498,7 @@ export default function ClientCard({
                                 ),
                                 onClick: () => {
                                   setLogDefaultData(log);
+                                  setSelectedTask(task);
                                   setShowLogModal(true);
                                 },
                               },
@@ -514,8 +516,6 @@ export default function ClientCard({
                                   setIsShowDel(true);
                                   setDeleteWho('log');
                                   setDelId(log?._id);
-                                  // Here you can call your delete API
-                                  console.log('Delete log', log?._id);
                                 },
                               },
                             ]}
