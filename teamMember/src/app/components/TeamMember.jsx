@@ -16,7 +16,7 @@ import {
   fetchMemberDashboardList,
 } from '../../../../shared/src/services/APIClient';
 import { STATUS_CODES } from 'http';
-import { getCurrentMonthLabelAndIndex } from '../../../../shared/src/commonFunction/CommonFunction';
+import { formatDate, getCurrentMonthLabelAndIndex } from '../../../../shared/src/commonFunction/CommonFunction';
 import Image from 'next/image';
 
 const TeamMember = () => {
@@ -49,131 +49,7 @@ const TeamMember = () => {
     setCurrentPage(1);
   };
 
-  const clients = [
-    {
-      clientName: 'Another Client',
-      ce: 'CE452637',
-      in: 'IN452637',
-      po: 'PO452637',
-      project: 'MARKETING CAMPAIGN',
-      tasks: [
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-          status: 'in-progress',
-          logged: '21:30',
-          billable: '20:00',
-          variance: '0',
-          invoice: 'CE000323',
-          bg: 'white',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content.',
-          status: 'completed',
-          logged: '2:30',
-          billable: '10:00',
-          variance: '+7:30',
-          invoice: 'Wsapp',
-          bg: 'white',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content.',
-          status: 'completed',
-          logged: '2:00',
-          billable: '7:00',
-          variance: '+5:00',
-          invoice: 'Kyle Deeley',
-          bg: 'white',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place. Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place. Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-          status: 'closed',
-          logged: '0',
-          billable: '4:00',
-          variance: '0',
-          invoice: 'CE000323',
-          bg: 'white',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content.',
-          status: 'completed',
-          logged: '2:00',
-          billable: '7:00',
-          variance: '+5:00',
-          invoice: 'Kyle Deeley',
-          bg: 'white',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content.',
-          status: 'completed',
-          logged: '2:00',
-          billable: '7:00',
-          variance: '+5:00',
-          invoice: 'Kyle Deeley',
-          bg: 'white',
-          tm: 'ID',
-        },
-      ],
-    },
-    {
-      clientName: 'Bulldogs',
-      ce: 'CE882233',
-      in: 'IN882233',
-      po: 'PO882233',
-      project: 'LOGO DESIGN',
-      tasks: [
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-          status: 'pending',
-          logged: '0',
-          billable: '0',
-          variance: '0',
-          invoice: 'Internal',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content ',
-          status: 'pending',
-          logged: '0',
-          billable: '0',
-          variance: '0',
-          invoice: 'Internal',
-          tm: 'ID',
-        },
-      ],
-    },
-    {
-      clientName: 'Car Wash Club',
-      ce: 'CE882233',
-      in: 'IN882233',
-      po: 'PO882233',
-      project: 'AD HOC WORK',
-      tasks: [
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-          status: 'pending',
-          logged: '0',
-          billable: '0',
-          variance: '0',
-          invoice: 'Internal',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content ',
-          status: 'pending',
-          logged: '0',
-          billable: '0',
-          variance: '0',
-          invoice: 'Internal',
-          tm: 'ID',
-        },
-      ],
-    },
-  ];
+ 
 
   const getMemberDashboardList = async (params) => {
     const parameterToPass = params?.monthYear
@@ -251,7 +127,9 @@ const TeamMember = () => {
                 className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
                 style={{ fontWeight: 400 }}
               >
-                {selectedMonth} Timesheet
+                {/* {selectedMonth} Timesheet */}
+
+                 {selectedMonth && formatDate(selectedMonth)} Team Timesheet
               </div>
 
               <div
