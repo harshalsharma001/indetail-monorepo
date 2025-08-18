@@ -5,9 +5,9 @@ const { composePlugins, withNx } = require('@nx/next');
 
 // require('dotenv').config({ path: path.resolve(__dirname, '.env.local') });
 
-const path = require('path');
-const dotenvPath = path.resolve(__dirname, '.env.local');
-require('dotenv').config({ path: dotenvPath });
+// const path = require('path');
+// const dotenvPath = path.resolve(__dirname, '.env.local');
+// require('dotenv').config({ path: dotenvPath });
 
 const imageDomain = process.env.NEXT_PUBLIC_IMAGE_DOMAIN || '';
 
@@ -23,8 +23,7 @@ const nextConfig = {
     domains: [imageDomain],
   },
   env: {
-    NEXT_PUBLIC_DEVICE_ID_KEY_MEMBER:
-      process.env.NEXT_PUBLIC_DEVICE_ID_KEY_MEMBER,
+    NEXT_PUBLIC_DEVICE_ID_KEY: process.env.NEXT_PUBLIC_DEVICE_ID_KEY,
   },
   nx: {},
 };
