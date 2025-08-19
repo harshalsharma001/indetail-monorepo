@@ -21,6 +21,7 @@ import {
 import { UserContext } from '../Context/UserContext';
 import Toster from '../utils/Toaster';
 import { FiMoreHorizontal } from 'react-icons/fi';
+import { useRouter } from 'next/navigation';
 
 export default function ClientCard({
   clientName,
@@ -37,7 +38,7 @@ export default function ClientCard({
   isMember,
 }) {
   const { setIsLoading } = useContext(UserContext);
-
+  const router = useRouter();
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showLogModal, setShowLogModal] = useState(false);
   const [logDefaultData, setLogDefaultData] = useState({});
@@ -288,6 +289,17 @@ export default function ClientCard({
     }
   };
 
+  // const handleProjectClick = () => {
+  //   router.push('/project-details');
+  // };
+
+
+
+  const handleProjectClick = (projectId) => {
+  router.push(`/project-details/${projectId}`);
+};
+
+
   return (
     <div>
       <div className="mb-6 overflow-x-auto">
@@ -297,7 +309,13 @@ export default function ClientCard({
 
         <div className="flex flex-wrap overflow-x-auto sm:w-full justify-between bg-bluePrimary px-2 py-2 mt-2">
           <div className="flex flex-wrap gap-3 items-center text-white text-[14px] font-Figtree">
-            <span className="font-bold">{project}</span>
+            <span
+              className="font-bold cursor-pointer"
+              onClick={() => handleProjectClick(projectId)}
+            >
+              {project}
+            </span>
+
             <div className="flex gap-3 font-normal">
               {projectNumber && (
                 <span className="text-[12px] bg-[#269CCD] rounded-[3px] py-[3px] px-1">
