@@ -37,7 +37,6 @@ export default function ClientCard({
   memberId,
   isMember,
 }) {
-  const router = useRouter();
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
   const [showTaskModal, setShowTaskModal] = useState(false);
@@ -294,12 +293,9 @@ export default function ClientCard({
   //   router.push('/project-details');
   // };
 
-
-
   const handleProjectClick = (projectId) => {
-  router.push(`/project-details/${projectId}`);
-};
-
+    router.push(`/project-details/${projectId}`);
+  };
 
   return (
     <div>
@@ -504,7 +500,7 @@ export default function ClientCard({
                       {task.variance ?? 'NA'}
                     </td>
                     <td className="text-center px-4 py-2 text-[12px] font-bold">
-                      {task.tm ?? 'NA'}
+                      {task?.tm?.slice(0, 2) ?? 'NA'}
                     </td>
                     <td className="text-center px-4 py-2 text-[12px] font-medium">
                       {task.invoice ?? 'NA'}
@@ -536,7 +532,7 @@ export default function ClientCard({
                           {log?.variance ?? 'NA'}
                         </td>
                         <td className="text-center px-4 py-2 text-[12px] font-bold">
-                          {log?.timeSheetInitials ?? 'NA'}
+                          {log?.timeSheetInitials?.slice(0, 2) ?? 'NA'}
                         </td>
                         <td>
                           <ContextualPopup
