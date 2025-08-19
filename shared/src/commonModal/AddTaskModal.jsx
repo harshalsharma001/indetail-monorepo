@@ -185,16 +185,16 @@ const AddTaskModal = ({
   // }, []);
 
   useEffect(() => {
-    if (approvalTypesList.length && approvalTypeId) {
+    if (approvalTypesList?.length && approvalTypeId) {
       // Prefill the default selected approval
-      const found = approvalTypesList.find(
+      const found = approvalTypesList?.find(
         (type) => type._id === approvalTypeId
       );
 
-      if (found && !taskId) {
-        setApprovalId(found._id);
-        setValue('approval', found._id);
-      }
+      // if (found && !taskId) {
+      //   setApprovalId(found._id);
+      //   setValue('approval', found._id);
+      // }
     }
   }, [approvalTypesList]);
 

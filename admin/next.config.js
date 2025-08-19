@@ -24,13 +24,18 @@ if (!imageDomain) {
 /** @type {import('@nx/next/plugins/with-nx').WithNxOptions} */
 const nextConfig = {
   images: {
-    domains: [imageDomain], // ✅ Now always a string
+    remotePatterns: [
+      {
+        protocol: 'http', // Or 'https' if necessary
+        hostname: `${process.env.NEXT_PUBLIC_IMAGE_DOMAIN}`, // Ensure this matches the exact domain in the image source
+      },
+    ],
   },
-  env: {
-    NEXT_PUBLIC_DEVICE_ID_KEY: process.env.NEXT_PUBLIC_DEVICE_ID_KEY,
-    // optional: include all keys you rely on
-  },
-  nx: {},
+  // env: {
+  //   NEXT_PUBLIC_DEVICE_ID_KEY: process.env.NEXT_PUBLIC_DEVICE_ID_KEY,
+  //   // optional: include all keys you rely on
+  // },
+  // nx: {},
 };
 
 const plugins = [withNx];

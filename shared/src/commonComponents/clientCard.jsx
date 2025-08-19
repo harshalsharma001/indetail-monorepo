@@ -37,6 +37,7 @@ export default function ClientCard({
   memberId,
   isMember,
 }) {
+  const router = useRouter();
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
   const [showTaskModal, setShowTaskModal] = useState(false);
@@ -383,7 +384,23 @@ export default function ClientCard({
                           height={16}
                         />
                       ),
-                      onClick: () => setShowProjectModal(true),
+                      onClick: () => {
+                        router.push('/projects/add-projects');
+                      },
+                    },
+                    {
+                      label: 'Edit Project',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="edit Project"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        router.push('/projects/add-projects');
+                      },
                     },
                     {
                       label: 'Add Client',
