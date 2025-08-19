@@ -63,9 +63,18 @@ export { default as ProjectNotesPage } from './commonComponents/projectDetails/P
 
 export { default as FileAttachment } from './commonComponents/projectDetails/FileAttachment.jsx';
 
-export { default as NoteEntry } from './commonComponents/projectDetails/NoEntry.jsx';
+export { default as NoteEntry } from './commonComponents/projectDetails/NoteEntry.jsx';
+export { default as CommonBrief } from './commonComponents/projectDetails/CommonBrief.jsx';
+
+export { default as ProjectTabs } from './commonComponents/projectDetails/ProjectTabs.jsx';
+
+export { default as CommonTextEditor } from './commonComponents/CommonTextEditor.jsx';
+
+
 
 
 export { default as AddLogModal } from './commonModal/AddLogModal.jsx';
+
+
 
 // export { default as ToastContainer } from './utils/Toaster';

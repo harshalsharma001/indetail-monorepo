@@ -38,6 +38,8 @@ import {
   MEMBER_SAVE_LOG_TIME,
   MEMBER_UPDATE_TASK,
   MEMBER_TASK_DETAILS,
+  ADMIN_MEMBER_PROJECT_LIST,
+  ADMIN_PROJECT_NOTES,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -408,3 +410,25 @@ export const fetchMemberDashboardList = async (params) => {
     throw error;
   }
 };
+
+export const fetchAdminProjectsNotes = async (id) => {
+  try {
+    const response = await getMethod(`${ADMIN_PROJECT_NOTES}/${id}/notes`);
+    return response;
+  } catch (error) {
+    console.error('Error fetching project details:', error);
+    return null;
+  }
+};
+
+// export const fetchProjectMemberDetails = async (id) => {
+//   try {
+//     const response = await getMethod(
+//       `${ADMIN_MEMBER_PROJECT_LIST}/${id}/members`
+//     );
+//     return response;
+//   } catch (error) {
+//     console.error('Error fetching project details:', error);
+//     return null;
+//   }
+// };

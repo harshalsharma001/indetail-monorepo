@@ -51,5 +51,8 @@ export const UPDATE_MEMBER_PROFILE = `${MEMBER_BASE}/profile`;
 export const FETCH_MEMBER_CLIENT_LIST = `${MEMBER_BASE}/client`;
 export const FETCH_MEMBER_DASHBOARD_LIST = `${MEMBER_BASE}/profile/dashboard`;
 
+// export const ADMIN_MEMBER_PROJECT_LIST = `${ADMIN_BASE}/project`;
+export const ADMIN_PROJECT_NOTES = `${ADMIN_BASE}/project`;
+
 const CLIENT_BASE = '/client';
 export const CLIENT_PROJECTS = `${CLIENT_BASE}`;

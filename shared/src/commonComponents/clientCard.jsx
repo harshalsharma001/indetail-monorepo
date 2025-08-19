@@ -289,9 +289,16 @@ export default function ClientCard({
     }
   };
 
-  const handleProjectClick = () => {
-    router.push('/project-details');
-  };
+  // const handleProjectClick = () => {
+  //   router.push('/project-details');
+  // };
+
+
+
+  const handleProjectClick = (projectId) => {
+  router.push(`/project-details/${projectId}`);
+};
+
 
   return (
     <div>
@@ -302,9 +309,13 @@ export default function ClientCard({
 
         <div className="flex flex-wrap overflow-x-auto sm:w-full justify-between bg-bluePrimary px-2 py-2 mt-2">
           <div className="flex flex-wrap gap-3 items-center text-white text-[14px] font-Figtree">
-            <span className="font-bold" onClick={handleProjectClick}>
+            <span
+              className="font-bold cursor-pointer"
+              onClick={() => handleProjectClick(projectId)}
+            >
               {project}
             </span>
+
             <div className="flex gap-3 font-normal">
               {projectNumber && (
                 <span className="text-[12px] bg-[#269CCD] rounded-[3px] py-[3px] px-1">

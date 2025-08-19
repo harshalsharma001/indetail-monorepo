@@ -1,5 +1,5 @@
-"use client";
-import { IoEllipsisHorizontal, IoDownload, IoClose } from "react-icons/io5";
+'use client';
+import { IoEllipsisHorizontal, IoDownload, IoClose } from 'react-icons/io5';
 
 const NoteEntry = ({
   content,
@@ -7,7 +7,7 @@ const NoteEntry = ({
   date,
   attachments = [],
   hasMenuButton = true,
-  backgroundColor = "#E7E7E7",
+  backgroundColor = '#E7E7E7',
   onRemoveAttachment,
 }) => {
   return (
@@ -18,16 +18,18 @@ const NoteEntry = ({
       {hasMenuButton && (
         <button className="absolute top-2 sm:top-3 right-2 sm:right-3 p-1 hover:bg-black/10 rounded transition-colors">
           <IoEllipsisHorizontal
-            className={`text-[20px] sm:text-[24px] ${backgroundColor === "#FFF" ? "text-white" : "text-black"}`}
+            className={`text-[20px] sm:text-[24px] ${
+              backgroundColor === '#FFF' ? 'text-white' : 'text-black'
+            }`}
           />
         </button>
       )}
 
       <div className="text-black text-[13px] sm:text-sm font-Figtree leading-5 sm:leading-6 mb-3 sm:mb-4 pr-8 sm:pr-10 break-words">
-        {content.split("\n").map((paragraph, index) => (
+        {content.split('\n').map((paragraph, index) => (
           <span key={index}>
             {paragraph}
-            {index < content.split("\n").length - 1 && <br />}
+            {index < content.split('\n').length - 1 && <br />}
           </span>
         ))}
       </div>
@@ -53,7 +55,7 @@ const NoteEntry = ({
               {attachment.showDownload && (
                 <button
                   onClick={() => {
-                    console.log("Download file:", attachment.name);
+                    console.log('Download file:', attachment.name);
                   }}
                   className="absolute right-2 hover:bg-gray-200 rounded p-1 transition-colors flex-shrink-0"
                 >
