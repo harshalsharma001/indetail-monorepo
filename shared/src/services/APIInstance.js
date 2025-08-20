@@ -10,7 +10,7 @@ import { v4 as uuidv4 } from 'uuid';
 const getDeviceId = () => {
   if (typeof window === 'undefined') return null;
 
-  const key = process.env.NEXT_PUBLIC_DEVICE_ID_KEY_ADMIN;
+  const key = process.env.NEXT_PUBLIC_DEVICE_ID_KEY;
   let id = localStorage.getItem(key);
 
   if (!id) {
@@ -65,28 +65,23 @@ export const setupInterceptors = (store) => {
       const code = errData?.code;
       const message = STATUS_MSG[code];
 
-        if (code === STATUS_CODES.VALIDATION_ERROR) {
-          Toster(errData?.message, 'error');
-        } else if (
-          code === STATUS_CODES.INVALID_TOKEN ||
-          code === STATUS_CODES.TOKEN_IS_REQUIRED ||
-          code === STATUS_CODES.UNAUTHORIZED
-        ) {
-        
-          Toster(TOSTER_MSG.SESSION_EXPIRED, 'error');
-          setTimeout(() => (window.location.href = '/'), 800);
-        } else if (
-          code === STATUS_CODES.EXCEED_LIMIT ||
-          code === STATUS_CODES.NOT_SUBSCRIBED
-        ) {
-          return error.response;
-        } else {
-          Toster(
-            message || errData?.message || 'Something went wrong',
-            'error'
-          );
-        }
-  
+      if (code === STATUS_CODES.VALIDATION_ERROR) {
+        Toster(errData?.message, 'error');
+      } else if (
+        code === STATUS_CODES.INVALID_TOKEN ||
+        code === STATUS_CODES.TOKEN_IS_REQUIRED ||
+        code === STATUS_CODES.UNAUTHORIZED
+      ) {
+        Toster(TOSTER_MSG.SESSION_EXPIRED, 'error');
+        setTimeout(() => (window.location.href = '/'), 800);
+      } else if (
+        code === STATUS_CODES.EXCEED_LIMIT ||
+        code === STATUS_CODES.NOT_SUBSCRIBED
+      ) {
+        return error.response;
+      } else {
+        Toster(message || errData?.message || 'Something went wrong', 'error');
+      }
 
       return Promise.reject(errData || error);
     }
@@ -95,7 +90,6 @@ export const setupInterceptors = (store) => {
 
 //  Utility API functions
 export const getMethod = async (url, params) => {
-  
   const response = await apiInstance.get(url, { params });
   return response;
 };

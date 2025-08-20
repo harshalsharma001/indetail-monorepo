@@ -8,9 +8,9 @@ export const getDeviceIdKey = () => {
 
   // Determine based on current hostname or a global flag
   if (window.location.hostname.includes('admin')) {
-    return process.env.NEXT_PUBLIC_DEVICE_ID_KEY_ADMIN;
+    return process.env.NEXT_PUBLIC_DEVICE_ID_KEY;
   } else {
-    return process.env.NEXT_PUBLIC_DEVICE_ID_KEY_MEMBER;
+    return process.env.NEXT_PUBLIC_DEVICE_ID_KEY;
   }
 };
 

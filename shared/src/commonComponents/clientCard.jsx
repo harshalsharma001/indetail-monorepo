@@ -293,12 +293,9 @@ export default function ClientCard({
   //   router.push('/project-details');
   // };
 
-
-
   const handleProjectClick = (projectId) => {
-  router.push(`/project-details/${projectId}`);
-};
-
+    router.push(`/project-details/${projectId}`);
+  };
 
   return (
     <div>
@@ -383,7 +380,23 @@ export default function ClientCard({
                           height={16}
                         />
                       ),
-                      onClick: () => setShowProjectModal(true),
+                      onClick: () => {
+                        router.push('/projects/add-projects');
+                      },
+                    },
+                    {
+                      label: 'Edit Project',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="edit Project"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        router.push('/projects/add-projects');
+                      },
                     },
                     {
                       label: 'Add Client',
@@ -487,7 +500,7 @@ export default function ClientCard({
                       {task.variance ?? 'NA'}
                     </td>
                     <td className="text-center px-4 py-2 text-[12px] font-bold">
-                      {task.tm ?? 'NA'}
+                      {task?.tm?.slice(0, 2) ?? 'NA'}
                     </td>
                     <td className="text-center px-4 py-2 text-[12px] font-medium">
                       {task.invoice ?? 'NA'}
@@ -519,7 +532,7 @@ export default function ClientCard({
                           {log?.variance ?? 'NA'}
                         </td>
                         <td className="text-center px-4 py-2 text-[12px] font-bold">
-                          {log?.timeSheetInitials ?? 'NA'}
+                          {log?.timeSheetInitials?.slice(0, 2) ?? 'NA'}
                         </td>
                         <td>
                           <ContextualPopup
