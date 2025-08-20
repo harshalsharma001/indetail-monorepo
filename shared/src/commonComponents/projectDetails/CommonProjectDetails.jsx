@@ -13,19 +13,17 @@ import {
   UserContext,
 } from '@in-detail/shared';
 import Image from 'next/image';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useCallback, useContext, useEffect, useState } from 'react';
-import {
-  fetchAdminProjectsNotes,
-  fetchProjectMemberDetails,
-} from '../../services/APIClient';
+import { fetchAdminProjectsNotes } from '../../services/APIClient';
 
 export default function CommonProjectDetails({ id }) {
   const router = useRouter();
   const { setIsLoading } = useContext(UserContext);
-  const tabs = ['TIMESHEET', 'BRIEF', 'NOTES'];
   const [activeTab, setActiveTab] = useState('TIMESHEET');
   const [notesData, setNotesData] = useState([]);
+
+  console.log('notesData +++++', notesData);
 
   const clients = [
     {
@@ -131,7 +129,7 @@ export default function CommonProjectDetails({ id }) {
       console.log('response', response);
 
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
-        setNotesData(response.data?.data?.projectNotesList || []);
+        setNotesData(response.data?.data?.projectNoteList);
       }
     } catch (error) {
       console.error('Error fetching project details:', error);
@@ -226,8 +224,14 @@ export default function CommonProjectDetails({ id }) {
           )}
 
           <div className="px-3 sm:px-6 md:px-8 mt-6">
-            {activeTab === 'BRIEF' && <CommonBrief id={id} />}
-            {activeTab === 'NOTES' && <ProjectNotesPage id={id} />}
+            {activeTab === 'BRIEF' && <CommonBrief />}
+            {activeTab === 'NOTES' && (
+              <ProjectNotesPage
+                notesData={notesData}
+                projectId={id}
+                onRefresh={() => getProjectNotes(id)}
+              />
+            )}
           </div>
         </div>
       </CommonLayout>

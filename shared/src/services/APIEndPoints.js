@@ -53,6 +53,16 @@ export const FETCH_MEMBER_DASHBOARD_LIST = `${MEMBER_BASE}/profile/dashboard`;
 
 // export const ADMIN_MEMBER_PROJECT_LIST = `${ADMIN_BASE}/project`;
 export const ADMIN_PROJECT_NOTES = `${ADMIN_BASE}/project`;
+export const ADMIN_SAVE_PROJECT_NOTES = `${ADMIN_BASE}/project/notes`;
+export const ADMIN_DELETE_PROJECT_NOTE = `${ADMIN_BASE}/project/note`;
+export const ADMIN_DELETE_PROJECT_NOTE_FILES = `${ADMIN_BASE}/project/notes`;
+
+
+
+
+
+
+
 
 const CLIENT_BASE = '/client';
 export const CLIENT_PROJECTS = `${CLIENT_BASE}`;

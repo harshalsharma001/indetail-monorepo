@@ -40,6 +40,9 @@ import {
   MEMBER_TASK_DETAILS,
   ADMIN_MEMBER_PROJECT_LIST,
   ADMIN_PROJECT_NOTES,
+  ADMIN_SAVE_PROJECT_NOTES,
+  ADMIN_DELETE_PROJECT_NOTE,
+  ADMIN_DELETE_PROJECT_NOTE_FILES,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -420,6 +423,35 @@ export const fetchAdminProjectsNotes = async (id) => {
     return null;
   }
 };
+
+export const adminSaveNotes = async (data) => {
+  try {
+    const response = await postMethod(ADMIN_SAVE_PROJECT_NOTES, data);
+    return response;
+  } catch (error) {}
+};
+
+export const deleteProjectNote = async (id) => {
+  try {
+    const response = await deleteMethod(`${ADMIN_DELETE_PROJECT_NOTE}/${id}`);
+    return response;
+  } catch (error) {
+    return [];
+  }
+};
+
+
+
+
+export const deleteProjectNoteFile = async (noteId, fileId) => {
+  try {
+    const response = await deleteMethod(`${ADMIN_DELETE_PROJECT_NOTE_FILES}/${noteId}/file/${fileId}`);
+    return response;
+  } catch (error) {
+    return [];
+  }
+};
+
 
 // export const fetchProjectMemberDetails = async (id) => {
 //   try {
