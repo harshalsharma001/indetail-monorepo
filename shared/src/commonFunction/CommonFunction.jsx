@@ -104,9 +104,9 @@ export const formatToYYYYMMDD = (dateString) => {
 };
 
 export const returnColor = (value) => {
-  if (value < 0) {
+  if (String(value)?.includes('-')) {
     return 'text-[#ff0000]';
-  } else if (value > 0) {
+  } else {
     return 'text-[#2489b3]';
   }
 };

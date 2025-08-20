@@ -105,7 +105,6 @@ export default function ClientCard({
                 ),
 
                 onClick: () => {
-                  console.log('Edit clicked', task);
                   setSelectedTask(task);
                   setShowTaskModal(true);
                 },
@@ -134,7 +133,6 @@ export default function ClientCard({
                 onClick: () => {
                   setIsShowDel(true);
                   setDelId(task?.taskId);
-                  console.log('Delete clicked', task);
                 },
               },
             ]}
@@ -257,7 +255,7 @@ export default function ClientCard({
         );
 
       default:
-        return <span className="text-[12px]">{status}</span>;
+        return <span className=" text-[12.5px] font-normal">{status}</span>;
     }
   };
 
@@ -484,7 +482,7 @@ export default function ClientCard({
                     <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
                       {task.description || 'NA'}
                     </td>
-                    <td className="px-4 py-2 text-center">
+                    <td className="px-4 py-2 text-[12.5px] text-center">
                       <div className="flex justify-center items-center">
                         {/* {renderStatusContent(task.taskStatus || 'NA')} */}
                         {renderStatusContent(task.taskStatus || 'NA', task)}
@@ -515,7 +513,7 @@ export default function ClientCard({
                         <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
                           {log?.note || 'NA'}
                         </td>
-                        <td className="px-4 py-2 text-center">
+                        <td className="px-4 py-2 text-[12.5px] text-center">
                           {formatToDDMMYYYY(log?.date) || 'NA'}
                         </td>
                         <td className="text-center px-4 py-2 text-[12px] font-bold">
@@ -534,52 +532,54 @@ export default function ClientCard({
                         <td className="text-center px-4 py-2 text-[12px] font-bold">
                           {log?.timeSheetInitials?.slice(0, 2) ?? 'NA'}
                         </td>
-                        <td>
-                          <ContextualPopup
-                            triggerIcon={
-                              // <span className="cursor-pointer text-blue-600 underline">
-                              //   Actions
-                              // </span>
-                              <FiMoreHorizontal
-                                size={18}
-                                className="text-black"
-                              />
-                            }
-                            options={[
-                              {
-                                label: 'Edit Log',
-                                icon: (
-                                  <Image
-                                    src={images.iconAddTask}
-                                    alt="Edit Log"
-                                    width={16}
-                                    height={16}
-                                  />
-                                ),
-                                onClick: () => {
-                                  setLogDefaultData(log);
-                                  setSelectedTask(task);
-                                  setShowLogModal(true);
+                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                          <div className="flex justify-center">
+                            <ContextualPopup
+                              triggerIcon={
+                                // <span className="cursor-pointer text-blue-600 underline">
+                                //   Actions
+                                // </span>
+                                <FiMoreHorizontal
+                                  size={18}
+                                  className="text-black"
+                                />
+                              }
+                              options={[
+                                {
+                                  label: 'Edit Log',
+                                  icon: (
+                                    <Image
+                                      src={images.iconAddTask}
+                                      alt="Edit Log"
+                                      width={16}
+                                      height={16}
+                                    />
+                                  ),
+                                  onClick: () => {
+                                    setLogDefaultData(log);
+                                    setSelectedTask(task);
+                                    setShowLogModal(true);
+                                  },
                                 },
-                              },
-                              {
-                                label: 'Delete Log',
-                                icon: (
-                                  <Image
-                                    src={images.iconDelete}
-                                    alt="Delete Log"
-                                    width={16}
-                                    height={16}
-                                  />
-                                ),
-                                onClick: () => {
-                                  setIsShowDel(true);
-                                  setDeleteWho('log');
-                                  setDelId(log?._id);
+                                {
+                                  label: 'Delete Log',
+                                  icon: (
+                                    <Image
+                                      src={images.iconDelete}
+                                      alt="Delete Log"
+                                      width={16}
+                                      height={16}
+                                    />
+                                  ),
+                                  onClick: () => {
+                                    setIsShowDel(true);
+                                    setDeleteWho('log');
+                                    setDelId(log?._id);
+                                  },
                                 },
-                              },
-                            ]}
-                          />
+                              ]}
+                            />
+                          </div>
                         </td>
                       </tr>
                     );
