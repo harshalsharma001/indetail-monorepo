@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { FiMoreHorizontal } from 'react-icons/fi';
 import { CgHashtag } from 'react-icons/cg';
 import { MdOutlineAccessTime } from 'react-icons/md';
@@ -12,16 +12,31 @@ import { MdMoreHoriz } from 'react-icons/md';
 import { images } from '../../../../shared/src/utils/Images';
 import {
   ClientCard,
+  ContextualPopup,
   MatrixCard,
   MonthDropdown,
   ProgressBar,
+  STATUS_CODES,
+  STATUS_MSG,
+  UserContext,
 } from '@in-detail/shared';
+import { fetchClientProjectDetails } from '../../../../shared/src/services/APIClient';
+import {
+  formatToDDMMYYYY,
+  returnColor,
+} from '../../../../shared/src/commonFunction/CommonFunction';
 
-export default function SingleProject() {
+export default function SingleProject({ id }) {
+  const projectId = id;
   const router = useRouter();
+  const { setIsLoading } = useContext(UserContext);
   const [selectedFilter, setSelectedFilter] = useState('all');
   const tabs = ['TIMESHEET', 'BRIEF'];
   const [activeTab, setActiveTab] = useState('TIMESHEET');
+  const [headerdData, setHeaderData] = useState({});
+  const [projectDetails, setProjectDetails] = useState({});
+
+  console.log('projectDetails', projectDetails);
 
   const SunIcon = () => (
     <div className="w-[30px] h-[30px] rounded-[50%] bg-[#E0F2F9] flex justify-center items-center">
@@ -68,35 +83,6 @@ export default function SingleProject() {
     </div>
   );
 
-  const MoreIconWhite = () => (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M12 13.125C11.3787 13.125 10.875 12.6213 10.875 12C10.875 11.3787 11.3787 10.875 12 10.875C12.6213 10.875 13.125 11.3787 13.125 12C13.125 12.6213 12.6213 13.125 12 13.125Z"
-        fill="white"
-      />
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M18 13.125C17.3787 13.125 16.875 12.6213 16.875 12C16.875 11.3787 17.3787 10.875 18 10.875C18.6213 10.875 19.125 11.3787 19.125 12C19.125 12.6213 18.6213 13.125 18 13.125Z"
-        fill="white"
-      />
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M6 13.125C5.37868 13.125 4.875 12.6213 4.875 12C4.875 11.3787 5.37868 10.875 6 10.875C6.62132 10.875 7.125 11.3787 7.125 12C7.125 12.6213 6.62132 13.125 6 13.125Z"
-        fill="white"
-      />
-    </svg>
-  );
-
   const [selectedMonth, setSelectedMonth] = useState('December 2025');
   const [selectedMonthIndex, setSelectedMonthIndex] = useState(11);
 
@@ -115,109 +101,132 @@ export default function SingleProject() {
     }
   }, [pathname]);
 
-  const taskList = [
-    {
-      description:
-        'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-      date: null,
-      logged: 0,
-      billable: 4,
-      variance: 0,
-      bg: 'bg-[#F9F9F9]',
-      invoice: 'IN00000',
-    },
-    {
-      description:
-        'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-      date: null,
-      logged: 0,
-      billable: 4,
-      variance: 0,
-      bg: 'bg-[#F9F9F9]',
-      invoice: 'IN00000',
-    },
-    {
-      description: 'Install Wordpress theme and plugins and setup server.',
-      date: null,
-      logged: 0,
-      billable: 10,
-      variance: 0,
-      bg: 'bg-[#F9F9F9]',
-      invoice: 'IN00000',
-    },
-    {
-      description:
-        'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-      date: '22/05/2025',
-      logged: 0,
-      billable: 4,
-      variance: 0,
-      bg: 'bg-[#F6F2BB]',
-      invoice: null,
-    },
+  const handleClick = () => {
+    router.push('/');
+  };
 
-    {
-      description:
-        'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-      date: '22/05/2025',
-      logged: 0,
-      billable: 4,
-      variance: 0,
-      bg: 'bg-[#F6F2BB]',
-      invoice: null,
-    },
+  const getClientProjectsDetails = useCallback(async (projectId) => {
+    try {
+      setIsLoading(true);
+      const response = await fetchClientProjectDetails(projectId);
 
-    {
-      description: 'Install Wordpress theme and plugins and setup server.',
-      date: null,
-      logged: 0,
-      billable: 10,
-      variance: 0,
-      bg: 'bg-[#F9F9F9]',
-      invoice: 'IN00000',
-    },
-    {
-      description:
-        'Install Wordpress theme and plugins and setup server Install Wordpress theme and plugins and setup server Install Wordpress theme and plugins and setup server.',
-      date: null,
-      logged: 0,
-      billable: 10,
-      variance: 0,
-      bg: 'bg-[#F9F9F9]',
-      invoice: 'IN00000',
-    },
-    {
-      description: 'Install Wordpress theme and plugins and setup server.',
-      date: null,
-      logged: 0,
-      billable: 10,
-      variance: 0,
-      bg: 'bg-[#F9F9F9]',
-      invoice: 'IN00000',
-    },
+      console.log('responseresponse', response);
+      if (response?.data?.code === STATUS_CODES.SUCCESS) {
+        setHeaderData(response?.data?.data?.headerData);
+        setProjectDetails(response?.data?.data?.timesheetData);
+      } else {
+        response.code && toast.error(STATUS_MSG[response.code]);
+      }
+    } catch (error) {
+      console.error('Error fetching client:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
+  useEffect(() => {
+    if (projectId) {
+      getClientProjectsDetails(projectId);
+    }
+  }, [projectId, getClientProjectsDetails]);
+
+  // dynamic matrix card data
+  const matrixMetrics = [
     {
-      description:
-        'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-      date: '22/05/2025',
-      logged: 0,
-      billable: 4,
-      variance: 0,
-      bg: 'bg-[#F6F2BB]',
-      invoice: null,
+      title: 'TARGET HOURS',
+      value: headerdData?.totalTargetHours ?? 0,
+      themeColor: 'orange',
+    },
+    {
+      title: 'LOGGED HOURS',
+      value: headerdData?.totalLoggedHours ?? 0,
+      themeColor: 'blueShade',
+    },
+    {
+      title: 'BILLABLE HOURS',
+      value: headerdData?.totalMemberBillableHours ?? 0,
+      themeColor: 'blueShade',
+    },
+    {
+      title: 'UNDER/OVER',
+      value: headerdData?.underOver ?? 0,
+      themeColor: 'blueShade',
     },
   ];
 
-  const handleClick = () => {
-    router.push('/');
+  const getRowColor = (status) => {
+    switch (status) {
+      case 'completed':
+        return 'bg-yellow';
+      default:
+        return 'bg-lightWhite';
+    }
+  };
+
+  const renderStatusContent = (status) => {
+    switch (status?.toLowerCase()) {
+      case 'pending':
+        return (
+          <div className="bg-[#E0F2F9] rounded-full">
+            <Image
+              src={images.iconPending}
+              alt="Pending"
+              width={24}
+              height={24}
+              className="p-1"
+            />
+          </div>
+        );
+
+      case 'in-progress':
+        return (
+          <div className="bg-[#E0F2F9] rounded-full">
+            <Image
+              src={images.iconInprogress}
+              alt="In Progress"
+              width={24}
+              height={24}
+              className="p-1"
+            />
+          </div>
+        );
+
+      case 'invoiced':
+      case 'closed':
+        return (
+          <div className="bg-[#CFDEE5] rounded-full">
+            <Image
+              src={images.iconClosed}
+              alt="Closed/Invoiced"
+              width={24}
+              height={24}
+              className="p-1"
+            />
+          </div>
+        );
+
+      case 'completed':
+        return (
+          <div className="bg-[#F3F9C3] rounded-full">
+            <Image
+              src={images.iconAddProject}
+              alt="Completed"
+              width={24}
+              height={24}
+              className="p-1"
+            />
+          </div>
+        );
+
+      default:
+        return <span className="text-[12px]">{status || 'NA'}</span>;
+    }
   };
 
   return (
     <>
       <div className="w-full  max-w-[100vw] overflow-x-hidden p-4 sm:p-6">
         <div className="relative w-full bg-white rounded-md">
-          {/* Logo */}
-          {/* <div className="flex flex-col lg:flex-row items-start gap-6 lg:gap-10"> */}
           <div className="flex flex-col lg:flex-row items-center lg:items-start gap-6 lg:gap-10">
             <div className="flex-shrink-0" onClick={handleClick}>
               <Image
@@ -230,7 +239,6 @@ export default function SingleProject() {
             </div>
 
             <div className="pt-[30px] w-full lg:w-auto">
-              {/* Project Title and Month */}
               <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6 text-center sm:text-left pt-[14px]">
                 <h1 className="text-[#000000] text-[31px] sm:text-[27px] font-normal">
                   Project #623
@@ -247,31 +255,19 @@ export default function SingleProject() {
               {/* Metrics */}
               <div className="pt-[20px] w-full ">
                 <MatrixCard
-                  metrics={[
-                    { title: 'TEAM MEMBERS', value: 3, themeColor: 'orange' },
-                    {
-                      title: 'LOGGED HOURS',
-                      value: '34:15',
-                      themeColor: 'blue',
-                    },
-                    {
-                      title: 'BILLABLE HOURS',
-                      value: '40:00',
-                      themeColor: 'blue',
-                    },
-                    { title: 'UNDER', value: '5:45', themeColor: 'darkBlue' },
-                  ]}
+                  metrics={matrixMetrics}
                   className="p-0 px-0 sm:px-0 md:px-0 mt-0"
                 />
 
                 {/* Progress Bar */}
                 <div className="mb-4 pt-[20px]">
                   <ProgressBar
-                    totalHours={44}
-                    completedHours={32}
-                    loggedPercent={82.5}
-                    billablePercent={83}
-                    title="Single - Active"
+                    totalTargetHours={headerdData?.totalTargetHours}
+                    billableHoursPercentage={
+                      headerdData?.billableHoursPercentage
+                    }
+                    loggedHoursPercentage={headerdData?.loggedHoursPercentage}
+                    title={projectDetails?.projectType}
                   />
                 </div>
 
@@ -329,163 +325,98 @@ export default function SingleProject() {
                     <div className="mt-3">
                       <div className="px-1 py-2">
                         <h2 className="text-[#000000] text-[21px] font-normal">
-                          WilsonStone
+                          {projectDetails?.clientName}
                         </h2>
                       </div>
 
                       <div className="bg-[#f7f7f7] overflow-hidden">
                         {/* Project Header */}
                         <div className="bg-[#2489b3] px-3 py-2 text-white text-sm flex flex-wrap items-center gap-2 sm:flex-nowrap sm:h-[42px] sm:gap-4 sm:text-sm">
-                          <span className="font-bold text-[14px] sm:text-[16px]">
-                            WEBSITE REVAMP
+                          <span className="font-bold text-[14px] sm:text-[16px] uppercase">
+                            {projectDetails?.projectTitle}
                           </span>
 
-                          <span className="bg-[#269CCD] text-[10px] sm:text-[11px] font-semibold rounded-[3px] px-[10px] py-[2px]">
-                            PR00032
-                          </span>
-                          <span className="bg-[#F39200] text-[10px] sm:text-[11px] font-semibold rounded-[3px] px-[10px] py-[2px]">
-                            CE00032
-                          </span>
-                          <span className="bg-[#8DA411] text-[10px] sm:text-[11px] font-semibold rounded-[3px] px-[10px] py-[2px]">
-                            IN00032
-                          </span>
+                          <div className="flex gap-3 font-semibold">
+                            {projectDetails?.projectNumber && (
+                              <span className="text-[12px] text-[white] bg-[#269CCD] rounded-[3px] py-[3px] px-1">
+                                PR{projectDetails?.projectNumber}
+                              </span>
+                            )}
 
-                          <div className="ml-auto sm:ml-auto w-full sm:w-auto flex justify-end">
-                            <MoreIconWhite />
+                            {projectDetails?.estimate && (
+                              <span className="text-[12px] text-[white] bg-[#F39200] rounded-[3px] py-[3px] px-1">
+                                CE{projectDetails?.estimate}
+                              </span>
+                            )}
+
+                            {projectDetails?.invoice && (
+                              <span className="text-[12px] text-[white] bg-[#8DA411] rounded-[3px] py-[3px] px-1">
+                                IN{projectDetails?.invoice}
+                              </span>
+                            )}
                           </div>
                         </div>
 
-                        {/* Table Headers */}
-                        <div className="flex text-[9px] font-medium text-black bg-[#C5C5C5] py-2 px-2 min-w-[768px]">
-                          <div className="flex-1 text-left">TASK</div>
-                          <div className="w-[110px] text-center">STATUS</div>
-                          <div className="w-[60px] text-center">LOGGED</div>
-                          <div className="w-[60px] text-center">BILLABLE</div>
-                          <div className="w-[60px] text-center">VARIANCE</div>
-                          <div className="w-[86px] text-center">TM</div>
-                          <div className="w-[102px] text-center">INVOICE</div>
-                        </div>
+                        {/* Table */}
+                        <div className="w-full overflow-x-auto">
+                          <table className="w-full min-w-[600px] text-[9px] font-Figtree border border-gray-300">
+                            <thead className="sticky top-0 text-black font-medium bg-[#C5C5C5]">
+                              <tr className="border-b border-gray-300">
+                                <th className="text-start min-w-1/2 pl-4 p-1">
+                                  TASK
+                                </th>
+                                <th className="text-center">STATUS</th>
+                                <th className="text-center">LOGGED</th>
+                                <th className="text-center">BILLABLE</th>
+                                <th className="text-center">VARIANCE</th>
+                                <th className="text-center">TM</th>
+                                <th className="text-center">INVOICE</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {projectDetails?.tasks?.map((task) => (
+                                <tr
+                                  key={task?.taskId}
+                                  className={`${getRowColor(
+                                    task.taskStatus
+                                  )} text-black transition-all duration-200 border-b border-gray-300`}
+                                >
+                                  <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                                    {task.description || 'NA'}
+                                  </td>
 
-                        {/* Task Rows */}
-                        <div className="bg-[#e5e5e5] border-x border-[#D9D9D9] overflow-x-auto">
-                          {taskList.map((task, idx) => (
-                            <div
-                              key={idx}
-                              className="flex min-w-[768px] items-stretch border-b border-[#c5c5c5]"
-                            >
-                              {/* TASK COLUMN */}
-                              <div className={`${task.bg} flex-1 px-3 py-3`}>
-                                {/* <p className="text-black text-[13px] leading-4 line-clamp-3 break-words max-h-[55px] overflow-y-auto pr-1">
-                              {task.description}
-                            </p> */}
-                                <div className={`${task.bg} flex-1 px-1 py-3`}>
-                                  <p
-                                    className={`
-                                text-black text-[13px] leading-4 break-words pr-1
-                                line-clamp-3 overflow-hidden
-                              `}
-                                  >
-                                    {task.description}
-                                  </p>
-                                </div>
-                              </div>
+                                  <td className="px-4 py-2 text-center">
+                                    <div className="flex justify-center items-center">
+                                      {renderStatusContent(
+                                        task.taskStatus || 'NA',
+                                        task
+                                      )}
+                                    </div>
+                                  </td>
 
-                              {/* STATUS */}
+                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                    {task.taskLogged ?? 'NA'}
+                                  </td>
 
-                              <div
-                                className={`${task.bg} w-[110px] px-2 py-3 flex flex-col items-center justify-center gap-1`}
-                              >
-                                {/* Date (if present) */}
-                                {task.date && (
-                                  <p className="text-[12px] text-[#000000] text-center font-normal">
-                                    {task.date}
-                                  </p>
-                                )}
+                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                    {task.taskBillable ?? 'NA'}
+                                  </td>
 
-                                {/* Conditional Icons - only if bg is NOT yellow */}
-                                {task.bg !== 'bg-[#F6F2BB]' && (
-                                  <div className="flex items-center justify-center gap-2">
-                                    {idx === 0 && (
-                                      <SunIcon className="w-[22px] h-[22px]" />
-                                    )}
+                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                    {task.variance ?? 'NA'}
+                                  </td>
 
-                                    {idx === 1 && (
-                                      <SunIcon className="w-[22px] h-[22px]" />
-                                    )}
-                                    {idx === 2 && (
-                                      <MdOutlineAccessTime
-                                        className="w-[30px] h-[30px] p-[6px] rounded-full text-black"
-                                        style={{ backgroundColor: '#E2E2E2' }}
-                                      />
-                                    )}
-                                    {idx === 5 && (
-                                      <FaRegCircleCheck
-                                        className="w-[30px] h-[30px] p-[6px] rounded-full text-black"
-                                        style={{ backgroundColor: '#E6EFB5' }}
-                                      />
-                                    )}
+                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                    {task.tm ?? 'NA'}
+                                  </td>
 
-                                    {idx === 6 && (
-                                      <CgHashtag
-                                        className="w-[30px] h-[30px] p-[6px] rounded-full text-black"
-                                        style={{
-                                          backgroundColor:
-                                            'rgba(207, 222, 229, 1)',
-                                        }}
-                                      />
-                                    )}
-
-                                    {idx === 7 && (
-                                      <FaRegCircleCheck
-                                        className="w-[30px] h-[30px] p-[6px] rounded-full text-black"
-                                        style={{ backgroundColor: '#E6EFB5' }}
-                                      />
-                                    )}
-                                  </div>
-                                )}
-                              </div>
-
-                              {/* LOGGED */}
-                              <div
-                                className={`${task.bg} w-[60px] px-3 py-3 text-center text-[#000000] text-[13px] font-bold flex items-center justify-center`}
-                              >
-                                {task.logged}
-                              </div>
-
-                              {/* BILLABLE */}
-                              <div
-                                className={`${task.bg} w-[60px] px-3 py-3 text-center text-[#000000] text-[13px] font-bold flex items-center justify-center`}
-                              >
-                                {task.billable}
-                              </div>
-
-                              {/* VARIANCE */}
-                              <div
-                                className={`${task.bg} w-[60px] px-3 py-3 text-center text-[#000000] text-[13px] font-bold flex items-center justify-center`}
-                              >
-                                {task.variance}
-                              </div>
-
-                              {/* TM */}
-                              <div
-                                className={`${task.bg} w-[86px] px-3 py-3 text-center text-[#000000] text-[13px] font-medium flex items-center justify-center`}
-                              >
-                                ID
-                              </div>
-
-                              {/* INVOICE */}
-                              <div
-                                className={`${task.bg} w-[102px] px-3 py-3 text-center text-[#000000] text-[13px] font-medium flex items-center justify-center`}
-                              >
-                                {task.invoice || (
-                                  <FiMoreHorizontal
-                                    size={18}
-                                    className="text-black"
-                                  />
-                                )}
-                              </div>
-                            </div>
-                          ))}
+                                  <td className="text-center px-4 py-2 text-[12px] font-medium">
+                                    {task.invoice ?? 'NA'}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
                         </div>
                       </div>
                     </div>
@@ -514,9 +445,6 @@ export default function SingleProject() {
                             IN00032
                           </span>
 
-                          <div className="ml-auto sm:ml-auto w-full sm:w-auto flex justify-end">
-                            <MoreIconWhite />
-                          </div>
                         </div>
 
                         <div className="text-[14px] text-[#000000] font-normal space-y-3  p-3">

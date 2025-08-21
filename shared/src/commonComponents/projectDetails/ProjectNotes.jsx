@@ -19,14 +19,9 @@ const ProjectNotesPage = ({ notesData, onRefresh }) => {
 
   const { setIsLoading } = useContext(UserContext);
 
-  // console.log('notesData +++++', notesData);
-
   const handleSaveNote = async (noteText, files = []) => {
     const projectId = notesData?.[0]?.projectId || '';
     const formData = new FormData();
-
-    console.log('projectId++', projectId);
-
     formData.append('projectId', projectId);
     formData.append('text', noteText);
 
@@ -39,8 +34,6 @@ const ProjectNotesPage = ({ notesData, onRefresh }) => {
     if (editingNote?._id) {
       formData.append('noteId', editingNote._id);
     }
-
-    // formData.append('noteId', );
 
     try {
       setIsLoading(true);
@@ -131,7 +124,7 @@ const ProjectNotesPage = ({ notesData, onRefresh }) => {
                       date={formatNoteDate(note.addedAt)}
                       backgroundColor={note.backgroundColor}
                       attachments={note.files?.map((file) => ({
-                        _id: file._id, 
+                        _id: file._id,
                         name: file.name,
                         size: file.size
                           ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`

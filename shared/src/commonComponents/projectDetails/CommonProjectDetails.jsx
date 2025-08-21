@@ -6,6 +6,7 @@ import {
   CommonLayout,
   images,
   MatrixCard,
+  Pagination,
   ProgressBar,
   ProjectNotesPage,
   ProjectTabs,
@@ -15,15 +16,48 @@ import {
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCallback, useContext, useEffect, useState } from 'react';
-import { fetchAdminProjectsNotes } from '../../services/APIClient';
+import {
+  fetchAdminProjectDetails,
+  fetchAdminProjectsNotes,
+} from '../../services/APIClient';
 
 export default function CommonProjectDetails({ id }) {
   const router = useRouter();
   const { setIsLoading } = useContext(UserContext);
   const [activeTab, setActiveTab] = useState('TIMESHEET');
   const [notesData, setNotesData] = useState([]);
+  const [limit] = useState(50);
+  const [offset, setOffset] = useState(0);
+  const [totalRecords, setTotalRecords] = useState(0);
+  const [headerdData, setHeaderData] = useState({});
+  const [projectDetails, setProjectDetails] = useState({});
 
-  console.log('notesData +++++', notesData);
+  console.log('headerdData', headerdData);
+
+  const getAdminProjectsDetails = useCallback(async (id) => {
+    try {
+      setIsLoading(true);
+      const response = await fetchAdminProjectDetails(id);
+
+      console.log('responseresponse', response);
+      if (response?.data?.code === STATUS_CODES.SUCCESS) {
+        setHeaderData(response?.data?.data?.headerData);
+        setProjectDetails(response?.data?.data?.timesheetData);
+      } else {
+        response.code && toast.error(STATUS_MSG[response.code]);
+      }
+    } catch (error) {
+      console.error('Error fetching client:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (id) {
+      getAdminProjectsDetails(id);
+    }
+  }, [id, getAdminProjectsDetails]);
 
   const clients = [
     {
@@ -100,49 +134,54 @@ export default function CommonProjectDetails({ id }) {
   const matrixMetrics = [
     {
       title: 'TARGET HOURS',
-      value: 0,
+      value: headerdData?.totalTargetHours ?? 0,
       themeColor: 'orange',
     },
     {
       title: 'LOGGED HOURS',
-      value: 0,
+      value: headerdData?.totalLoggedHours ?? 0,
       themeColor: 'blueShade',
     },
     {
       title: 'BILLABLE HOURS',
-      value: 0,
+      value: headerdData?.totalMemberBillableHours ?? 0,
       themeColor: 'blueShade',
     },
     {
       title: 'UNDER/OVER',
-      value: 0,
+      value: headerdData?.underOver ?? 0,
       themeColor: 'blueShade',
     },
   ];
 
-  // fetch project notes api
-  const getProjectNotes = useCallback(async (id) => {
-    try {
-      setIsLoading(true);
-      const response = await fetchAdminProjectsNotes(id);
-
-      console.log('response', response);
-
-      if (response?.data?.code === STATUS_CODES.SUCCESS) {
-        setNotesData(response.data?.data?.projectNoteList);
+  // function for get project notes
+  const getProjectNotes = useCallback(
+    async (id, page) => {
+      try {
+        setIsLoading(true);
+        const response = await fetchAdminProjectsNotes(id, page);
+        if (response?.data?.code === STATUS_CODES.SUCCESS) {
+          setNotesData(response.data?.data?.projectNoteList);
+          setTotalRecords(response.data?.data?.totalCounts);
+        }
+      } catch (error) {
+        console.error('Error fetching project notes:', error);
+      } finally {
+        setIsLoading(false);
       }
-    } catch (error) {
-      console.error('Error fetching project details:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+    },
+    [setIsLoading]
+  );
 
   useEffect(() => {
     if (activeTab === 'NOTES' && id) {
-      getProjectNotes(id);
+      getProjectNotes(id, offset);
     }
-  }, [activeTab, id, getProjectNotes]);
+  }, [activeTab, id, offset, getProjectNotes]);
+
+  const handlePageChange = ({ selected }) => {
+    setOffset(selected);
+  };
 
   return (
     <div>
@@ -196,13 +235,12 @@ export default function CommonProjectDetails({ id }) {
 
           <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
             <ProgressBar
-              totalTargetHours={0}
-              billableHoursPercentage={0}
-              loggedHoursPercentage={0}
-              // title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
-              //   dashboarHeaderdData?.tasksCount || 0
-              // } Tasks`}
-              title={'Car wash'}
+              totalTargetHours={headerdData?.totalTargetHours}
+              billableHoursPercentage={headerdData?.billableHoursPercentage}
+              loggedHoursPercentage={headerdData?.loggedHoursPercentage}
+              title={`${projectDetails?.projectType} -  ${
+                projectDetails?.isActive ? 'Active' : 'Inactive'
+              }`}
             />
           </div>
 
@@ -212,19 +250,38 @@ export default function CommonProjectDetails({ id }) {
 
           {activeTab === 'TIMESHEET' && (
             <div className="px-3 sm:px-6 md:px-8">
-              {clients.map((client, index) => (
+              {/* {clients.map((client, index) => (
                 <ClientCard
                   key={index}
                   clientName={client.clientName}
                   project={client.project}
                   tasks={client.tasks}
                 />
-              ))}
+              ))} */}
+              {projectDetails?.tasks?.length > 0 ? (
+                <ClientCard
+                  clientName={projectDetails?.clientName}
+                  project={projectDetails?.projectTitle}
+                  tasks={projectDetails?.tasks}
+                  projectNumber={projectDetails?.projectNumber}
+                  estimate={projectDetails?.estimate}
+                  invoice={projectDetails?.invoice}
+                  approvalTypeId={projectDetails?.approvalTypeId}
+                  projectId={projectDetails?.projectId}
+                  teamMembers={projectDetails?.teamMembers}
+                  refreshDashboard={getAdminProjectsDetails}
+                  memberId={id}
+                />
+              ) : (
+                <p className="text-center text-gray-500 text-sm py-6">
+                  NO PROJECT FOUND
+                </p>
+              )}
             </div>
           )}
 
           <div className="px-3 sm:px-6 md:px-8 mt-6">
-            {activeTab === 'BRIEF' && <CommonBrief />}
+            {activeTab === 'BRIEF' && <CommonBrief projectDetails={projectDetails}/>}
             {activeTab === 'NOTES' && (
               <ProjectNotesPage
                 notesData={notesData}
@@ -232,6 +289,15 @@ export default function CommonProjectDetails({ id }) {
                 onRefresh={() => getProjectNotes(id)}
               />
             )}
+          </div>
+
+          <div className="flex w-full px-3 sm:px-8 ">
+            <Pagination
+              totalRecords={totalRecords}
+              limit={limit}
+              offset={offset}
+              onPageChange={handlePageChange}
+            />
           </div>
         </div>
       </CommonLayout>
