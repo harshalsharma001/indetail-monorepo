@@ -312,10 +312,10 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
             ))} */}
 
             {dashboardMemberData?.projectsList?.length > 0 ? (
-              dashboardMemberData?.projectsList.map((client, clientIndex) =>
-                client.projects.map((project, projectIndex) => (
+              dashboardMemberData?.projectsList.map((client, index) =>
+                client.projects.map((project, index) => (
                   <ClientCard
-                    key={`${clientIndex}-${projectIndex}`}
+                    key={index + 1}
                     clientName={client.clientName}
                     project={project.projectTitle}
                     tasks={project.tasks}

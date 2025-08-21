@@ -3,58 +3,41 @@
   "compilerOptions": {
     "jsx": "preserve",
     "noEmit": true,
-    "emitDeclarationOnly": false,
-    "esModuleInterop": true,
-    "resolveJsonModule": true,
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
-    "allowSyntheticDefaultImports": true,
-    "forceConsistentCasingInFileNames": true,
     "incremental": true,
     "plugins": [
       {
         "name": "next"
       }
     ],
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@in-detail/shared": [
+        "../shared/src/index.ts"
+      ] // 👈 clear path
     },
-    "outDir": "dist",
-    // "rootDir": "src",
-    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "isolatedModules": true
   },
-  // "include": [
-  //   "../admin/.next/types/**/*.ts",
-  //   "../dist/admin/.next/types/**/*.ts",
-  //   "next-env.d.ts",
-  //   "src/**/*.js",
-  //   "src/**/*.jsx",
-  //   "src/**/*.ts",
-  //   "src/**/*.tsx",
-  //   ".next/types/**/*.ts"
-  // ],
-  "exclude": [
-    "out-tsc",
-    "dist",
-    "node_modules",
-    "jest.config.ts",
-    "src/**/*.spec.ts",
-    "src/**/*.test.ts",
-    ".next",
-    "eslint.config.js",
-    "eslint.config.cjs",
-    "eslint.config.mjs"
-  ],
   "include": [
-    "../../shared/src/**/*",
     "src/**/*",
-    ".next/types/**/*.ts",
-    "../shared/src/commonComponents/clients/AddClient.jsx",
-    "../shared/src/commonComponents/clients/AdminClient.jsx"
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "out-tsc",
+    ".next"
   ],
   "references": [
     {
       "path": "../shared"
-    }
+    } // 👈 this is key
   ]
 }
