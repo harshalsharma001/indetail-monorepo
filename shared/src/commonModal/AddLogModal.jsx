@@ -166,13 +166,13 @@ const AddLogModal = ({
           />
         </div>
 
-        {/* Date Field */}
         <div>
           <label className="block text-[12px] text-black mb-2 font-figtree">
             Date
           </label>
           <input
             type="date"
+            onClick={(e) => e.target.showPicker && e.target.showPicker()} // Modern browsers
             {...register('date', {
               required: 'Date is required',
             })}

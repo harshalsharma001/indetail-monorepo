@@ -100,7 +100,6 @@ export default function Dashboard() {
 
   const handleMonthSelect = (value) => {
     setSelectedMonth(value);
-
     setCurrentPage(1);
   };
 

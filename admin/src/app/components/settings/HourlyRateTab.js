@@ -62,7 +62,7 @@ export default function HourlyRateTab({ rates, formProps, onDelete }) {
             />
             <button
               type="submit"
-              className="bg-blueShade w-[150px] hover:scale-105 px-4 py-2 rounded text-[14px] font-Figtree text-white font-semibold"
+              className="bg-blueShade w-[150px]  px-4 py-2 rounded text-[14px] font-Figtree text-white font-semibold"
             >
               SAVE RATE
             </button>

@@ -382,20 +382,22 @@ export default function ClientCard({
                         router.push('/projects/add-projects');
                       },
                     },
-                    {
-                      label: 'Edit Project',
-                      icon: (
-                        <Image
-                          src={images.iconAddTask}
-                          alt="edit Project"
-                          width={16}
-                          height={16}
-                        />
-                      ),
-                      onClick: () => {
-                        router.push('/projects/add-projects');
-                      },
-                    },
+                 {
+  label: 'Edit Project',
+  icon: (
+    <Image
+      src={images.iconAddTask}
+      alt="edit Project"
+      width={16}
+      height={16}
+    />
+  ),
+  onClick: () => {
+    console.log("projectId",projectId)
+    router.push(`/projects/add-projects?id=${projectId}`);
+  },
+},
+
                     {
                       label: 'Add Client',
                       icon: (
@@ -500,8 +502,15 @@ export default function ClientCard({
                     <td className="text-center px-4 py-2 text-[12px] font-bold">
                       {task?.tm?.slice(0, 2) ?? 'NA'}
                     </td>
-                    <td className="text-center px-4 py-2 text-[12px] font-medium">
+                    {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
                       {task.invoice ?? 'NA'}
+                    </td> */}
+                    <td className="text-center px-4 py-2 text-[12px] font-medium">
+                      {task.invoice
+                        ? task.invoice
+                        : task.estimate
+                        ? task.estimate
+                        : task.approval}
                     </td>
                   </tr>
                   {task?.timeLogs?.map((log) => {
