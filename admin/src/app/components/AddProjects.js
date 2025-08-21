@@ -587,9 +587,6 @@ export default function AddProjects() {
                     </label>
                     <div className="relative">
                       <input
-                        onClick={(e) =>
-                          e.target.showPicker && e.target.showPicker()
-                        }
                         type={projectType === 'single' ? 'date' : 'month'}
                         onClick={(e) =>
                           e?.target?.showPicker && e?.target?.showPicker()
@@ -630,9 +627,6 @@ export default function AddProjects() {
                       {projectType === 'single' ? 'Deadline Date' : 'End Month'}
                     </label>
                     <input
-                      onClick={(e) =>
-                        e.target.showPicker && e.target.showPicker()
-                      }
                       type={projectType === 'single' ? 'date' : 'month'}
                       onClick={(e) =>
                         e?.target?.showPicker && e?.target?.showPicker()

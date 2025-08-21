@@ -1,9 +1,9 @@
-'use client'
+'use client';
 
-import ClientBoard from "@/app/components/ClientsBoard";
-import { useParams } from "next/navigation";
+import ClientBoard from 'client/src/app/components/ClientsBoard';
+import { useParams } from 'next/navigation';
 
 export default function Home() {
-    const {id} = useParams();
+  const { id } = useParams();
   return <ClientBoard id={id} />;
 }

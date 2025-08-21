@@ -16,7 +16,10 @@ import {
   fetchMemberDashboardList,
 } from '../../../../shared/src/services/APIClient';
 import { STATUS_CODES } from 'http';
-import { formatDate, getCurrentMonthLabelAndIndex } from '../../../../shared/src/commonFunction/CommonFunction';
+import {
+  formatDate,
+  getCurrentMonthLabelAndIndex,
+} from '../../../../shared/src/commonFunction/CommonFunction';
 import Image from 'next/image';
 
 const TeamMember = () => {
@@ -48,8 +51,6 @@ const TeamMember = () => {
 
     setCurrentPage(1);
   };
-
- 
 
   const getMemberDashboardList = async (params) => {
     const parameterToPass = params?.monthYear
@@ -128,8 +129,7 @@ const TeamMember = () => {
                 style={{ fontWeight: 400 }}
               >
                 {/* {selectedMonth} Timesheet */}
-
-                 {selectedMonth && formatDate(selectedMonth)} Team Timesheet
+                {selectedMonth && formatDate(selectedMonth)} Team Timesheet
               </div>
 
               <div
@@ -202,10 +202,10 @@ const TeamMember = () => {
 
           <div className="px-3 sm:px-6 md:px-8 mt-5">
             {dashboardMemberData?.projectsList?.length > 0 ? (
-              dashboardMemberData?.projectsList.map((client, clientIndex) =>
-                client.projects.map((project, projectIndex) => (
+              dashboardMemberData?.projectsList.map((client, index) =>
+                client.projects.map((project, index) => (
                   <ClientCard
-                    key={`${clientIndex}-${projectIndex}`}
+                    key={index + 1}
                     clientName={client.clientName}
                     project={project.projectTitle}
                     tasks={project.tasks}

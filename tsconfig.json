@@ -1,19 +1,12 @@
 {
-  "extends": "./tsconfig.base.json",
-  "compileOnSave": false,
-  "files": [],
-  "references": [
-    {
-      "path": "./admin"
-    },
-    {
-      "path": "./shared"
-    },
-    {
-      "path": "./client"
-    },
-    {
-      "path": "./teamMember"
-    }
-  ]
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "dist",
+    "rootDir": "src" // 👈 fixes ambiguity
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
 }

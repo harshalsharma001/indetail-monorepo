@@ -37,6 +37,7 @@ const AddLogModal = ({
     clearErrors,
     watch,
   } = useForm();
+
   const modalRef = useRef(null);
   const descriptionRegister = register(
     'description',
@@ -125,12 +126,118 @@ const AddLogModal = ({
     setValue('date', formatToYYYYMMDD(logDefaultData?.date));
   }, []);
 
-  const generateHoursOptions = () => {
+  const generateHoursOptionsForLog = () => {
     const options = [];
     for (let h = 0; h < 24; h++) {
       for (let m of [0, 15, 30, 45]) {
         // skip 00:00
         if (h === 0 && m === 0) continue;
+
+        const hour = h.toString().padStart(2, '0');
+        const minute = m.toString().padStart(2, '0');
+
+        options.push({
+          value: `${hour}:${minute}`,
+          label: `${hour}:${minute}`,
+        });
+      }
+    }
+    return options;
+  };
+
+  const sumBillableHours = (timeLogs) => {
+    // convert HH:MM → total minutes
+    const toMinutes = (timeStr) => {
+      const [h, m] = timeStr?.split(':')?.map(Number);
+      return h * 60 + m;
+    };
+
+    // convert minutes → HH:MM
+    const toHHMM = (minutes) => {
+      const h = Math?.floor(minutes / 60)
+        ?.toString()
+        ?.padStart(2, '0');
+      const m = (minutes % 60)?.toString()?.padStart(2, '0');
+      return `${h}:${m}`;
+    };
+
+    const totalMinutes = timeLogs?.reduce(
+      (sum, log) => sum + toMinutes(log?.billableHours),
+      0
+    );
+
+    return toHHMM(totalMinutes);
+  };
+
+  const subtractHHMM = (time1, time2) => {
+    const toMinutes = (timeStr) => {
+      const [h, m] = timeStr?.split(':')?.map(Number);
+      return h * 60 + m;
+    };
+
+    const toHHMM = (minutes) => {
+      const h = Math?.floor(minutes / 60)
+        ?.toString()
+        ?.padStart(2, '0');
+      const m = (minutes % 60)?.toString()?.padStart(2, '0');
+      return `${h}:${m}`;
+    };
+
+    const diff = toMinutes(time1) - toMinutes(time2);
+
+    // prevent negative values → return "00:00"
+    return diff > 0 ? toHHMM(diff) : '00:00';
+  };
+
+  const billHrsIntask = selectedTask?.taskBillable; //ex output 04:00
+
+  const totalBillHrsInLog = sumBillableHours(selectedTask?.timeLogs);
+
+  const remaining = subtractHHMM(billHrsIntask, totalBillHrsInLog);
+
+  const addHHMM = (time1, time2) => {
+    const toMinutes = (timeStr) => {
+      const [h, m] = timeStr?.split(':')?.map(Number);
+      return h * 60 + m;
+    };
+
+    const toHHMM = (minutes) => {
+      const h = Math.floor(minutes / 60)
+        .toString()
+        .padStart(2, '0');
+      const m = (minutes % 60).toString().padStart(2, '0');
+      return `${h}:${m}`;
+    };
+
+    const total = toMinutes(time1) + toMinutes(time2);
+    return toHHMM(total);
+  };
+
+  const sumOfTotalTimePresentInEditCase = logDefaultData?.billableHours
+    ? addHHMM(remaining, logDefaultData?.billableHours)
+    : '';
+
+  const generateHoursOptionsForBill = () => {
+    const options = [];
+
+    // const sumOfTotalTimePresentInEditCase=
+
+    const timeUpto = logDefaultData?.billableHours
+      ? sumOfTotalTimePresentInEditCase
+      : remaining;
+
+    const [rh, rm] = timeUpto?.split(':')?.map(Number);
+    const remainingMinutes = rh * 60 + rm;
+
+    for (let h = 0; h < 24; h++) {
+      for (let m of [0, 15, 30, 45]) {
+        // skip 00:00
+        if (h === 0 && m === 0) continue;
+
+        const currentMinutes = h * 60 + m;
+
+        // stop if current > timeUpto
+        if (currentMinutes > remainingMinutes) return options;
 
         const hour = h.toString().padStart(2, '0');
         const minute = m.toString().padStart(2, '0');
@@ -172,7 +279,6 @@ const AddLogModal = ({
           </label>
           <input
             type="date"
-            onClick={(e) => e.target.showPicker && e.target.showPicker()} // Modern browsers
             {...register('date', {
               required: 'Date is required',
             })}
@@ -195,7 +301,7 @@ const AddLogModal = ({
                 <FormDropdown
                   label="Logged Hours"
                   placeholder="Select Hours"
-                  options={generateHoursOptions()}
+                  options={generateHoursOptionsForLog()}
                   {...field} // safely passes value, onChange, name, ref
                 />
               )}
@@ -217,7 +323,7 @@ const AddLogModal = ({
                 <FormDropdown
                   label="Billable Hours"
                   placeholder="Select Hours"
-                  options={generateHoursOptions()}
+                  options={generateHoursOptionsForBill()}
                   {...field}
                 />
               )}
