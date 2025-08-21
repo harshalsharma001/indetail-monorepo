@@ -102,13 +102,15 @@ export default function CommonHeader({ setIsSidebarOpen }) {
         </button>
 
         {/* Logo */}
-        <div className="w-[120px] h-[30px] sm:w-[150px] sm:h-[35px] md:w-[175px] md:h-[41px] relative flex-shrink-0">
+        <div className="w-[120px] h-[30px] sm:w-[150px] cursor-pointer sm:h-[35px] md:w-[175px] md:h-[41px] relative flex-shrink-0">
           <Image
             src={images.logoHeader}
             alt="Company Logo"
             fill
             className="object-contain"
             priority
+           onClick={() => router.push("/dashboard")}
+
           />
         </div>
       </div>

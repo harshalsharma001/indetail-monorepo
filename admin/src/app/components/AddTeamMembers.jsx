@@ -224,10 +224,10 @@ export default function AddTeamMembers() {
         {/* Main Content */}
         <div className="flex">
           {/* Main Form Area */}
-          <div className="flex-1 pr-[32px] pl-[32px] pb-[32px] pt-[16px] ">
+          <div className="flex-1 px-3 sm:px-8 ">
             <div className="mb-[20px]">
               <h1
-                className="text-[20px] sm:text-[24px] lg:text-[28px] font-normal text-black mb-[19px]"
+                className=" mt-4 sm:mt-4 text-[20px] sm:text-[24px] lg:text-[28px] font-normal text-black mb-[10px]"
                 style={{
                   fontFamily:
                     'HelveticaNeue, -apple-system, Roboto, Helvetica, sans-serif',
@@ -247,7 +247,7 @@ export default function AddTeamMembers() {
             </div>
 
             {/* Form Container */}
-            <div className="bg-[#F5F5F5] rounded-[6px] p-4 sm:p-6 w-full max-w-[904px] relative mt-5">
+            <div className="bg-[#F5F5F5] rounded-[6px] p-4 sm:p-6 w-full max-w-[904px] relative mt-4">
               <form onSubmit={handleSubmit(onSubmit)}>
                 {/* Member Details Header */}
                 <div className="mb-6">

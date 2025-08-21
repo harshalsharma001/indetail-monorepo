@@ -143,6 +143,7 @@ export default function ProjectList({
                 INACTIVE
               </button>
             </div>
+            <div className='h-6'/>
             {/* Project Cards */}
             <div className="space-y-4 mt-[8px]">
               {projectList.map((project) => (

@@ -41,8 +41,6 @@ export const MEMBER_TASK_DETAILS = `${MEMBER_BASE}/task`;
 
 export const DELETE_LOG_MEMBER = `${MEMBER_BASE}/task/log`;
 export const DELETE_TASK_MEMBER = `${MEMBER_BASE}/task`;
-export const MEMBER_ADD_NEW_TASK = `${MEMBER_BASE}/task`;
-export const MEMBER_UPDATE_TASK = `${MEMBER_BASE}/task`;
 export const MEMBER_SAVE_LOG_TIME = `${MEMBER_BASE}/task/log`;
 export const MEMBER_USER_LOGIN = `${MEMBER_BASE}/auth/login`;
 export const MEMBER_LOGOUT = `${MEMBER_BASE}/profile/logout`;
@@ -50,6 +48,8 @@ export const FETCH_MEMBER_PROFILE = `${MEMBER_BASE}/profile`;
 export const UPDATE_MEMBER_PROFILE = `${MEMBER_BASE}/profile`;
 export const FETCH_MEMBER_CLIENT_LIST = `${MEMBER_BASE}/client`;
 export const FETCH_MEMBER_DASHBOARD_LIST = `${MEMBER_BASE}/profile/dashboard`;
+export const MEMBER_FETCH_TASK = `${MEMBER_BASE}/task`;
+export const MEMBER_DELETE_TASK = `${MEMBER_BASE}/task`;
 
 // export const ADMIN_MEMBER_PROJECT_LIST = `${ADMIN_BASE}/project`;
 export const ADMIN_PROJECT_NOTES = `${ADMIN_BASE}/project`;
