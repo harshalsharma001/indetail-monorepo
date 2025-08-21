@@ -8,6 +8,8 @@ import React, {
 import { images } from '../utils/Images';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
+
 import { ValidationSchema } from '../utils/ValidationSchema';
 import {
   addNewTask,
@@ -20,6 +22,7 @@ import { UserContext } from '../Context/UserContext';
 import { fetchSettings as fetchSettingsAPI } from '../services/APIClient';
 import { toast } from 'react-toastify';
 import Toster from '../utils/Toaster';
+import FormDropdown from './FormDropdown';
 
 const AddTaskModal = ({
   onClose,
@@ -45,6 +48,7 @@ const AddTaskModal = ({
     setValue,
     watch,
     clearErrors,
+    control,
     formState: { errors },
   } = useForm({
     defaultValues: {
@@ -184,20 +188,6 @@ const AddTaskModal = ({
   //   }
   // }, []);
 
-  useEffect(() => {
-    if (approvalTypesList?.length && approvalTypeId) {
-      // Prefill the default selected approval
-      const found = approvalTypesList?.find(
-        (type) => type._id === approvalTypeId
-      );
-
-      // if (found && !taskId) {
-      //   setApprovalId(found._id);
-      //   setValue('approval', found._id);
-      // }
-    }
-  }, [approvalTypesList]);
-
   // add task details api
   const fetchAdminTaskDetails = useCallback(async () => {
     if (!taskId) return;
@@ -233,6 +223,25 @@ const AddTaskModal = ({
       fetchAdminTaskDetails(taskId);
     }
   }, [taskId, approvalTypeId]);
+
+  const generateHoursOptions = () => {
+    const options = [];
+    for (let h = 0; h < 24; h++) {
+      for (let m of [0, 15, 30, 45]) {
+        // skip 00:00
+        if (h === 0 && m === 0) continue;
+
+        const hour = h.toString().padStart(2, '0');
+        const minute = m.toString().padStart(2, '0');
+
+        options.push({
+          value: `${hour}:${minute}`,
+          label: `${hour}:${minute}`,
+        });
+      }
+    }
+    return options;
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
@@ -300,63 +309,20 @@ const AddTaskModal = ({
         </div>
 
         {/* Billable Hours */}
-        <div className="mt-2">
-          <label
-            htmlFor="billableHours"
-            className="font-Medium text-[13px] text-[#000000] font-Figtree "
-          >
-            Billable Hours
-          </label>
-
-          {/* <input
-            type="number"
-            id="billableHours"
-            {...register('billableHours', ValidationSchema.billableHours)}
-            className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
-            placeholder="Enter hours"
-            value={hours}
-            onChange={(e) => {
-              setHours(e.target.value);
-              setValue('billableHours', e.target.value, {
-                shouldValidate: true,
-              });
-              clearErrors('billableHours');
-            }}
+        <div className="w-full">
+          <Controller
+            name="billableHours"
+            control={control}
+            rules={{ required: 'Billable hours is required' }}
+            render={({ field }) => (
+              <FormDropdown
+                label="Billable Hours"
+                placeholder="Select Hours"
+                options={generateHoursOptions()}
+                {...field}
+              />
+            )}
           />
-          {errors.billableHours && (
-            <p className="text-red-600 text-[12px] mt-1">
-              {errors.billableHours.message}
-            </p>
-          )} */}
-
-          <div className="relative">
-            <select
-              id="billableHours"
-              aria-label="Target Hours"
-              className="w-full h-[38px] bg-[#F3F3F3] text-[13px] font-normal text-black rounded-[4px] px-[12px] appearance-none outline-none pr-8 cursor-pointer font-[HelveticaNeue, -apple-system, Roboto, Helvetica, sans-serif]"
-              {...register('billableHours', {
-                required: 'Target hours is required',
-              })}
-            >
-              <option value="">Select Hours</option>
-              {Array.from({ length: 150 }, (_, i) => i + 1).map((hour) => (
-                <option key={hour} value={hour}>
-                  {hour} {hour > 1 ? 'hours' : 'hour'}
-                </option>
-              ))}
-            </select>
-            {/* Custom Arrow */}
-            <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
-              <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M5.25 9L0 0L10.5 0L5.25 9Z"
-                  fill="#D1D1D1"
-                />
-              </svg>
-            </div>
-          </div>
 
           {errors.billableHours && (
             <p className="text-red-500 text-xs mt-1">
@@ -429,34 +395,31 @@ const AddTaskModal = ({
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {/* APPROVAL */}
-          <div>
-            <label className="block text-[13px] font-medium text-[#000000] mb-2 font-figtree">
-              APPROVAL
-            </label>
-            <div className="relative">
-              <select
-                {...register('approval', ValidationSchema.approval)}
-                className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
-                value={approvalId}
-                onChange={(e) => {
-                  setApprovalId(e.target.value);
-                  setValue('approval', e.target.value);
-                  clearErrors('approval');
-                }}
-              >
-                <option value="">Select</option>
-                {approvalTypesList?.map((val) => (
-                  <option key={val._id} value={val._id}>
-                    {val.value}
-                  </option>
-                ))}
-              </select>
-            </div>
-            {errors.approval && (
+          <div className="w-full mt-[-8px]">
+            <Controller
+              name="approval"
+              control={control}
+              rules={ValidationSchema.approval}
+              render={({ field }) => (
+                <FormDropdown
+                  label="APPROVAL"
+                  placeholder="Select"
+                  options={approvalTypesList.map((val) => ({
+                    value: val._id,
+                    label: val.value,
+                  }))}
+                  error={errors.approval?.message}
+                  {...field}
+                  mb="mb-[8px]"
+                />
+              )}
+            />
+
+            {/* {errors.approval && (
               <p className="text-red-600 text-[12px] mt-1">
                 {errors.approval.message}
               </p>
-            )}
+            )} */}
           </div>
 
           {/* ESTIMATE */}

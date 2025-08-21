@@ -224,7 +224,7 @@ export default function AddTeamMembers() {
         {/* Main Content */}
         <div className="flex">
           {/* Main Form Area */}
-          <div className="flex-1 p-4 sm:p-6 lg:p-8">
+          <div className="flex-1 pr-[32px] pl-[32px] pb-[32px] pt-[16px] ">
             <div className="mb-[20px]">
               <h1
                 className="text-[20px] sm:text-[24px] lg:text-[28px] font-normal text-black mb-[19px]"
@@ -617,7 +617,7 @@ export default function AddTeamMembers() {
                           'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
                       }}
                     >
-                    SAVE PROFILE
+                      SAVE PROFILE
                     </button>
                   )}
                 </div>
