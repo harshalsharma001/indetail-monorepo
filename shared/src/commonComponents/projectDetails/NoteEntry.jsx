@@ -1,7 +1,7 @@
 'use client';
 
 import { useContext, useEffect, useRef, useState } from 'react';
-import { IoEllipsisHorizontal, IoAttach, IoClose } from 'react-icons/io5';
+import { IoClose } from 'react-icons/io5';
 import { PiDownloadSimpleBold } from 'react-icons/pi';
 import DeleteConfirmationModal from '../DeleteConfirmationModal';
 import { STATUS_CODES } from '../../utils/statusCode';
@@ -11,6 +11,9 @@ import {
 } from '../../services/APIClient';
 import { UserContext } from '../../Context/UserContext';
 import Toster from '../../utils/Toaster';
+import ContextualPopup from '../contextualPopup';
+import { images } from '../../utils/Images';
+import Image from 'next/image';
 
 const NoteEntry = ({
   noteId,
@@ -32,14 +35,13 @@ const NoteEntry = ({
     type: 'note',
   });
 
-  console.log('deleteModal.type', deleteModal.type);
 
   // Open delete modal for attachment
   const handleDeleteAttachment = (fileId) => {
     setDeleteModal({
       isOpen: true,
-      targetId: noteId, 
-      fileId, 
+      targetId: noteId,
+      fileId,
       type: 'file',
     });
   };
@@ -64,7 +66,6 @@ const NoteEntry = ({
       console.warn('No file URL found for:', attachment.name);
     }
   };
-  const [showMenu, setShowMenu] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -81,23 +82,6 @@ const NoteEntry = ({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
-
-  // Confirm delete (API call here)
-  // const handleConfirmDelete = async () => {
-  //   try {
-  //     setIsLoading(true);
-  //     const response = await deleteProjectNote(deleteModal.targetId);
-  //     if (response?.code === STATUS_CODES.SUCCESS) {
-  //       Toster('Project Note deleted successfully.', 'success');
-  //       onRefresh();
-  //     }
-  //   } catch (error) {
-  //     Toster('Failed to delete note.', 'error');
-  //   } finally {
-  //     setIsLoading(false);
-  //     setDeleteModal({ isOpen: false, targetId: null });
-  //   }
-  // };
 
   // Confirm delete
   const handleConfirmDelete = async () => {
@@ -117,12 +101,10 @@ const NoteEntry = ({
         );
         if (response?.code === STATUS_CODES.SUCCESS) {
           Toster('Attachment deleted successfully.', 'success');
-          // onRemoveAttachment(deleteModal.fileId);
-            onRefresh();
+          onRefresh();
         }
       }
     } catch (error) {
-      // Toster('Failed to delete.', 'error');
     } finally {
       setIsLoading(false);
       setDeleteModal({
@@ -140,59 +122,56 @@ const NoteEntry = ({
       ref={menuRef}
       style={{ backgroundColor }}
     >
-      <button
-        className="absolute top-2 sm:top-3 right-2 sm:right-3 p-1 hover:bg-black/10 rounded transition-colors"
-        onClick={() => setIsOpen((prev) => !prev)}
-      >
-        <IoEllipsisHorizontal
-          className={`text-[20px] sm:text-[24px] ${
-            backgroundColor === '#FFF' ? 'text-white' : 'text-black'
-          }`}
+      <div className="absolute top-2 sm:top-3 right-2 sm:right-3">
+        <ContextualPopup
+          triggerIcon={
+            <Image
+              src={images.iconMenuBlack}
+              alt="menu icon black"
+              width={24}
+              height={24}
+              className="ml-1"
+            />
+          }
+          options={[
+            {
+              label: 'Edit Note',
+              icon: (
+                <Image
+                  src={images.iconAddTask}
+                  alt="edit icon"
+                  width={14}
+                  height={14}
+                />
+              ),
+              onClick: () =>
+                onEdit?.({
+                  id: noteId,
+                  content,
+                  attachments,
+                }),
+            },
+            {
+              label: 'Delete Note',
+              icon: (
+                <Image
+                  src={images.iconDelete}
+                  alt="delete icon"
+                  width={14}
+                  height={14}
+                />
+              ),
+              onClick: () =>
+                setDeleteModal({
+                  isOpen: true,
+                  targetId: noteId,
+                  type: 'note',
+                  fileId: null,
+                }),
+            },
+          ]}
         />
-      </button>
-
-      {/* Dropdown */}
-      {isOpen && (
-        <div className="absolute right-2 sm:right-3 top-10 bg-white shadow-md rounded-md border w-32 z-10">
-          <button
-            onClick={() => {
-              onEdit?.({
-                id: noteId,
-                content,
-                attachments,
-              });
-              setIsOpen(false);
-            }}
-            className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100"
-          >
-            Edit Note
-          </button>
-          <button
-            onClick={() => {
-              setDeleteModal({
-                isOpen: true,
-                targetId: noteId,
-                type: 'note',
-                fileId: null,
-              });
-              setIsOpen(false);
-            }}
-            className="w-full text-left px-4 py-2 text-sm hover:bg-gray-100 text-red-500"
-          >
-            Delete Note
-          </button>
-        </div>
-      )}
-
-      {/* Note content */}
-      {/* <div className="text-black text-[13px] sm:text-sm font-Figtree leading-5 sm:leading-6 mb-3 sm:mb-4 pr-8 sm:pr-10 break-words">
-        {content.split('\n').map((paragraph, index) => (
-          <span key={index}>
-            {paragraph}
-            {index < content.split('\n').length - 1 && <br />}
-          </span>
-        ))}
-      </div> */}
+      </div>
 
       <div className="text-black text-[13px] sm:text-sm font-Figtree leading-5 sm:leading-6 mb-3 sm:mb-4 pr-8 sm:pr-10 break-words">
         <span>{content}</span>
@@ -220,7 +199,6 @@ const NoteEntry = ({
                 {attachment.name} {attachment.size && `(${attachment.size})`}
               </span>
 
-              {/* Always show icons */}
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => handleDownload(attachment)}

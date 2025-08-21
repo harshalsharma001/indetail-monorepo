@@ -35,7 +35,17 @@ export const ADMIN_SAVE_LOG_TIME = `${ADMIN_BASE}/task/log`;
 
 export const DELETE_TASK = `${ADMIN_BASE}/task`;
 export const DELETE_LOG = `${ADMIN_BASE}/task/log`;
-//member side apis
+
+// export const ADMIN_MEMBER_PROJECT_LIST = `${ADMIN_BASE}/project`;
+
+export const ADMIN_PROJECTS_DETAILS = `${ADMIN_BASE}/project`;
+export const ADMIN_PROJECT_NOTES = `${ADMIN_BASE}/project`;
+export const ADMIN_SAVE_PROJECT_NOTES = `${ADMIN_BASE}/project/notes`;
+export const ADMIN_DELETE_PROJECT_NOTE = `${ADMIN_BASE}/project/note`;
+export const ADMIN_DELETE_PROJECT_NOTE_FILES = `${ADMIN_BASE}/project/notes`;
+
+
+//==========member side apis==========
 const MEMBER_BASE = 'member';
 export const MEMBER_TASK_DETAILS = `${MEMBER_BASE}/task`;
 
@@ -51,18 +61,11 @@ export const UPDATE_MEMBER_PROFILE = `${MEMBER_BASE}/profile`;
 export const FETCH_MEMBER_CLIENT_LIST = `${MEMBER_BASE}/client`;
 export const FETCH_MEMBER_DASHBOARD_LIST = `${MEMBER_BASE}/profile/dashboard`;
 
-// export const ADMIN_MEMBER_PROJECT_LIST = `${ADMIN_BASE}/project`;
-export const ADMIN_PROJECT_NOTES = `${ADMIN_BASE}/project`;
-export const ADMIN_SAVE_PROJECT_NOTES = `${ADMIN_BASE}/project/notes`;
-export const ADMIN_DELETE_PROJECT_NOTE = `${ADMIN_BASE}/project/note`;
-export const ADMIN_DELETE_PROJECT_NOTE_FILES = `${ADMIN_BASE}/project/notes`;
 
-
-
-
-
-
-
-
+//client side api======
 const CLIENT_BASE = '/client';
 export const CLIENT_PROJECTS = `${CLIENT_BASE}`;
+export const CLIENT_PROJECTS_DETAILS = `${CLIENT_BASE}/project`;
+
+
+

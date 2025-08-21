@@ -155,16 +155,6 @@ export default function Dashboard() {
 
         {/* Progress Bar */}
         <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
-          {/* <ProgressBar
-            totalBillableHours={dashboarHeaderdData?.tatalTargetHours}
-            totalTargetHours={dashboarHeaderdData?.tatalLoggedHours}
-            totalLoggedHours={dashboarHeaderdData?.tatalMemberBillableHours}
-            loggedPercent={dashboarHeaderdData?.underOver}
-            title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
-              dashboarHeaderdData?.TasksCount || 0
-            } Tasks`}
-          /> */}
-
           <ProgressBar
             totalTargetHours={dashboarHeaderdData?.totalTargetHours}
             billableHoursPercentage={

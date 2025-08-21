@@ -203,7 +203,6 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
-                onClick: () => console.log('Delete clicked'),
               },
             ]}
           />
@@ -235,7 +234,6 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
-                onClick: () => console.log('Invoiced'),
               },
             ]}
           />

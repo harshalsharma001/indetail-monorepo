@@ -10,13 +10,14 @@ import MatrixCard from '../MatrixCard';
 import ProgressBar from '../ProgressBar';
 import ProjectTabs from './ProjectTabs';
 
-function CommonBrief() {
+function CommonBrief({projectDetails}) {
   const router = useRouter();
   const [selectedMonth, setSelectedMonth] = useState('December 2025');
   const [selectedMonthIndex, setSelectedMonthIndex] = useState(11);
   const tabs = ['TIMESHEET', 'BRIEF'];
 
   const [activeTab, setActiveTab] = useState('TIMESHEET');
+
 
   const matrixMetrics = [
     {
@@ -43,7 +44,6 @@ function CommonBrief() {
   const handleMonthSelect = (month, index) => {
     setSelectedMonth(month);
     setSelectedMonthIndex(index);
-    console.log(`Selected month: ${month}, Index: ${index}`);
   };
 
   const pathname = usePathname();
