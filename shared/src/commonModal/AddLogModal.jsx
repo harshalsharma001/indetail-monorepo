@@ -279,7 +279,6 @@ const AddLogModal = ({
           </label>
           <input
             type="date"
-            onClick={(e) => e.target.showPicker && e.target.showPicker()} // Modern browsers
             {...register('date', {
               required: 'Date is required',
             })}
