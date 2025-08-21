@@ -236,7 +236,7 @@ export default function AdminClient() {
             </div>
 
             {/* Client List */}
-            <div className="h-2" />
+            <div className="h-4" />
             {clientsList.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 sm:py-16 text-center">
                 <div className="text-gray-400 text-lg sm:text-xl mb-2">

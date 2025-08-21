@@ -79,7 +79,7 @@ const ApprovalTypesTab = ({ approvalTypes, formProps, onEdit, onDelete }) => {
               )}
             </div>
             <button
-              className="bg-blueShade w-[150px] transform transition-transform duration-300 hover:scale-105 px-4 py-2 rounded text-[14px] font-Figtree text-white font-semibold cursor-pointer h-min"
+              className="bg-blueShade w-[150px] transform transition-transform duration-300  px-4 py-2 rounded text-[14px] font-Figtree text-white font-semibold cursor-pointer h-min"
               type="submit"
             >
               SAVE TYPE

@@ -253,7 +253,7 @@ export default function AdminSetting() {
             >
               Settings
             </div>
-            <div className="flex gap-1 mt-4 mb-2 text-[12px] font-Figtree font-medium">
+            <div className="flex gap-1 mt-4 mb-6 text-[12px] font-Figtree font-medium">
               {tabOptions.map((tab, index) => (
                 <React.Fragment key={tab}>
                   <span

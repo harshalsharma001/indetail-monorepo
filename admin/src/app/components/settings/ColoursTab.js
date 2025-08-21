@@ -34,13 +34,13 @@ const ColoursTab = ({ colors, onColorChange, onSave }) => {
         ))}
         <div className="w-full max-w-sm p-3 my-1.5 flex justify-between items-center">
           <button
-            className="bg-softGray transform transition-transform duration-300 hover:scale-105 px-8 py-2 rounded text-[14px] font-Figtree text-black font-semibold cursor-pointer"
+            className="bg-softGray transform transition-transform duration-300  px-8 py-2 rounded text-[14px] font-Figtree text-black font-semibold cursor-pointer"
             type="button"
           >
             Cancel
           </button>
           <button
-            className="bg-blueShade transform transition-transform duration-300 hover:scale-105 px-6 py-2 rounded text-[14px] font-Figtree text-white font-semibold cursor-pointer"
+            className="bg-blueShade transform transition-transform duration-300  px-6 py-2 rounded text-[14px] font-Figtree text-white font-semibold cursor-pointer"
             onClick={onSave}
             type="button"
           >

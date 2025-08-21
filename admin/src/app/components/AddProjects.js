@@ -426,7 +426,7 @@ export default function AddProjects() {
         <div className="w-full top-[4.4rem] fixed z-40  bg-[var(--color-gray-soft)]" />
         <div className="flex w-full px-3 sm:px-8 ">
           {!projectId && (
-            <div className="bg-[var(--color-white)] mt-5  sm:mt-8  w-full  flex justify-between items-center">
+            <div className="bg-[var(--color-white)] mt-5  sm:mt-4  w-full  flex justify-between items-center">
               <div
                 className="sm:text-[28px] text-[20px] text-[var(--color-black)] font-helvetica"
                 style={{ fontWeight: 400 }}
@@ -436,7 +436,7 @@ export default function AddProjects() {
             </div>
           )}
         </div>
-        <div className="bg-[#F5F5F5] rounded-md p-8 mx-8 shadow-sm mt-5 mb-8">
+        <div className="bg-[#F5F5F5] rounded-md p-8 mx-8 shadow-sm mt-4 mb-8">
           <form onSubmit={handleSubmit(onSubmit)}>
             <div className="md:max-w-[700px] w-full">
               <h3 className="text-[14px] font-bold text-[#217093] mb-4 font-figtree">
