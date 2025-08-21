@@ -197,7 +197,7 @@ const AddLogModal = ({
 
   const addHHMM = (time1, time2) => {
     const toMinutes = (timeStr) => {
-      const [h, m] = timeStr.split(':').map(Number);
+      const [h, m] = timeStr?.split(':')?.map(Number);
       return h * 60 + m;
     };
 
@@ -213,10 +213,9 @@ const AddLogModal = ({
     return toHHMM(total);
   };
 
-  const sumOfTotalTimePresentInEditCase = addHHMM(
-    remaining,
-    logDefaultData?.billableHours
-  );
+  const sumOfTotalTimePresentInEditCase = logDefaultData?.billableHours
+    ? addHHMM(remaining, logDefaultData?.billableHours)
+    : '';
 
   const generateHoursOptionsForBill = () => {
     const options = [];
@@ -227,7 +226,7 @@ const AddLogModal = ({
       ? sumOfTotalTimePresentInEditCase
       : remaining;
 
-    const [rh, rm] = timeUpto?.split(':').map(Number);
+    const [rh, rm] = timeUpto?.split(':')?.map(Number);
     const remainingMinutes = rh * 60 + rm;
 
     for (let h = 0; h < 24; h++) {
