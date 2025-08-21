@@ -57,6 +57,24 @@ export { default as ProfilePage } from './components/Profile.jsx';
 export { default as TaskSection } from './commonComponents/TaskSection.jsx';
 export { default as CommonProjectList } from './commonComponents/CommonProjectList';
 
+export { default as CommonProjectDetails } from './commonComponents/projectDetails/CommonProjectDetails.jsx';
+
+export { default as ProjectNotesPage } from './commonComponents/projectDetails/ProjectNotes.jsx';
+
+export { default as FileAttachment } from './commonComponents/projectDetails/FileAttachment.jsx';
+
+export { default as NoteEntry } from './commonComponents/projectDetails/NoteEntry.jsx';
+export { default as CommonBrief } from './commonComponents/projectDetails/CommonBrief.jsx';
+
+export { default as ProjectTabs } from './commonComponents/projectDetails/ProjectTabs.jsx';
+
+export { default as CommonTextEditor } from './commonComponents/CommonTextEditor.jsx';
+
+
+
+
 export { default as AddLogModal } from './commonModal/AddLogModal.jsx';
+
+
 
 // export { default as ToastContainer } from './utils/Toaster';

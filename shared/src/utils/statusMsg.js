@@ -50,6 +50,7 @@ export const STATUS_MSG = {
   151: 'Invalid hourly rate ID',
   153: 'Hourly rate is in use',
   154: 'Invalid approval type ID',
+  155: 'Approval type is in use',
   156: 'Approval type already exists',
   159: 'Invalid hourly rate',
   160: 'Setting not available',

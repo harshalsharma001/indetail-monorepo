@@ -21,6 +21,7 @@ import {
 import { UserContext } from '../Context/UserContext';
 import Toster from '../utils/Toaster';
 import { FiMoreHorizontal } from 'react-icons/fi';
+import { useRouter } from 'next/navigation';
 
 export default function ClientCard({
   clientName,
@@ -37,7 +38,7 @@ export default function ClientCard({
   isMember,
 }) {
   const { setIsLoading } = useContext(UserContext);
-
+  const router = useRouter();
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showLogModal, setShowLogModal] = useState(false);
   const [logDefaultData, setLogDefaultData] = useState({});
@@ -104,7 +105,6 @@ export default function ClientCard({
                 ),
 
                 onClick: () => {
-                  console.log('Edit clicked', task);
                   setSelectedTask(task);
                   setShowTaskModal(true);
                 },
@@ -133,7 +133,6 @@ export default function ClientCard({
                 onClick: () => {
                   setIsShowDel(true);
                   setDelId(task?.taskId);
-                  console.log('Delete clicked', task);
                 },
               },
             ]}
@@ -256,7 +255,7 @@ export default function ClientCard({
         );
 
       default:
-        return <span className="text-[12px]">{status}</span>;
+        return <span className=" text-[12.5px] font-normal">{status}</span>;
     }
   };
 
@@ -288,6 +287,14 @@ export default function ClientCard({
     }
   };
 
+  // const handleProjectClick = () => {
+  //   router.push('/project-details');
+  // };
+
+  const handleProjectClick = (projectId) => {
+    router.push(`/project-details/${projectId}`);
+  };
+
   return (
     <div>
       <div className="mb-6 overflow-x-auto">
@@ -297,7 +304,13 @@ export default function ClientCard({
 
         <div className="flex flex-wrap overflow-x-auto sm:w-full justify-between bg-bluePrimary px-2 py-2 mt-2">
           <div className="flex flex-wrap gap-3 items-center text-white text-[14px] font-Figtree">
-            <span className="font-bold">{project}</span>
+            <span
+              className="font-bold cursor-pointer"
+              onClick={() => handleProjectClick(projectId)}
+            >
+              {project}
+            </span>
+
             <div className="flex gap-3 font-normal">
               {projectNumber && (
                 <span className="text-[12px] bg-[#269CCD] rounded-[3px] py-[3px] px-1">
@@ -365,7 +378,23 @@ export default function ClientCard({
                           height={16}
                         />
                       ),
-                      onClick: () => setShowProjectModal(true),
+                      onClick: () => {
+                        router.push('/projects/add-projects');
+                      },
+                    },
+                    {
+                      label: 'Edit Project',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="edit Project"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        router.push('/projects/add-projects');
+                      },
                     },
                     {
                       label: 'Add Client',
@@ -453,7 +482,7 @@ export default function ClientCard({
                     <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
                       {task.description || 'NA'}
                     </td>
-                    <td className="px-4 py-2 text-center">
+                    <td className="px-4 py-2 text-[12.5px] text-center">
                       <div className="flex justify-center items-center">
                         {/* {renderStatusContent(task.taskStatus || 'NA')} */}
                         {renderStatusContent(task.taskStatus || 'NA', task)}
@@ -469,7 +498,7 @@ export default function ClientCard({
                       {task.variance ?? 'NA'}
                     </td>
                     <td className="text-center px-4 py-2 text-[12px] font-bold">
-                      {task.tm ?? 'NA'}
+                      {task?.tm?.slice(0, 2) ?? 'NA'}
                     </td>
                     <td className="text-center px-4 py-2 text-[12px] font-medium">
                       {task.invoice ?? 'NA'}
@@ -484,7 +513,7 @@ export default function ClientCard({
                         <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
                           {log?.note || 'NA'}
                         </td>
-                        <td className="px-4 py-2 text-center">
+                        <td className="px-4 py-2 text-[12.5px] text-center">
                           {formatToDDMMYYYY(log?.date) || 'NA'}
                         </td>
                         <td className="text-center px-4 py-2 text-[12px] font-bold">
@@ -501,54 +530,56 @@ export default function ClientCard({
                           {log?.variance ?? 'NA'}
                         </td>
                         <td className="text-center px-4 py-2 text-[12px] font-bold">
-                          {log?.timeSheetInitials ?? 'NA'}
+                          {log?.timeSheetInitials?.slice(0, 2) ?? 'NA'}
                         </td>
-                        <td>
-                          <ContextualPopup
-                            triggerIcon={
-                              // <span className="cursor-pointer text-blue-600 underline">
-                              //   Actions
-                              // </span>
-                              <FiMoreHorizontal
-                                size={18}
-                                className="text-black"
-                              />
-                            }
-                            options={[
-                              {
-                                label: 'Edit Log',
-                                icon: (
-                                  <Image
-                                    src={images.iconAddTask}
-                                    alt="Edit Log"
-                                    width={16}
-                                    height={16}
-                                  />
-                                ),
-                                onClick: () => {
-                                  setLogDefaultData(log);
-                                  setSelectedTask(task);
-                                  setShowLogModal(true);
+                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                          <div className="flex justify-center">
+                            <ContextualPopup
+                              triggerIcon={
+                                // <span className="cursor-pointer text-blue-600 underline">
+                                //   Actions
+                                // </span>
+                                <FiMoreHorizontal
+                                  size={18}
+                                  className="text-black"
+                                />
+                              }
+                              options={[
+                                {
+                                  label: 'Edit Log',
+                                  icon: (
+                                    <Image
+                                      src={images.iconAddTask}
+                                      alt="Edit Log"
+                                      width={16}
+                                      height={16}
+                                    />
+                                  ),
+                                  onClick: () => {
+                                    setLogDefaultData(log);
+                                    setSelectedTask(task);
+                                    setShowLogModal(true);
+                                  },
                                 },
-                              },
-                              {
-                                label: 'Delete Log',
-                                icon: (
-                                  <Image
-                                    src={images.iconDelete}
-                                    alt="Delete Log"
-                                    width={16}
-                                    height={16}
-                                  />
-                                ),
-                                onClick: () => {
-                                  setIsShowDel(true);
-                                  setDeleteWho('log');
-                                  setDelId(log?._id);
+                                {
+                                  label: 'Delete Log',
+                                  icon: (
+                                    <Image
+                                      src={images.iconDelete}
+                                      alt="Delete Log"
+                                      width={16}
+                                      height={16}
+                                    />
+                                  ),
+                                  onClick: () => {
+                                    setIsShowDel(true);
+                                    setDeleteWho('log');
+                                    setDelId(log?._id);
+                                  },
                                 },
-                              },
-                            ]}
-                          />
+                              ]}
+                            />
+                          </div>
                         </td>
                       </tr>
                     );
