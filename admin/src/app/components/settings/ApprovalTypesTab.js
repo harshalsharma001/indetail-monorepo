@@ -1,6 +1,5 @@
-import { ContextualPopup, images } from '@in-detail/shared';
+import { ContextualPopup, images, cleanInputSpaces } from '@in-detail/shared';
 import React from 'react';
-import { cleanInputSpaces } from '../../../../../shared/src/utils/ValidationSchema';
 import Image from 'next/image';
 
 const ApprovalTypesTab = ({ approvalTypes, formProps, onEdit, onDelete }) => {

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { cleanInputSpaces } from '../../../../../shared/src/utils/ValidationSchema';
+import { cleanInputSpaces } from '@in-detail/shared';
 
 const AddEditApprovalTypes = ({ open, onClose, editType, selectedApprovalType, setSelectedApprovalType, onSave }) => {
   if (!open) return null;

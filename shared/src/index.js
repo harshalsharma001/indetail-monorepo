@@ -37,6 +37,8 @@ export {
   fetchMemberDetails,
   updateMemberDetails,
   fetchProjectList,
+  fetchAdminDashboardList,
+  fetchAdminDashboardDetails,
 } from './services/APIClient';
 export { default as CommonLayout } from './layout/CommonLayout.jsx';
 export { default as CommonSidebar } from './layout/CommonSidebar.jsx';
@@ -49,6 +51,7 @@ export { default as ContextualPopup } from './commonComponents/contextualPopup.j
 export { default as ClientCard } from './commonComponents/clientCard.jsx';
 export { default as MatrixCard } from './commonComponents/MatrixCard.jsx';
 export { default as ClientsAdmin } from './commonComponents/clients/AdminClient';
+export { default as AddClient } from './commonComponents/clients/AddClient.jsx';
 export { default as DeleteConfirmationModal } from './commonComponents/DeleteConfirmationModal.jsx';
 export { default as useDebounce } from './commonFunction/useDebounce';
 export { default as Pagination } from './commonComponents/Pagination.jsx';
@@ -70,10 +73,13 @@ export { default as ProjectTabs } from './commonComponents/projectDetails/Projec
 
 export { default as CommonTextEditor } from './commonComponents/CommonTextEditor.jsx';
 
+export { formatDate } from './commonFunction/CommonFunction.jsx';
+
 
 
 
 export { default as AddLogModal } from './commonModal/AddLogModal.jsx';
+
 
 
 

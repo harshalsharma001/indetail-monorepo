@@ -1,13 +1,13 @@
 {
-  "files": [],
-  "include": [],
-  "references": [
-    {
-      "path": "../admin"
-    },
-    {
-      "path": "./tsconfig.lib.json"
-    }
-  ],
-  "extends": "../tsconfig.base.json"
+	"files": [],
+	"include": [],
+	"compilerOptions": {
+		"rootDir": "src"
+	},
+	"references": [
+		{
+			"path": "./tsconfig.lib.json"
+		}
+	],
+	"extends": "../tsconfig.base.json"
 }

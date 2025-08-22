@@ -8,11 +8,11 @@ import {
   ProgressBar,
   STATUS_CODES,
   UserContext,
+  fetchAdminDashboardDetails,
 } from '@in-detail/shared';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useCallback, useContext, useEffect, useState } from 'react';
-import { fetchAdminDashboardDetails } from '../../../../shared/src/services/APIClient';
 
 const clients = [
   {
@@ -312,24 +312,26 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
             ))} */}
 
             {dashboardMemberData?.projectsList?.length > 0 ? (
-              dashboardMemberData?.projectsList.map((client, clientIndex) =>
-                client.projects.map((project, projectIndex) => (
-                  <ClientCard
-                    key={`${clientIndex}-${projectIndex}`}
-                    clientName={client.clientName}
-                    project={project.projectTitle}
-                    tasks={project.tasks}
-                    projectNumber={project.projectNumber}
-                    estimate={project.estimate}
-                    invoice={project.invoice}
-                    approvalTypeId={project.approvalTypeId}
-                    projectId={project.projectId}
-                    teamMembers={project.teamMembers}
-                    refreshDashboard={getAdminDashboardDetails}
-                    memberId={memberId}
-                  />
-                ))
-              )
+              <>
+                {dashboardMemberData.projectsList.map((client, clientIndex) =>
+                  client.projects.map((project, projectIndex) => (
+                    <ClientCard
+                      key={`${clientIndex}-${projectIndex}`}
+                      clientName={client.clientName}
+                      project={project.projectTitle}
+                      tasks={project.tasks}
+                      projectNumber={project.projectNumber}
+                      estimate={project.estimate}
+                      invoice={project.invoice}
+                      approvalTypeId={project.approvalTypeId}
+                      projectId={project.projectId}
+                      teamMembers={project.teamMembers}
+                      refreshDashboard={getAdminDashboardDetails}
+                      memberId={memberId}
+                    />
+                  ))
+                )}
+              </>
             ) : (
               <p className="text-center text-gray-500 text-sm py-6">
                 NO PROJECT FOUND

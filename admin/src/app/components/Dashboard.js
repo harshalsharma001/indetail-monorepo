@@ -8,10 +8,11 @@ import {
   MonthDropdown,
   Pagination,
   ProgressBar,
+  fetchAdminDashboardList,
+  STATUS_CODES,
+  formatDate,
+  UserContext,
 } from '@in-detail/shared';
-import { UserContext, STATUS_CODES } from '@in-detail/shared';
-import { fetchAdminDashboardList } from '../../../../shared/src/services/APIClient';
-import { formatDate } from '../../../../shared/src/commonFunction/CommonFunction';
 import Image from 'next/image';
 
 export default function Dashboard() {
