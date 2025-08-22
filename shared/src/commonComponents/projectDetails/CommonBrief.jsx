@@ -2,13 +2,14 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
+import { formatMonthYear } from '../../commonFunction/CommonFunction';
 
 function CommonBrief({ projectDetails }) {
   const [activeTab, setActiveTab] = useState('TIMESHEET');
 
   const pathname = usePathname();
 
-  console.log('admin projectDetails bried', projectDetails);
+
 
   useEffect(() => {
     if (pathname === '/single-project') {
@@ -110,9 +111,11 @@ function CommonBrief({ projectDetails }) {
                     Start Month
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    {projectDetails?.startDate
+                    {/* {projectDetails?.startDate
                       ? projectDetails?.startDate
-                      : 'NA'}
+                      : 'NA'} */}
+
+                    {formatMonthYear(projectDetails?.startDate)}
                   </p>
                 </div>
                 <div>
@@ -133,15 +136,22 @@ function CommonBrief({ projectDetails }) {
                   <p className="font-medium text-[#2381A9] text-[12px] sm:text-[13px] mb-1">
                     Team Members
                   </p>
-                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    Angela Manson
-                  </p>
-                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    Belinda Peters
-                  </p>
-                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    Daniella Wilson
-                  </p>
+                  <div>
+                    {projectDetails?.teamMembers?.length > 0 ? (
+                      projectDetails.teamMembers.map((member) => (
+                        <p
+                          key={member.memberId}
+                          className="text-[#000000] text-[14px] sm:text-[15px] font-medium"
+                        >
+                          {member.name}
+                        </p>
+                      ))
+                    ) : (
+                      <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
+                        NA
+                      </p>
+                    )}
+                  </div>
                 </div>
                 <div>
                   <p className="font-medium text-[#2381A9] text-[12px] sm:text-[13px] mb-1">
@@ -158,9 +168,7 @@ function CommonBrief({ projectDetails }) {
                     Deadline
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    {projectDetails?.deadlineDate
-                      ? projectDetails?.deadlineDate
-                      : 'NA'}
+                    {formatMonthYear(projectDetails?.deadlineDate)}
                   </p>
                 </div>
                 <div>

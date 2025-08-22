@@ -128,3 +128,26 @@ export const formatNoteDate = (dateString) => {
 
   return `${dayName} ${day} ${month} at ${hours}:${minutes}`;
 };
+
+
+// Convert "YYYY-MM" or valid date string to "Month YYYY"
+export const formatMonthYear = (dateString) => {
+  if (!dateString) return 'NA';
+
+  try {
+   
+    if (/^\d{4}-\d{2}$/.test(dateString)) {
+      dateString = dateString + '-01'; 
+    }
+
+    const date = new Date(dateString);
+    if (isNaN(date.getTime())) return 'NA';
+
+    const month = date.toLocaleString('default', { month: 'long' });
+    const year = date.getFullYear();
+
+    return `${month} ${year}`;
+  } catch (err) {
+    return 'NA';
+  }
+};

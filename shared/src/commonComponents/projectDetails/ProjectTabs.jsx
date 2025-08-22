@@ -4,8 +4,11 @@ import { useState } from 'react';
 import { images } from '../../utils/Images';
 import Image from 'next/image';
 
-const ProjectTabs = ({ activeTab, setActiveTab }) => {
+const ProjectTabs = ({ activeTab, setActiveTab ,isMember }) => {
   const tabs = ['TIMESHEET', 'BRIEF', 'NOTES'];
+
+
+
 
   return (
     <div>

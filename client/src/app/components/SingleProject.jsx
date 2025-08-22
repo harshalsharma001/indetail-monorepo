@@ -37,7 +37,7 @@ export default function SingleProject({ id }) {
   const [headerdData, setHeaderData] = useState({});
   const [projectDetails, setProjectDetails] = useState({});
 
-  console.log('projectDetails', projectDetails);
+
 
   const SunIcon = () => (
     <div className="w-[30px] h-[30px] rounded-[50%] bg-[#E0F2F9] flex justify-center items-center">
@@ -111,7 +111,7 @@ export default function SingleProject({ id }) {
       setIsLoading(true);
       const response = await fetchClientProjectDetails(projectId);
 
-      console.log('responseresponse', response);
+   
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setHeaderData(response?.data?.data?.headerData);
         setProjectDetails(response?.data?.data?.timesheetData);

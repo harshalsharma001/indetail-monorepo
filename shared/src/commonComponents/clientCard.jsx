@@ -380,21 +380,21 @@ export default function ClientCard({
                         router.push('/projects/add-projects');
                       },
                     },
-                 {
-  label: 'Edit Project',
-  icon: (
-    <Image
-      src={images.iconAddTask}
-      alt="edit Project"
-      width={16}
-      height={16}
-    />
-  ),
-  onClick: () => {
-    console.log("projectId",projectId)
-    router.push(`/projects/add-projects?id=${projectId}`);
-  },
-},
+                    {
+                      label: 'Edit Project',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="edit Project"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                   
+                        router.push(`/projects/add-projects?id=${projectId}`);
+                      },
+                    },
 
                     {
                       label: 'Add Client',
@@ -508,13 +508,15 @@ export default function ClientCard({
                         ? task.invoice
                         : task.estimate
                         ? task.estimate
-                        : task.approval}
+                        : task.approval
+                        ? task.approval
+                        : 'NA'}
                     </td>
                   </tr>
-                  {task?.timeLogs?.map((log ,index) => {
+                  {task?.timeLogs?.map((log, index) => {
                     return (
                       <tr
-                        key={log?._id || `${task?._id || 'task'}-log-${index}`} 
+                        key={log?._id || `${task?._id || 'task'}-log-${index}`}
                         className="bg-[#f6f2bb] text-black transition-all duration-200 border-b border-gray-300"
                       >
                         <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
