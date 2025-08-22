@@ -168,8 +168,11 @@ export default function AddClient() {
               >
                 Clients{' '}
               </div>
-              <div className=" mt-4 font-Medium text-[12px] text-black font-Figtree ">
-                ADD OR EDIT CLIENT BELOW
+              <div>
+                <p className=" mt-3 font-medium text-[12px] text-black  ">
+                  {' '}
+                  ADD OR EDIT CLIENT BELOW
+                </p>
               </div>
             </div>
           </div>

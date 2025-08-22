@@ -211,29 +211,31 @@ export default function AdminClient() {
             </div>
 
             {/* Tabs */}
-            <div className=" flex items-center gap-2 text-[12px] font-figtree font-medium mt-4">
-              <button
-                onClick={() => setActiveTab('ACTIVE')}
-                className={`px-3 py-1 rounded-[4px]  transition duration-200 ${
-                  activeTab === 'ACTIVE'
-                    ? 'bg-blueShade text-white'
-                    : 'text-black'
-                }`}
-              >
-                ACTIVE
-              </button>
-              <span className="text-black">|</span>
-              <button
-                onClick={() => setActiveTab('INACTIVE')}
-                className={`px-3 py-1 rounded-[4px] transition duration-200 ${
-                  activeTab === 'INACTIVE'
-                    ? 'bg-blueShade text-white'
-                    : 'text-black'
-                }`}
-              >
-                INACTIVE
-              </button>
-            </div>
+            {isAdmin && (
+              <div className=" flex items-center gap-2 text-[12px] font-figtree font-medium mt-4">
+                <button
+                  onClick={() => setActiveTab('ACTIVE')}
+                  className={`px-3 py-1 rounded-[4px]  transition duration-200 ${
+                    activeTab === 'ACTIVE'
+                      ? 'bg-blueShade text-white'
+                      : 'text-black'
+                  }`}
+                >
+                  ACTIVE
+                </button>
+                <span className="text-black">|</span>
+                <button
+                  onClick={() => setActiveTab('INACTIVE')}
+                  className={`px-3 py-1 rounded-[4px] transition duration-200 ${
+                    activeTab === 'INACTIVE'
+                      ? 'bg-blueShade text-white'
+                      : 'text-black'
+                  }`}
+                >
+                  INACTIVE
+                </button>
+              </div>
+            )}
 
             {/* Client List */}
             <div className="h-4" />

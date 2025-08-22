@@ -17,12 +17,11 @@ const ProjectNotesPage = ({
   projectDetails,
   onRefresh,
   projectId,
+  isMember,
 }) => {
   const [showEditor, setShowEditor] = useState(false);
   const [editingNote, setEditingNote] = useState(null);
   const { setIsLoading } = useContext(UserContext);
-
-  
 
   const hasHtmlContent = (htmlString) => {
     if (!htmlString) return false; // null, undefined, empty string
@@ -34,12 +33,8 @@ const ProjectNotesPage = ({
     return text?.length > 0;
   };
 
- 
-
   // function for handle save notes
   const handleSaveNote = async (noteText, files = []) => {
-  
-
     const haveText = hasHtmlContent(noteText);
     if (!haveText) {
       Toster('Please add note', 'error');
@@ -138,9 +133,10 @@ const ProjectNotesPage = ({
                         setEditingNote(note);
                         setShowEditor(true);
                       }}
-                      onRefresh={()=>{onRefresh()
-                        setShowEditor(false)
-                        setEditingNote(null)
+                      onRefresh={() => {
+                        onRefresh();
+                        setShowEditor(false);
+                        setEditingNote(null);
                       }}
                     />
 
@@ -173,7 +169,7 @@ const ProjectNotesPage = ({
               )}
 
               {/* ✅ Add Note Button when notes exist */}
-              {!showEditor && (
+              {!isMember && !showEditor && (
                 <div className="flex justify-end mt-4">
                   <button
                     className="bg-[#217093] rounded px-4 py-2 h-[39px] w-[132px] hover:bg-[#1a5a73] transition-colors"
@@ -197,7 +193,7 @@ const ProjectNotesPage = ({
             NO NOTES FOUND
           </p> */}
           <div className="flex justify-end mt-4">
-            {!showEditor && (
+            {!isMember && !showEditor && (
               <button
                 className="bg-[#217093] rounded px-4 py-2 h-[39px] w-[132px] hover:bg-[#1a5a73] transition-colors"
                 onClick={() => setShowEditor(true)}

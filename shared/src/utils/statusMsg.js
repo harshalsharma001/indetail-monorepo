@@ -48,7 +48,7 @@ export const STATUS_MSG = {
   149: 'Member already added to client',
   150: 'Hourly rate already exists',
   151: 'Invalid hourly rate ID',
-  152: "Project not completed",
+  152: 'Project not completed',
   153: 'Hourly rate is in use',
   154: 'Invalid approval type ID',
   155: 'Approval type is in use',
@@ -57,8 +57,8 @@ export const STATUS_MSG = {
   160: 'Setting not available',
   161: 'Invalid client link code',
   162: "Member can't add a task to this project",
-  163: 'Invalid task ID',
-  164: 'Invalid note ID',
+  163: 'Unable to delete task',
+  164: 'Unable to delete note',
   165: 'Invalid note ID or file ID',
   166: 'Not allowed to add project note',
   167: 'Mismatched client ID',
@@ -69,5 +69,4 @@ export const STATUS_MSG = {
   172: `Member can't delete the task`,
   173: `Member can't update the task`,
   174: `Member can't delete the log`,
-
 };
