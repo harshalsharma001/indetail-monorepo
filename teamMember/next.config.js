@@ -22,6 +22,9 @@ const nextConfig = {
   images: {
     domains: [imageDomain],
   },
+  // env: {
+  //   NEXT_PUBLIC_DEVICE_ID_KEY: process.env.NEXT_PUBLIC_DEVICE_ID_KEY,
+  // },
   env: {
     NEXT_PUBLIC_DEVICE_ID_KEY: process.env.NEXT_PUBLIC_DEVICE_ID_KEY,
   },

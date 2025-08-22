@@ -2,7 +2,7 @@
 import React, { useCallback, useContext, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { 
+import {
   useDebounce,
   fetchProjectList,
   UserContext,
@@ -143,12 +143,13 @@ export default function ProjectList({
                 INACTIVE
               </button>
             </div>
+            <div className='h-6'/>
             {/* Project Cards */}
-            <div className="space-y-4 mt-10">
+            <div className="space-y-4 mt-[8px]">
               {projectList.map((project) => (
                 <div
                   key={project.projectId}
-                  className={`${cardBgClass} rounded-lg p-4 cursor-pointer`}
+                  className={`${cardBgClass} rounded-lg pr-4 pb-4 pt-4 pl-0 cursor-pointer`}
                   onClick={() => handleProjectClick(project.projectId)}
                 >
                   <h3 className="text-[24px] font-helvetica font-normal text-black mb-3 uppercase">

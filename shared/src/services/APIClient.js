@@ -35,9 +35,12 @@ import {
   FETCH_MEMBER_DASHBOARD_LIST,
   ADMIN_DELETE_TASK,
   MEMBER_ADD_NEW_TASK,
-  MEMBER_SAVE_LOG_TIME,
   MEMBER_UPDATE_TASK,
   MEMBER_TASK_DETAILS,
+  ADMIN_MEMBER_PROJECT_LIST,
+  ADMIN_PROJECT_NOTES,
+  MEMBER_FETCH_TASK,
+  MEMBER_DELETE_TASK,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -407,4 +410,53 @@ export const fetchMemberDashboardList = async (params) => {
     console.error('Error fetching admin dashboard list:', error);
     throw error;
   }
+};
+
+export const fetchAdminProjectsNotes = async (id) => {
+  try {
+    const response = await getMethod(`${ADMIN_PROJECT_NOTES}/${id}/notes`);
+    return response;
+  } catch (error) {
+    console.error('Error fetching project details:', error);
+    return null;
+  }
+};
+
+// export const fetchProjectMemberDetails = async (id) => {
+//   try {
+//     const response = await getMethod(
+//       `${ADMIN_MEMBER_PROJECT_LIST}/${id}/members`
+//     );
+//     return response;
+//   } catch (error) {
+//     console.error('Error fetching project details:', error);
+//     return null;
+//   }
+// };
+export const memberAddNewTask = async (data) => {
+  try {
+    const response = await postMethod(MEMBER_ADD_NEW_TASK, data);
+    return response;
+  } catch (error) {}
+};
+export const memberUpdateTask = async (id, data) => {
+  try {
+    const response = await putMethod(`${MEMBER_UPDATE_TASK}/${id}`, data);
+    return response;
+  } catch (error) {
+    console.error('API error in updateMemberTask:', error);
+    throw error;
+  }
+};
+export const memberFetchTask = async (id) => {
+  try {
+    const response = await getMethod(`${MEMBER_FETCH_TASK}/${id}`);
+    return response;
+  } catch (error) {}
+};
+export const memberDeleteTask = async (id) => {
+  try {
+    const response = await deleteMethod(`${MEMBER_DELETE_TASK}/${id}`);
+    return response;
+  } catch (error) {}
 };

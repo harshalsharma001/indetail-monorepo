@@ -18,7 +18,7 @@
     "target": "es2022",
     "customConditions": ["development"],
     "paths": {
-      "@in-detail/shared": ["shared/src/index.js"]
+      "@in-detail/shared": ["./shared/src/index.js"]
     }
   }
 }

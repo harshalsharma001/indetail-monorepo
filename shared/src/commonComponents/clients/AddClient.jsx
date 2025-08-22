@@ -161,14 +161,14 @@ export default function AddClient() {
       <div className="mx-auto w-full  px-3 sm:px-8  bg-white ">
         <div>
           <div className="flex w-full ">
-            <div className="bg-white mt-5  sm:mt-8  w-full  flex flex-col justify-between ">
+            <div className="bg-white mt-[12px] w-full  flex flex-col justify-between ">
               <div
                 className="sm:text-[28px] text-[20px] text-black !font-helvetica"
                 style={{ fontWeight: 400 }}
               >
                 Clients{' '}
               </div>
-              <div className=" mt-5 font-Medium text-[12px] text-black font-Figtree ">
+              <div className=" mt-4 font-Medium text-[12px] text-black font-Figtree ">
                 ADD OR EDIT CLIENT BELOW
               </div>
             </div>
@@ -326,7 +326,7 @@ export default function AddClient() {
                     </span>
                   </p>
 
-                  <div className="max-h-[300px] overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className=" grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* {Array(4)
                       .fill(0)
                       .map((_, i) => (

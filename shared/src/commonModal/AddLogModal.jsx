@@ -17,7 +17,8 @@ import { STATUS_CODES } from '../utils/statusCode';
 import { STATUS_MSG } from '../utils/statusMsg';
 import Toster from '../utils/Toaster';
 import { formatToYYYYMMDD } from '../commonFunction/CommonFunction';
-
+import { Controller } from 'react-hook-form';
+import FormDropdown from './FormDropdown';
 const AddLogModal = ({
   onClose,
   projectId,
@@ -31,10 +32,12 @@ const AddLogModal = ({
     register,
     setValue,
     handleSubmit,
+    control,
     formState: { errors },
     clearErrors,
     watch,
   } = useForm();
+
   const modalRef = useRef(null);
   const descriptionRegister = register(
     'description',
@@ -43,6 +46,12 @@ const AddLogModal = ({
   const taskId = selectedTask?.taskId || null;
 
   const [descriptionCount, setDescriptionCount] = useState(0);
+
+  const description = watch('description') || '';
+
+  useEffect(() => {
+    setDescriptionCount(description?.length);
+  }, [description]);
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
@@ -111,11 +120,136 @@ const AddLogModal = ({
   };
 
   useEffect(() => {
-    setValue('loggedHours', logDefaultData?.actualHours);
-    setValue('billableHours', logDefaultData?.billableHours);
+    setValue('loggedHours', logDefaultData?.actualHours?.toString());
+    setValue('billableHours', logDefaultData?.billableHours?.toString());
     setValue('description', logDefaultData?.note);
     setValue('date', formatToYYYYMMDD(logDefaultData?.date));
   }, []);
+
+  const generateHoursOptionsForLog = () => {
+    const options = [];
+    for (let h = 0; h < 24; h++) {
+      for (let m of [0, 15, 30, 45]) {
+        // skip 00:00
+        if (h === 0 && m === 0) continue;
+
+        const hour = h.toString().padStart(2, '0');
+        const minute = m.toString().padStart(2, '0');
+
+        options.push({
+          value: `${hour}:${minute}`,
+          label: `${hour}:${minute}`,
+        });
+      }
+    }
+    return options;
+  };
+
+  const sumBillableHours = (timeLogs) => {
+    // convert HH:MM → total minutes
+    const toMinutes = (timeStr) => {
+      const [h, m] = timeStr?.split(':')?.map(Number);
+      return h * 60 + m;
+    };
+
+    // convert minutes → HH:MM
+    const toHHMM = (minutes) => {
+      const h = Math?.floor(minutes / 60)
+        ?.toString()
+        ?.padStart(2, '0');
+      const m = (minutes % 60)?.toString()?.padStart(2, '0');
+      return `${h}:${m}`;
+    };
+
+    const totalMinutes = timeLogs?.reduce(
+      (sum, log) => sum + toMinutes(log?.billableHours),
+      0
+    );
+
+    return toHHMM(totalMinutes);
+  };
+
+  const subtractHHMM = (time1, time2) => {
+    const toMinutes = (timeStr) => {
+      const [h, m] = timeStr?.split(':')?.map(Number);
+      return h * 60 + m;
+    };
+
+    const toHHMM = (minutes) => {
+      const h = Math?.floor(minutes / 60)
+        ?.toString()
+        ?.padStart(2, '0');
+      const m = (minutes % 60)?.toString()?.padStart(2, '0');
+      return `${h}:${m}`;
+    };
+
+    const diff = toMinutes(time1) - toMinutes(time2);
+
+    // prevent negative values → return "00:00"
+    return diff > 0 ? toHHMM(diff) : '00:00';
+  };
+
+  const billHrsIntask = selectedTask?.taskBillable; //ex output 04:00
+
+  const totalBillHrsInLog = sumBillableHours(selectedTask?.timeLogs);
+
+  const remaining = subtractHHMM(billHrsIntask, totalBillHrsInLog);
+
+  const addHHMM = (time1, time2) => {
+    const toMinutes = (timeStr) => {
+      const [h, m] = timeStr?.split(':')?.map(Number);
+      return h * 60 + m;
+    };
+
+    const toHHMM = (minutes) => {
+      const h = Math.floor(minutes / 60)
+        .toString()
+        .padStart(2, '0');
+      const m = (minutes % 60).toString().padStart(2, '0');
+      return `${h}:${m}`;
+    };
+
+    const total = toMinutes(time1) + toMinutes(time2);
+    return toHHMM(total);
+  };
+
+  const sumOfTotalTimePresentInEditCase = logDefaultData?.billableHours
+    ? addHHMM(remaining, logDefaultData?.billableHours)
+    : '';
+
+  const generateHoursOptionsForBill = () => {
+    const options = [];
+
+    // const sumOfTotalTimePresentInEditCase=
+
+    const timeUpto = logDefaultData?.billableHours
+      ? sumOfTotalTimePresentInEditCase
+      : remaining;
+
+    const [rh, rm] = timeUpto?.split(':')?.map(Number);
+    const remainingMinutes = rh * 60 + rm;
+
+    for (let h = 0; h < 24; h++) {
+      for (let m of [0, 15, 30, 45]) {
+        // skip 00:00
+        if (h === 0 && m === 0) continue;
+
+        const currentMinutes = h * 60 + m;
+
+        // stop if current > timeUpto
+        if (currentMinutes > remainingMinutes) return options;
+
+        const hour = h.toString().padStart(2, '0');
+        const minute = m.toString().padStart(2, '0');
+
+        options.push({
+          value: `${hour}:${minute}`,
+          label: `${hour}:${minute}`,
+        });
+      }
+    }
+    return options;
+  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
@@ -139,7 +273,6 @@ const AddLogModal = ({
           />
         </div>
 
-        {/* Date Field */}
         <div>
           <label className="block text-[12px] text-black mb-2 font-figtree">
             Date
@@ -159,42 +292,20 @@ const AddLogModal = ({
 
         {/* Logged + Billable Hours */}
         <div className="flex gap-2">
-          <div className="mt-2 w-full">
-            <label
-              htmlFor="billableHours"
-              className="font-Medium text-[13px] text-[#000000] font-Figtree "
-            >
-              Logged Hours
-            </label>
-
-            <div className="relative">
-              <select
-                id="loggedHours"
-                aria-label="Target Hours"
-                className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
-                {...register('loggedHours', {
-                  required: 'Logged hours is required',
-                })}
-              >
-                <option value="">Select Hours</option>
-                {Array.from({ length: 150 }, (_, i) => i + 1).map((hour) => (
-                  <option key={hour} value={hour}>
-                    {hour} {hour > 1 ? 'hours' : 'hour'}
-                  </option>
-                ))}
-              </select>
-              {/* Custom Arrow */}
-              <div className="absolute w-[29px] bg-[#F3F3F3] right-[2px] top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M5.25 9L0 0L10.5 0L5.25 9Z"
-                    fill="#D1D1D1"
-                  />
-                </svg>
-              </div>
-            </div>
+          <div className="w-full">
+            <Controller
+              name="loggedHours"
+              control={control}
+              rules={{ required: 'Logged hours is required' }}
+              render={({ field }) => (
+                <FormDropdown
+                  label="Logged Hours"
+                  placeholder="Select Hours"
+                  options={generateHoursOptionsForLog()}
+                  {...field} // safely passes value, onChange, name, ref
+                />
+              )}
+            />
 
             {errors.loggedHours && (
               <p className="text-red-500 text-xs mt-1">
@@ -202,42 +313,21 @@ const AddLogModal = ({
               </p>
             )}
           </div>
-          <div className="mt-2 w-full">
-            <label
-              htmlFor="billableHours"
-              className="font-Medium text-[13px] text-[#000000] font-Figtree "
-            >
-              Billable Hours
-            </label>
 
-            <div className="relative">
-              <select
-                id="billableHours"
-                aria-label="Target Hours"
-                className="w-full h-[38px] bg-[#F3F3F3] rounded px-2 font-normal text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
-                {...register('billableHours', {
-                  required: 'Billable hours is required',
-                })}
-              >
-                <option value="">Select Hours</option>
-                {Array.from({ length: 150 }, (_, i) => i + 1).map((hour) => (
-                  <option key={hour} value={hour}>
-                    {hour} {hour > 1 ? 'hours' : 'hour'}
-                  </option>
-                ))}
-              </select>
-              {/* Custom Arrow */}
-              <div className="absolute w-[29px] bg-[#F3F3F3] right-[2px] top-1/2 transform -translate-y-1/2 pointer-events-none">
-                <svg width="11" height="9" viewBox="0 0 11 9" fill="none">
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M5.25 9L0 0L10.5 0L5.25 9Z"
-                    fill="#D1D1D1"
-                  />
-                </svg>
-              </div>
-            </div>
+          <div className="w-full">
+            <Controller
+              name="billableHours"
+              control={control}
+              rules={{ required: 'Billable hours is required' }}
+              render={({ field }) => (
+                <FormDropdown
+                  label="Billable Hours"
+                  placeholder="Select Hours"
+                  options={generateHoursOptionsForBill()}
+                  {...field}
+                />
+              )}
+            />
 
             {errors.billableHours && (
               <p className="text-red-500 text-xs mt-1">

@@ -214,7 +214,7 @@ export default function AdminClient() {
             <div className=" flex items-center gap-2 text-[12px] font-figtree font-medium mt-4">
               <button
                 onClick={() => setActiveTab('ACTIVE')}
-                className={`px-3 py-1  transition duration-200 ${
+                className={`px-3 py-1 rounded-[4px]  transition duration-200 ${
                   activeTab === 'ACTIVE'
                     ? 'bg-blueShade text-white'
                     : 'text-black'
@@ -225,7 +225,7 @@ export default function AdminClient() {
               <span className="text-black">|</span>
               <button
                 onClick={() => setActiveTab('INACTIVE')}
-                className={`px-3 py-1  transition duration-200 ${
+                className={`px-3 py-1 rounded-[4px] transition duration-200 ${
                   activeTab === 'INACTIVE'
                     ? 'bg-blueShade text-white'
                     : 'text-black'
@@ -236,7 +236,7 @@ export default function AdminClient() {
             </div>
 
             {/* Client List */}
-            <div className="h-2" />
+            <div className="h-4" />
             {clientsList.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12 sm:py-16 text-center">
                 <div className="text-gray-400 text-lg sm:text-xl mb-2">
