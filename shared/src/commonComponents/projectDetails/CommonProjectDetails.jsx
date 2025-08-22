@@ -32,15 +32,12 @@ export default function CommonProjectDetails({ id, isMember }) {
   const [headerdData, setHeaderData] = useState({});
   const [projectDetails, setProjectDetails] = useState({});
 
- 
-
   // function for fecthing tiesheet data
   const getAdminProjectsDetails = useCallback(async (id) => {
     try {
       setIsLoading(true);
       const response = await fetchAdminProjectDetails(id, isMember);
 
-    
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setHeaderData(response?.data?.data?.headerData);
         setProjectDetails(response?.data?.data?.timesheetData);
@@ -90,7 +87,7 @@ export default function CommonProjectDetails({ id, isMember }) {
         setIsLoading(true);
         const response = await fetchAdminProjectsNotes(id, (page = 1));
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
-        
+          console.log('responseresponseresponse', response);
           setNotesData(response.data?.data?.projectNoteList);
           setTotalRecords(response.data?.data?.totalCounts);
           setNotesProjectDetails(response?.data?.data?.projectDetails);
@@ -208,6 +205,7 @@ export default function CommonProjectDetails({ id, isMember }) {
                   teamMembers={projectDetails?.teamMembers}
                   refreshDashboard={getAdminProjectsDetails}
                   memberId={id}
+                  notShowAction={true}
                 />
               ) : (
                 <p className="text-center text-gray-500 text-sm py-6">

@@ -391,11 +391,7 @@ export default function ClientCard({
                         />
                       ),
                       onClick: () => {
-<<<<<<< HEAD
-                   
-=======
                         console.log('projectId', projectId);
->>>>>>> fe4a80d (working on feedback)
                         router.push(`/projects/add-projects?id=${projectId}`);
                       },
                     },
