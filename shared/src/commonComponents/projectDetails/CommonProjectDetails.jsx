@@ -159,7 +159,7 @@ export default function CommonProjectDetails({ id }) {
     async (id, page) => {
       try {
         setIsLoading(true);
-        const response = await fetchAdminProjectsNotes(id, page);
+        const response = await fetchAdminProjectsNotes(id, page = 1);
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
           setNotesData(response.data?.data?.projectNoteList);
           setTotalRecords(response.data?.data?.totalCounts);
