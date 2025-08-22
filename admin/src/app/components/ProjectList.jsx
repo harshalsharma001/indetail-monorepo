@@ -71,6 +71,10 @@ export default function ProjectList({
     setOffset(selected);
   };
 
+  const handleProjectClickForDetails = (id) => {
+    router.push(`/project-details/${id}`);
+  };
+
   return (
     <LayoutComponent>
       <div className="mx-auto w-full">
@@ -146,20 +150,26 @@ export default function ProjectList({
             <div className="h-6" />
             {/* Project Cards */}
             <div className="space-y-4 mt-[8px]">
-              {projectList.map((project) => (
+              {projectList?.map((project) => (
                 <div
-                  key={project.projectId}
+                  key={project?.projectId}
                   className={`${cardBgClass} rounded-lg pr-4 pb-4 pt-4 pl-0 cursor-pointer`}
-                  onClick={() => handleProjectClick(project.projectId)}
+                  onClick={() => handleProjectClick(project?.projectId)}
                 >
-                  <h3 className="text-[24px] ml-4 font-helvetica font-normal text-black mb-3 uppercase">
-                    {project.clientName}
+                  <h3 className="text-[24px] font-helvetica font-normal text-black ml-4 mb-3 uppercase ">
+                    {project?.clientName}
                   </h3>
                   <div
                     className={`${infoBarClass} px-4 py-2 flex flex-wrap gap-4 items-center`}
                   >
-                    <span className="text-[14px] font-figtree font-bold uppercase">
-                      {project.projectTitle}
+                    <span
+                      onClick={(e) => {
+                        e.stopPropagation(); // prevent parent click from firing
+                        handleProjectClickForDetails(project?.projectId);
+                      }}
+                      className="text-[14px] font-figtree font-bold uppercase"
+                    >
+                      {project?.projectTitle}
                     </span>
 
                     <div className="flex gap-3 font-semibold">

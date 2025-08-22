@@ -123,12 +123,12 @@ export default function CommonProjectDetails({ id, isMember }) {
         <div className="mx-auto w-full">
           <div className="flex w-full px-3 sm:px-8 ">
             <div className="mt-3 w-full  flex justify-between items-center">
-              {projectDetails?.projectTitle ? (
+              {projectDetails?.projectNumber ? (
                 <div
                   className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
                   style={{ fontWeight: 400 }}
                 >
-                  {projectDetails?.projectTitle}
+                  Project #{projectDetails?.projectNumber}
                 </div>
               ) : (
                 ''
@@ -225,6 +225,7 @@ export default function CommonProjectDetails({ id, isMember }) {
                 projectId={id}
                 onRefresh={() => getProjectNotes(id)}
                 projectDetails={notesProjectDetails}
+                isMember={isMember}
               />
             )}
           </div>
