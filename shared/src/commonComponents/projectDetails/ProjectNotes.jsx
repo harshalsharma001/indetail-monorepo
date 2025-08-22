@@ -7,38 +7,31 @@ import {
 } from '@in-detail/shared';
 
 import { useContext, useState } from 'react';
-import { IoEllipsisHorizontal, IoAttach } from 'react-icons/io5';
 import NoteEntry from './NoteEntry';
 import { formatNoteDate } from '../../commonFunction/CommonFunction';
 import { adminSaveNotes } from '../../services/APIClient';
 import { stripHtmlTags } from '../../utils/ValidationSchema';
 
-const ProjectNotesPage = ({ notesData, onRefresh }) => {
+const ProjectNotesPage = ({ notesData, projectDetails, onRefresh }) => {
   const [showEditor, setShowEditor] = useState(false);
   const [editingNote, setEditingNote] = useState(null);
-
   const { setIsLoading } = useContext(UserContext);
 
+  // function for handle save notes
   const handleSaveNote = async (noteText, files = []) => {
     const projectId = notesData?.[0]?.projectId || '';
     const formData = new FormData();
     formData.append('projectId', projectId);
     formData.append('text', noteText);
-
-    // add files from editor
     files.forEach((file) => {
       formData.append('files', file);
     });
-
-    // Edit case only → send noteId
     if (editingNote?._id) {
       formData.append('noteId', editingNote._id);
     }
-
     try {
       setIsLoading(true);
       let response;
-
       response = await adminSaveNotes(formData);
       if (response?.code === STATUS_CODES.SUCCESS) {
         Toster(
@@ -56,38 +49,6 @@ const ProjectNotesPage = ({ notesData, onRefresh }) => {
     setEditingNote(null);
   };
 
-  const noteEntries = [
-    {
-      content:
-        'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functionsInstall Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functionInstall Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-      author: 'John Smith',
-      date: 'Friday 26 May at 15:33',
-      backgroundColor: '#E7E7E7',
-      attachments: [
-        { name: 'Growth Calendar@1x.png', size: '2.1 MB', showDownload: true },
-      ],
-    },
-    {
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. \n\nIt was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-      author: 'John Smith',
-      date: 'Friday 26 May at 15:33',
-      backgroundColor: '#E7E7E7',
-      attachments: [
-        { name: 'Growth Calendar@1x.png', size: '2.1 MB', showDownload: true },
-        { name: 'Growth Calendar@1x.png', size: '2.1 MB', showDownload: true },
-      ],
-    },
-    {
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-      author: 'John Smith',
-      date: 'Friday 26 May at 15:33',
-      backgroundColor: '#FFF',
-      attachments: [],
-    },
-  ];
-
   return (
     <>
       {notesData?.length > 0 ? (
@@ -97,30 +58,40 @@ const ProjectNotesPage = ({ notesData, onRefresh }) => {
           </h2>
 
           <div className="pb-6 sm:pb-8">
-            {/* Project Header - Responsive */}
             <div className="bg-[#2489B3] px-3 sm:px-4 py-3 sm:py-2 flex items-center justify-between min-h-[48px]">
               <div className="flex-1 min-w-0 pr-3">
                 <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-white text-[12px] sm:text-[14px] font-Figtree">
-                  <span className="font-semibold">BIG WEBSITE UPDATE</span>
-                  <span className="hidden sm:inline">|</span>
-                  <span className="block sm:inline">
-                    PR00023 | CE452637 | IN452637 | PO452637
+                  <span className="font-semibold">
+                    {projectDetails?.projectTitle}
                   </span>
+                  {projectDetails.projectNumber && (
+                    <span className="text-[11px] font-semibold bg-[#269CCD] rounded-[3px] px-[13px] py-[2px]">
+                      PR{projectDetails.projectNumber}
+                    </span>
+                  )}
+
+                  {projectDetails.estimate && (
+                    <span className="text-[11px] font-semibold bg-[#F39200] rounded-[3px] px-[13px] py-[2px]">
+                      CE{projectDetails.estimate}
+                    </span>
+                  )}
+
+                  {projectDetails.invoice && (
+                    <span className="text-[11px] font-semibold bg-[#8DA411] rounded-[3px] px-[13px] py-[2px]">
+                      IN{projectDetails.invoice}
+                    </span>
+                  )}
                 </div>
               </div>
-              <button className="flex-shrink-0 p-1 hover:bg-white/10 rounded transition-colors">
-                <IoEllipsisHorizontal className="text-white text-[20px] sm:text-[24px]" />
-              </button>
             </div>
             <div className="bg-[#F7F7F7] rounded-md p-3 sm:p-4 md:p-4">
-              {/* Notes List - Responsive */}
               <div className="space-y-4 sm:space-y-6 mb-4 sm:mb-6">
                 {notesData?.map((note, index) => (
                   <div key={note._id}>
                     <NoteEntry
                       noteId={note._id}
                       content={stripHtmlTags(note.text)}
-                      author={note.author}
+                      author={note.addedBy}
                       date={formatNoteDate(note.addedAt)}
                       backgroundColor={note.backgroundColor}
                       attachments={note.files?.map((file) => ({
@@ -168,7 +139,6 @@ const ProjectNotesPage = ({ notesData, onRefresh }) => {
                 </div>
               )}
 
-              {/* Action Buttons - Responsive */}
               {!showEditor && !editingNote && (
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 sm:gap-4">
                   <button

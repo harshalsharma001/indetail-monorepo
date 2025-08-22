@@ -2,51 +2,13 @@
 
 import { usePathname, useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
-import { HiOutlineDotsHorizontal } from 'react-icons/hi';
-import { BsLink } from 'react-icons/bs';
-import CommonLayout from '../../layout/CommonLayout';
-import MonthDropdown from '../MonthDropdown';
-import MatrixCard from '../MatrixCard';
-import ProgressBar from '../ProgressBar';
-import ProjectTabs from './ProjectTabs';
 
-function CommonBrief({projectDetails}) {
-  const router = useRouter();
-  const [selectedMonth, setSelectedMonth] = useState('December 2025');
-  const [selectedMonthIndex, setSelectedMonthIndex] = useState(11);
-  const tabs = ['TIMESHEET', 'BRIEF'];
-
+function CommonBrief({ projectDetails }) {
   const [activeTab, setActiveTab] = useState('TIMESHEET');
 
-
-  const matrixMetrics = [
-    {
-      title: 'TARGET HOURS',
-      value: 0,
-      themeColor: 'orange',
-    },
-    {
-      title: 'LOGGED HOURS',
-      value: 0,
-      themeColor: 'blueShade',
-    },
-    {
-      title: 'BILLABLE HOURS',
-      value: 0,
-      themeColor: 'blueShade',
-    },
-    {
-      title: 'UNDER/OVER',
-      value: 0,
-      themeColor: 'blueShade',
-    },
-  ];
-  const handleMonthSelect = (month, index) => {
-    setSelectedMonth(month);
-    setSelectedMonthIndex(index);
-  };
-
   const pathname = usePathname();
+
+  console.log('admin projectDetails bried', projectDetails);
 
   useEffect(() => {
     if (pathname === '/single-project') {
@@ -99,19 +61,26 @@ function CommonBrief({projectDetails}) {
                 <div className="bg-[#2489B3]  px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between text-white text-sm font-medium mb-2">
                   <span className="text-white text-sm">
                     <span className="font-bold text-[16px] text-[#ffffff]">
-                      WEBSITE REVAMP
-                    </span>
-                    <span className="ml-[15px] w-[60.25px] h-[13px] font-semibold text-[white] bg-[#269CCD] rounded-[3px] p-[5px] text-[11px]">
-                      PR00032
+                      {projectDetails?.projectTitle}
                     </span>
 
-                    <span className="ml-[15px] w-[60.25px] h-[13px] font-semibold text-[white] text-[11px] bg-[#F39200] rounded-[3px] p-[5px]">
-                      CE00032
-                    </span>
+                    {projectDetails.projectNumber && (
+                      <span className="ml-[15px] w-[60.25px] h-[13px] font-semibold text-[white] bg-[#269CCD] rounded-[3px] p-[5px] text-[11px]">
+                        PR{projectDetails.projectNumber}
+                      </span>
+                    )}
 
-                    <span className="ml-[15px] w-[60.25px] h-[13px] font-semibold text-[white] text-[11px] bg-[#8DA411] rounded-[3px] p-[5px]">
-                      IN00032
-                    </span>
+                    {projectDetails.estimate && (
+                      <span className="ml-[15px] w-[60.25px] h-[13px] font-semibold text-[white] text-[11px] bg-[#F39200] rounded-[3px] p-[5px]">
+                        CE{projectDetails.estimate}
+                      </span>
+                    )}
+
+                    {projectDetails.invoice && (
+                      <span className="ml-[15px] w-[60.25px] h-[13px] font-semibold text-[white] text-[11px] bg-[#8DA411] rounded-[3px] p-[5px]">
+                        IN{projectDetails.invoice}
+                      </span>
+                    )}
                   </span>
                   <div className="ml-auto">
                     <MoreIconWhite />
@@ -119,51 +88,21 @@ function CommonBrief({projectDetails}) {
                 </div>
 
                 <div className="text-[14px] text-[#000000] font-normal space-y-3  p-3">
-                  <p>
-                    <strong>Install Wordpress</strong> theme and plugins and
-                    setup server and prepare for content and test. Ensure all
-                    functionsInstall Wordpress theme and plugins and setup
-                    server and prepare for content and test. Ensure all
-                    functionInstall Wordpress theme and plugins and setup server
-                    and prepare for content and test. Ensure all functions in
-                    place.
-                  </p>
-                  <p>
-                    Install Wordpress theme and plugins and setup server and
-                    prepare for content and test. Ensure all functionsInstall
-                    Wordpress theme and plugins and setup server and prepare for
-                    content and test. Ensure all functionInstall Wordpress theme
-                    and plugins and setup server and prepare for content and
-                    test. Ensure all functions in place.
-                  </p>
-                  <p>
-                    Lorem Ipsum is simply dummy text of the printing and
-                    typesetting industry. Lorem Ipsum has been the industry
-                    standard dummy text ever since the 1500 when an unknown
-                    printer took a galley of type and scrambled it to make a
-                    type specimen book Lorem Ipsum is simply dummy text of the
-                    printing and typesetting industry. Lorem Ipsum has been the
-                    industry standard dummy text ever since the 1500s, when an
-                    unknown printer took a galley of type and scrambled it to
-                    make a type specimen book. It has survived not only five
-                    centuries, but also the leap into electronic typesetting,
-                    remaining essentially unchanged. It was popularised in the
-                    1960s with the release of Letraset sheets containing Lorem
-                    Ipsum passages, and more recently with desktop publishing
-                    software like Aldus PageMaker including versions of Lorem
-                    Ipsum.
-                  </p>
+                  <p>{projectDetails?.brief}</p>
                 </div>
               </div>
 
               {/* Info Grid - Responsive */}
+
               <div className="bg-[#F1F1F1] rounded-[6px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 p-3 sm:p-4 text-sm text-gray-700 mt-5">
                 <div>
                   <p className="font-medium text-[#2381A9] text-[13px] sm:text-[13px] mb-1">
                     Client
                   </p>
                   <p className="text-[#000000] text-[15px] sm:text-[15px] font-medium">
-                    Woodrow Wilson
+                    {projectDetails?.clientName
+                      ? projectDetails?.clientName
+                      : 'NA'}
                   </p>
                 </div>
                 <div>
@@ -171,7 +110,9 @@ function CommonBrief({projectDetails}) {
                     Start Month
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    June 2025
+                    {projectDetails?.startDate
+                      ? projectDetails?.startDate
+                      : 'NA'}
                   </p>
                 </div>
                 <div>
@@ -182,10 +123,10 @@ function CommonBrief({projectDetails}) {
                     Email
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    CE000123
+                    {projectDetails?.estimate ? projectDetails?.estimate : 'NA'}
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    IN789780
+                    {projectDetails?.invoice ? projectDetails?.invoice : 'NA'}
                   </p>
                 </div>
                 <div>
@@ -207,7 +148,9 @@ function CommonBrief({projectDetails}) {
                     Project Title
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    Big Website Update
+                    {projectDetails?.projectTitle
+                      ? projectDetails?.projectTitle
+                      : 'NA'}
                   </p>
                 </div>
                 <div>
@@ -215,7 +158,9 @@ function CommonBrief({projectDetails}) {
                     Deadline
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    Fri 23 Aug 2025
+                    {projectDetails?.deadlineDate
+                      ? projectDetails?.deadlineDate
+                      : 'NA'}
                   </p>
                 </div>
                 <div>
@@ -223,7 +168,9 @@ function CommonBrief({projectDetails}) {
                     Purchase Order
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    None
+                    {projectDetails?.purchaseOrderNumber
+                      ? projectDetails?.purchaseOrderNumber
+                      : 'NA'}
                   </p>
                 </div>
                 <div>
@@ -231,7 +178,7 @@ function CommonBrief({projectDetails}) {
                     Team can Add Tasks
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    Off
+                    {projectDetails?.addTasks ? 'ON' : 'OFF'}
                   </p>
                 </div>
                 <div>
@@ -239,7 +186,7 @@ function CommonBrief({projectDetails}) {
                     Project Type
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    Single Project
+                    {projectDetails?.projectType}
                   </p>
                 </div>
                 <div>
@@ -247,7 +194,9 @@ function CommonBrief({projectDetails}) {
                     Project Rate
                   </p>
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
-                    850
+                    {projectDetails?.defaultHourlyRate
+                      ? projectDetails?.defaultHourlyRate
+                      : 'NA'}
                   </p>
                 </div>
               </div>
