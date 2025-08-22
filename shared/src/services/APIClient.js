@@ -46,6 +46,7 @@ import {
   CLIENT_PROJECTS_DETAILS,
   ADMIN_PROJECTS_DETAILS,
   MEMBER_PROJECTS_DETAILS,
+  MEMBER_SAVE_LOG_TIME,
 } from './APIEndPoints';
 import {
   deleteMethod,
