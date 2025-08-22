@@ -54,22 +54,18 @@ export default function CommonProjectList() {
       {
         label: 'Log Time',
         icon: <Image src={clockImg} alt="Log Time" width={16} height={16} />,
-        onClick: () => console.log('Log Time clicked'),
       },
       {
         label: 'Edit Task',
         icon: <Image src={hashImg} alt="Edit Task" width={16} height={16} />,
-        onClick: () => console.log('Edit clicked'),
       },
       {
         label: 'Complete',
         icon: <Image src={sunImg} alt="Complete" width={16} height={16} />,
-        onClick: () => console.log('Complete clicked'),
       },
       {
         label: 'Delete Task',
         icon: <Image src={clockImg} alt="Delete Task" width={16} height={16} />,
-        onClick: () => console.log('Delete clicked'),
       },
     ];
 
@@ -234,21 +230,18 @@ export default function CommonProjectList() {
                 icon: (
                   <Image src={clockImg} alt="Log Time" width={16} height={16} />
                 ),
-                onClick: () => console.log('Log Time clicked'),
               },
               {
                 label: 'Edit Task',
                 icon: (
                   <Image src={hashImg} alt="Edit Task" width={16} height={16} />
                 ),
-                onClick: () => console.log('Edit clicked'),
               },
               {
                 label: 'Complete',
                 icon: (
                   <Image src={clockImg} alt="Complete" width={16} height={16} />
                 ),
-                onClick: () => console.log('Complete clicked'),
               },
               {
                 label: 'Delete Task',
@@ -260,7 +253,6 @@ export default function CommonProjectList() {
                     height={16}
                   />
                 ),
-                onClick: () => console.log('Delete clicked'),
               },
             ]}
           />
@@ -287,7 +279,6 @@ export default function CommonProjectList() {
                 icon: (
                   <Image src={sunImg} alt="Closed" width={16} height={16} />
                 ),
-                onClick: () => console.log('Closed'),
               },
             ]}
           />

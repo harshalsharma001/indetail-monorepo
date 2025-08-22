@@ -15,8 +15,9 @@ export default function ClientBoard({ id }) {
   const path = usePathname();
   const [clientCode, setClientCode] = useState('');
 
-  const handleClick = () => {
-    router.push('/projects');
+ 
+  const handleClick = (projectId) => {
+    router.push(`/projects/${projectId}`);
   };
 
   const [projectData, setProjectData] = useState({
@@ -24,6 +25,8 @@ export default function ClientBoard({ id }) {
     active: [],
     inactive: [],
   });
+
+  console.log('projectData', projectData);
 
   const getClientProjects = useCallback(async (clientLinkCode) => {
     try {
@@ -81,12 +84,12 @@ export default function ClientBoard({ id }) {
                 {projectData?.active?.length > 0 ? (
                   projectData?.active?.map((project, i) => (
                     <div
-                      key={i}
-                      onClick={handleClick}
+                      key={project._id}
+                      onClick={() => handleClick(project._id)}
                       className="bg-[#218DB2] text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"
                     >
                       <div className="flex flex-wrap items-center gap-3">
-                        <div className="font-bold text-[16px]">
+                        <div className="font-bold text-[16px] uppercase">
                           {project.projectTitle}
                         </div>
                         <div className="flex gap-2 flex-wrap">
@@ -133,8 +136,8 @@ export default function ClientBoard({ id }) {
                 {projectData?.inactive?.length > 0 ? (
                   projectData?.inactive?.map((project, i) => (
                     <div
-                      key={i}
-                      onClick={handleClick}
+                      key={project._id}
+                      onClick={() => handleClick(project._id)}
                       className="bg-[#218DB2] text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"
                     >
                       <div className="flex gap-2 flex-wrap">
