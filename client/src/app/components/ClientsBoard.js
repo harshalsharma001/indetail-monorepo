@@ -25,7 +25,7 @@ export default function ClientBoard({ id }) {
     inactive: [],
   });
 
-  console.log('projectData', projectData);
+
 
   const getClientProjects = useCallback(async (clientLinkCode) => {
     try {

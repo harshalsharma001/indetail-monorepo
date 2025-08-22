@@ -12,14 +12,43 @@ import { formatNoteDate } from '../../commonFunction/CommonFunction';
 import { adminSaveNotes } from '../../services/APIClient';
 import { stripHtmlTags } from '../../utils/ValidationSchema';
 
-const ProjectNotesPage = ({ notesData, projectDetails, onRefresh }) => {
+const ProjectNotesPage = ({
+  notesData,
+  projectDetails,
+  onRefresh,
+  projectId,
+}) => {
   const [showEditor, setShowEditor] = useState(false);
   const [editingNote, setEditingNote] = useState(null);
   const { setIsLoading } = useContext(UserContext);
 
+  
+
+  const hasHtmlContent = (htmlString) => {
+    if (!htmlString) return false; // null, undefined, empty string
+
+    // Remove HTML tags
+    const text = htmlString?.replace(/<[^>]*>/g, '')?.trim();
+
+    // Check if there is any text left
+    return text?.length > 0;
+  };
+
+ 
+
   // function for handle save notes
   const handleSaveNote = async (noteText, files = []) => {
-    const projectId = notesData?.[0]?.projectId || '';
+  
+
+    const haveText = hasHtmlContent(noteText);
+    if (!haveText) {
+      Toster('Please add note', 'error');
+      return;
+    }
+    // console.log('noteText', noteText);
+    // const projectId = notesData?.[0]?.projectId || '';
+    // console.log('projectIdprojectId', projectId);
+
     const formData = new FormData();
     formData.append('projectId', projectId);
     formData.append('text', noteText);
@@ -39,6 +68,7 @@ const ProjectNotesPage = ({ notesData, projectDetails, onRefresh }) => {
           'success'
         );
         onRefresh();
+        setShowEditor(false);
       }
     } catch (error) {
       console.error('Client save error:', error);
@@ -108,7 +138,10 @@ const ProjectNotesPage = ({ notesData, projectDetails, onRefresh }) => {
                         setEditingNote(note);
                         setShowEditor(true);
                       }}
-                      onRefresh={onRefresh}
+                      onRefresh={()=>{onRefresh()
+                        setShowEditor(false)
+                        setEditingNote(null)
+                      }}
                     />
 
                     {showEditor && editingNote?._id === note._id && (
@@ -139,11 +172,15 @@ const ProjectNotesPage = ({ notesData, projectDetails, onRefresh }) => {
                 </div>
               )}
 
-              {!showEditor && !editingNote && (
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3 sm:gap-4">
+              {/* ✅ Add Note Button when notes exist */}
+              {!showEditor && (
+                <div className="flex justify-end mt-4">
                   <button
-                    className="bg-[#217093] rounded px-4 py-3 sm:py-2 h-[44px] sm:h-[39px] sm:w-[132px] hover:bg-[#1a5a73] transition-colors"
-                    onClick={() => setShowEditor(true)}
+                    className="bg-[#217093] rounded px-4 py-2 h-[39px] w-[132px] hover:bg-[#1a5a73] transition-colors"
+                    onClick={() => {
+                      setEditingNote(null);
+                      setShowEditor(true);
+                    }}
                   >
                     <span className="text-white text-[14px] font-Figtree font-semibold">
                       Add Note
@@ -155,7 +192,35 @@ const ProjectNotesPage = ({ notesData, projectDetails, onRefresh }) => {
           </div>
         </div>
       ) : (
-        <p className="text-center text-gray-500 text-sm py-6">NO NOTES FOUND</p>
+        <div className="text-center py-6">
+          {/* <p className="text-center text-gray-500 text-sm py-6">
+            NO NOTES FOUND
+          </p> */}
+          <div className="flex justify-end mt-4">
+            {!showEditor && (
+              <button
+                className="bg-[#217093] rounded px-4 py-2 h-[39px] w-[132px] hover:bg-[#1a5a73] transition-colors"
+                onClick={() => setShowEditor(true)}
+              >
+                <span className="text-white text-[14px] font-Figtree font-semibold">
+                  Add Note
+                </span>
+              </button>
+            )}
+          </div>
+
+          {/* Editor also works when no notes */}
+          {showEditor && (
+            <div className="mt-4 mb-5">
+              <CommonTextEditor
+                onSave={handleSaveNote}
+                onCancel={() => {
+                  setShowEditor(false);
+                }}
+              />
+            </div>
+          )}
+        </div>
       )}
     </>
   );

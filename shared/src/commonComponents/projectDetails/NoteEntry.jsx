@@ -172,9 +172,11 @@ const NoteEntry = ({
         />
       </div>
 
-      <div className="text-black text-[13px] sm:text-sm font-Figtree leading-5 sm:leading-6 mb-3 sm:mb-4 pr-8 sm:pr-10 break-words">
-        <span>{content}</span>
-      </div>
+      {content && (
+        <div className="text-black text-[13px] sm:text-sm font-Figtree leading-5 sm:leading-6 mb-3 sm:mb-4 pr-8 sm:pr-10 break-words">
+          <span>{content}</span>
+        </div>
+      )}
 
       {/* Author + Date */}
       <div className="text-[#2381A9] text-[12px] sm:text-[13px] font-Figtree font-semibold leading-5 mb-3 sm:mb-2 break-words">
@@ -191,7 +193,7 @@ const NoteEntry = ({
           {attachments.map((attachment, index) => (
             <div
               key={index}
-              className="w-full min-h-[32px] sm:h-8 bg-[#E0F2F9] rounded flex items-center justify-between px-2 sm:px-3 py-1 sm:py-0"
+              className="w-full pt-[3px] pb-[3px] bg-[#E0F2F9] rounded flex items-center justify-between px-2 sm:px-3 py-1 sm:py-0"
             >
               {/* File name */}
               <span className="text-black text-[11px] sm:text-xs font-Figtree font-semibold break-all">

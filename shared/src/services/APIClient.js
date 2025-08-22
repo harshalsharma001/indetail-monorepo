@@ -45,6 +45,7 @@ import {
   ADMIN_DELETE_PROJECT_NOTE_FILES,
   CLIENT_PROJECTS_DETAILS,
   ADMIN_PROJECTS_DETAILS,
+  MEMBER_PROJECTS_DETAILS,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -419,16 +420,15 @@ export const fetchMemberDashboardList = async (params) => {
   }
 };
 
-
-export const fetchAdminProjectDetails = async (id) => {
+export const fetchAdminProjectDetails = async (id, isMember) => {
   try {
-    const response = await getMethod(`${ADMIN_PROJECTS_DETAILS}/${id}/timesheet`);
+    const url = isMember
+      ? `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
+      : `${ADMIN_PROJECTS_DETAILS}/${id}/timesheet`;
+    const response = await getMethod(url);
     return response;
   } catch (error) {}
 };
-
-
-
 
 export const fetchAdminProjectsNotes = async (id, page) => {
   try {
@@ -476,7 +476,6 @@ export const fetchClientProjectDetails = async (id) => {
   } catch (error) {}
 };
 
-
 // export const fetchProjectMemberDetails = async (id) => {
 //   try {
 //     const response = await getMethod(
@@ -512,6 +511,15 @@ export const memberFetchTask = async (id) => {
 export const memberDeleteTask = async (id) => {
   try {
     const response = await deleteMethod(`${MEMBER_DELETE_TASK}/${id}`);
+    return response;
+  } catch (error) {}
+};
+
+export const fetchMemberProjectDetails = async (id) => {
+  try {
+    const response = await getMethod(
+      `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
+    );
     return response;
   } catch (error) {}
 };
