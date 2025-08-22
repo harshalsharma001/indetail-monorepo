@@ -3,6 +3,13 @@ export const sanitizeHtmlTags = () => ({
     !/<(\/)?[a-z][\s\S]*>/i.test(value) || 'HTML tags are not allowed.',
 });
 
+// utils/stringHelpers.js
+export const stripHtmlTags = (html = "") => {
+  if (!html) return "";
+  return html.replace(/<[^>]+>/g, "").trim();
+};
+
+
 export const cleanInputSpaces = (e) => {
   let value = e.target.value;
 

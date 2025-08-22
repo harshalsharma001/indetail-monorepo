@@ -1,4 +1,3 @@
-import { PROJECT_TYPES } from '../utils/Constant';
 import {
   ADD_UPDATE_COLOR,
   ADD_UPDATE_HOURLY_RATE,
@@ -41,6 +40,12 @@ import {
   ADMIN_PROJECT_NOTES,
   MEMBER_FETCH_TASK,
   MEMBER_DELETE_TASK,
+  ADMIN_SAVE_PROJECT_NOTES,
+  ADMIN_DELETE_PROJECT_NOTE,
+  ADMIN_DELETE_PROJECT_NOTE_FILES,
+  CLIENT_PROJECTS_DETAILS,
+  ADMIN_PROJECTS_DETAILS,
+  MEMBER_PROJECTS_DETAILS,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -300,12 +305,14 @@ export const deleteMember = async (id) => {
     return response;
   } catch (error) {}
 };
+
 export const fetchMemberDetails = async (id) => {
   try {
     const response = await getMethod(`${FETCH_MEMBER_DETAILS}/${id}`);
     return response;
   } catch (error) {}
 };
+
 export const updateMemberDetails = async (id, data) => {
   try {
     const response = await putMethod(`${UPDATE_MEMBER_DETAILS}/${id}`, data);
@@ -366,6 +373,7 @@ export const fetchClientProjects = async (clientLinkCode) => {
     return null;
   }
 };
+
 export const addNewTask = async (data, isMember) => {
   const sendUrl = isMember ? MEMBER_ADD_NEW_TASK : ADMIN_ADD_NEW_TASK;
   try {
@@ -412,14 +420,60 @@ export const fetchMemberDashboardList = async (params) => {
   }
 };
 
-export const fetchAdminProjectsNotes = async (id) => {
+export const fetchAdminProjectDetails = async (id, isMember) => {
   try {
-    const response = await getMethod(`${ADMIN_PROJECT_NOTES}/${id}/notes`);
+    const url = isMember
+      ? `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
+      : `${ADMIN_PROJECTS_DETAILS}/${id}/timesheet`;
+    const response = await getMethod(url);
+    return response;
+  } catch (error) {}
+};
+
+export const fetchAdminProjectsNotes = async (id, page) => {
+  try {
+    const response = await getMethod(
+      `${ADMIN_PROJECT_NOTES}/${id}/notes?page=${page}`
+    );
     return response;
   } catch (error) {
-    console.error('Error fetching project details:', error);
+    console.error('Error fetching project notes:', error);
     return null;
   }
+};
+
+export const adminSaveNotes = async (data) => {
+  try {
+    const response = await postMethod(ADMIN_SAVE_PROJECT_NOTES, data);
+    return response;
+  } catch (error) {}
+};
+
+export const deleteProjectNote = async (id) => {
+  try {
+    const response = await deleteMethod(`${ADMIN_DELETE_PROJECT_NOTE}/${id}`);
+    return response;
+  } catch (error) {
+    return [];
+  }
+};
+
+export const deleteProjectNoteFile = async (noteId, fileId) => {
+  try {
+    const response = await deleteMethod(
+      `${ADMIN_DELETE_PROJECT_NOTE_FILES}/${noteId}/file/${fileId}`
+    );
+    return response;
+  } catch (error) {
+    return [];
+  }
+};
+
+export const fetchClientProjectDetails = async (id) => {
+  try {
+    const response = await getMethod(`${CLIENT_PROJECTS_DETAILS}/${id}`);
+    return response;
+  } catch (error) {}
 };
 
 // export const fetchProjectMemberDetails = async (id) => {
@@ -457,6 +511,15 @@ export const memberFetchTask = async (id) => {
 export const memberDeleteTask = async (id) => {
   try {
     const response = await deleteMethod(`${MEMBER_DELETE_TASK}/${id}`);
+    return response;
+  } catch (error) {}
+};
+
+export const fetchMemberProjectDetails = async (id) => {
+  try {
+    const response = await getMethod(
+      `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
+    );
     return response;
   } catch (error) {}
 };

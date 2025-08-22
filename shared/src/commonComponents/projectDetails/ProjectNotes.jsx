@@ -1,218 +1,223 @@
 'use client';
 import {
-  CommonLayout,
   CommonTextEditor,
-  MatrixCard,
-  MonthDropdown,
-  ProgressBar,
-  ProjectTabs,
+  STATUS_CODES,
+  Toster,
+  UserContext,
 } from '@in-detail/shared';
 
-import { useCallback, useEffect, useState } from 'react';
-import { IoEllipsisHorizontal, IoAttach } from 'react-icons/io5';
-import FileAttachment from './FileAttachment';
+import { useContext, useState } from 'react';
 import NoteEntry from './NoteEntry';
-import { fetchAdminProjectsNotes } from '../../services/APIClient';
+import { formatNoteDate } from '../../commonFunction/CommonFunction';
+import { adminSaveNotes } from '../../services/APIClient';
+import { stripHtmlTags } from '../../utils/ValidationSchema';
 
-const ProjectNotesPage = ({ id, activeTab }) => {
-  const [selectedMonth, setSelectedMonth] = useState('December 2025');
-  const [selectedMonthIndex, setSelectedMonthIndex] = useState(11);
-  const [attachedFiles, setAttachedFiles] = useState([
-    { name: 'Growth Calendar@1x.png', size: '2.1 MB', showClose: true },
-    { name: 'Growth Calendar@1x.png', size: '2.1 MB', showClose: true },
-    { name: 'Growth Calendar@1x.png', size: '2.1 MB', showClose: true },
-  ]);
+const ProjectNotesPage = ({
+  notesData,
+  projectDetails,
+  onRefresh,
+  projectId,
+  isMember,
+}) => {
   const [showEditor, setShowEditor] = useState(false);
+  const [editingNote, setEditingNote] = useState(null);
+  const { setIsLoading } = useContext(UserContext);
 
-  const handleSaveNote = (text) => {
-    console.log('New Note:', text);
-    // You can push this into `noteEntries` state instead of console
+  const hasHtmlContent = (htmlString) => {
+    if (!htmlString) return false; // null, undefined, empty string
+
+    // Remove HTML tags
+    const text = htmlString?.replace(/<[^>]*>/g, '')?.trim();
+
+    // Check if there is any text left
+    return text?.length > 0;
+  };
+
+  // function for handle save notes
+  const handleSaveNote = async (noteText, files = []) => {
+    const haveText = hasHtmlContent(noteText);
+    if (!haveText) {
+      Toster('Please add note', 'error');
+      return;
+    }
+    // console.log('noteText', noteText);
+    // const projectId = notesData?.[0]?.projectId || '';
+    // console.log('projectIdprojectId', projectId);
+
+    const formData = new FormData();
+    formData.append('projectId', projectId);
+    formData.append('text', noteText);
+    files.forEach((file) => {
+      formData.append('files', file);
+    });
+    if (editingNote?._id) {
+      formData.append('noteId', editingNote._id);
+    }
+    try {
+      setIsLoading(true);
+      let response;
+      response = await adminSaveNotes(formData);
+      if (response?.code === STATUS_CODES.SUCCESS) {
+        Toster(
+          editingNote ? 'Note updated successfully' : 'Note saved successfully',
+          'success'
+        );
+        onRefresh();
+        setShowEditor(false);
+      }
+    } catch (error) {
+      console.error('Client save error:', error);
+    } finally {
+      setIsLoading(false);
+    }
     setShowEditor(false);
+    setEditingNote(null);
   };
-
-  const handleMonthSelect = (month, index) => {
-    setSelectedMonth(month);
-    setSelectedMonthIndex(index);
-    console.log(`Selected month: ${month}, Index: ${index}`);
-  };
-
-  const noteEntries = [
-    {
-      content:
-        'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functionsInstall Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functionInstall Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-      author: 'John Smith',
-      date: 'Friday 26 May at 15:33',
-      backgroundColor: '#E7E7E7',
-      attachments: [
-        { name: 'Growth Calendar@1x.png', size: '2.1 MB', showDownload: true },
-      ],
-    },
-    {
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. \n\nIt was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-      author: 'John Smith',
-      date: 'Friday 26 May at 15:33',
-      backgroundColor: '#E7E7E7',
-      attachments: [
-        { name: 'Growth Calendar@1x.png', size: '2.1 MB', showDownload: true },
-        { name: 'Growth Calendar@1x.png', size: '2.1 MB', showDownload: true },
-      ],
-    },
-    {
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-      author: 'John Smith',
-      date: 'Friday 26 May at 15:33',
-      backgroundColor: '#FFF',
-      attachments: [],
-    },
-  ];
-
-  // File attachment handlers
-  const handleFileSelect = (event) => {
-    const files = Array.from(event.target.files);
-    const newFiles = files.map((file) => ({
-      name: file.name,
-      size: `${(file.size / (1024 * 1024)).toFixed(1)} MB`,
-      showClose: true,
-    }));
-    setAttachedFiles((prev) => [...prev, ...newFiles]);
-    // Reset input value to allow selecting same file again
-    event.target.value = '';
-  };
-
-  const handleAttachClick = () => {
-    document.getElementById('file-input').click();
-  };
-
-  const handleRemoveFile = (index) => {
-    setAttachedFiles((prev) => prev.filter((_, i) => i !== index));
-  };
-
-  const matrixMetrics = [
-    {
-      title: 'TARGET HOURS',
-      value: 0,
-      themeColor: 'orange',
-    },
-    {
-      title: 'LOGGED HOURS',
-      value: 0,
-      themeColor: 'blueShade',
-    },
-    {
-      title: 'BILLABLE HOURS',
-      value: 0,
-      themeColor: 'blueShade',
-    },
-    {
-      title: 'UNDER/OVER',
-      value: 0,
-      themeColor: 'blueShade',
-    },
-  ];
-
-
-  
 
   return (
     <>
-      <div className="w-full max-w-[1400px] mx-auto">
-   
-      
+      {notesData?.length > 0 ? (
+        <div className="w-full max-w-[1400px] mx-auto">
+          <h2 className="text-lg sm:text-xl md:text-2xl lg:text-[24px] text-black mb-3 sm:mb-4 font-helvetica font-normal">
+            Notes
+          </h2>
 
-        <h2 className="text-lg sm:text-xl md:text-2xl lg:text-[24px] text-black mb-3 sm:mb-4 font-helvetica font-normal">
-          Notes
-        </h2>
-
-        {/* Notes Section - Responsive */}
-        <div className="pb-6 sm:pb-8">
-          <div className="bg-[#F7F7F7] rounded-md p-3 sm:p-4 md:p-6">
-            {/* Project Header - Responsive */}
-            <div className="bg-[#2489B3] rounded px-3 sm:px-4 py-3 sm:py-2 mb-4 sm:mb-6 flex items-center justify-between min-h-[48px]">
+          <div className="pb-6 sm:pb-8">
+            <div className="bg-[#2489B3] px-3 sm:px-4 py-3 sm:py-2 flex items-center justify-between min-h-[48px]">
               <div className="flex-1 min-w-0 pr-3">
                 <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-white text-[12px] sm:text-[14px] font-Figtree">
-                  <span className="font-semibold">BIG WEBSITE UPDATE</span>
-                  <span className="hidden sm:inline">|</span>
-                  <span className="block sm:inline">
-                    PR00023 | CE452637 | IN452637 | PO452637
+                  <span className="font-semibold">
+                    {projectDetails?.projectTitle}
                   </span>
+                  {projectDetails.projectNumber && (
+                    <span className="text-[11px] font-semibold bg-[#269CCD] rounded-[3px] px-[13px] py-[2px]">
+                      PR{projectDetails.projectNumber}
+                    </span>
+                  )}
+
+                  {projectDetails.estimate && (
+                    <span className="text-[11px] font-semibold bg-[#F39200] rounded-[3px] px-[13px] py-[2px]">
+                      CE{projectDetails.estimate}
+                    </span>
+                  )}
+
+                  {projectDetails.invoice && (
+                    <span className="text-[11px] font-semibold bg-[#8DA411] rounded-[3px] px-[13px] py-[2px]">
+                      IN{projectDetails.invoice}
+                    </span>
+                  )}
                 </div>
               </div>
-              <button className="flex-shrink-0 p-1 hover:bg-white/10 rounded transition-colors">
-                <IoEllipsisHorizontal className="text-white text-[20px] sm:text-[24px]" />
-              </button>
             </div>
+            <div className="bg-[#F7F7F7] rounded-md p-3 sm:p-4 md:p-4">
+              <div className="space-y-4 sm:space-y-6 mb-4 sm:mb-6">
+                {notesData?.map((note, index) => (
+                  <div key={note._id}>
+                    <NoteEntry
+                      noteId={note._id}
+                      content={stripHtmlTags(note.text)}
+                      author={note.addedBy}
+                      date={formatNoteDate(note.addedAt)}
+                      backgroundColor={note.backgroundColor}
+                      attachments={note.files?.map((file) => ({
+                        _id: file._id,
+                        name: file.name,
+                        size: file.size
+                          ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
+                          : '',
+                        url: file.url || '',
+                        showDownload: true,
+                        showClose: true,
+                      }))}
+                      onEdit={() => {
+                        setEditingNote(note);
+                        setShowEditor(true);
+                      }}
+                      onRefresh={() => {
+                        onRefresh();
+                        setShowEditor(false);
+                        setEditingNote(null);
+                      }}
+                    />
 
-            {/* Notes List - Responsive */}
-            <div className="space-y-4 sm:space-y-6 mb-4 sm:mb-6">
-              {noteEntries.map((note, index) => (
-                <NoteEntry
-                  key={index}
-                  content={note.content}
-                  author={note.author}
-                  date={note.date}
-                  backgroundColor={note.backgroundColor}
-                  attachments={note.attachments}
-                />
-              ))}
-            </div>
-
-            {/* Attached Files - Responsive */}
-            <div className="space-y-2 mb-4 sm:mb-6">
-              {attachedFiles.map((file, index) => (
-                <FileAttachment
-                  key={index}
-                  name={file.name}
-                  size={file.size}
-                  showClose={file.showClose}
-                  onRemove={() => handleRemoveFile(index)}
-                />
-              ))}
-            </div>
-
-            {showEditor && (
-              <div className="mt-4 mb-5">
-                <CommonTextEditor
-                  onSave={handleSaveNote}
-                  onCancel={() => setShowEditor(false)}
-                />
+                    {showEditor && editingNote?._id === note._id && (
+                      <div className="mt-3 mb-5">
+                        <CommonTextEditor
+                          onSave={handleSaveNote}
+                          onCancel={() => {
+                            setShowEditor(false);
+                            setEditingNote(null);
+                          }}
+                          initialText={editingNote?.text || ''}
+                          initialFiles={editingNote?.files || []}
+                        />
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
-            )}
+              {/* Add Note Editor (only for add case) */}
+              {showEditor && !editingNote && (
+                <div className="mt-4 mb-5">
+                  <CommonTextEditor
+                    onSave={handleSaveNote}
+                    onCancel={() => {
+                      setShowEditor(false);
+                    }}
+                  />
+                </div>
+              )}
 
-            {/* Action Buttons - Responsive */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
-              {/* Hidden file input */}
-              <input
-                id="file-input"
-                type="file"
-                multiple
-                accept="*/*"
-                onChange={handleFileSelect}
-                className="hidden"
-              />
+              {/* ✅ Add Note Button when notes exist */}
+              {!isMember && !showEditor && (
+                <div className="flex justify-end mt-4">
+                  <button
+                    className="bg-[#217093] rounded px-4 py-2 h-[39px] w-[132px] hover:bg-[#1a5a73] transition-colors"
+                    onClick={() => {
+                      setEditingNote(null);
+                      setShowEditor(true);
+                    }}
+                  >
+                    <span className="text-white text-[14px] font-Figtree font-semibold">
+                      Add Note
+                    </span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="text-center py-6">
+          {/* <p className="text-center text-gray-500 text-sm py-6">
+            NO NOTES FOUND
+          </p> */}
+          <div className="flex justify-end mt-4">
+            {!isMember && !showEditor && (
               <button
-                onClick={handleAttachClick}
-                className="bg-[#E0F2F9] rounded px-4 py-3 sm:py-2 flex items-center justify-center gap-2 h-[44px] sm:h-[39px] sm:w-[150px] hover:bg-[#D0E8F5] transition-colors"
-              >
-                <IoAttach className="text-black text-[16px]" />
-                <span className="text-black text-[14px] font-Figtree font-semibold">
-                  Attach Files
-                </span>
-              </button>
-
-              <button
-                className="bg-[#217093] rounded px-4 py-3 sm:py-2 h-[44px] sm:h-[39px] sm:w-[132px] hover:bg-[#1a5a73] transition-colors"
+                className="bg-[#217093] rounded px-4 py-2 h-[39px] w-[132px] hover:bg-[#1a5a73] transition-colors"
                 onClick={() => setShowEditor(true)}
               >
                 <span className="text-white text-[14px] font-Figtree font-semibold">
                   Add Note
                 </span>
               </button>
-            </div>
+            )}
           </div>
+
+          {/* Editor also works when no notes */}
+          {showEditor && (
+            <div className="mt-4 mb-5">
+              <CommonTextEditor
+                onSave={handleSaveNote}
+                onCancel={() => {
+                  setShowEditor(false);
+                }}
+              />
+            </div>
+          )}
         </div>
-      </div>
+      )}
     </>
   );
 };

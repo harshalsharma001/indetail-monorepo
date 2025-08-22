@@ -28,7 +28,6 @@ export default function CommonSidebar({ setIsOpen, isOpen }) {
   const userType = useSelector((state) => state.user.userDetail?.type);
   const isAdmin = userType === PROJECT_TYPES.ADMIN;
   const isTeamMember = userType === PROJECT_TYPES.TEAM_MEMBER;
-  
 
   return (
     <aside
@@ -123,7 +122,8 @@ export default function CommonSidebar({ setIsOpen, isOpen }) {
               setIsOpen={setIsOpen}
             />
             <NavLink
-              href="/projects"
+              // href="/projects"
+              href=""
               matchPath="/projects"
               icon={<MdDashboard />}
               label="Projects"

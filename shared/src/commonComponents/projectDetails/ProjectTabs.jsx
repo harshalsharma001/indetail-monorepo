@@ -4,8 +4,11 @@ import { useState } from 'react';
 import { images } from '../../utils/Images';
 import Image from 'next/image';
 
-const ProjectTabs = ({ activeTab, setActiveTab }) => {
+const ProjectTabs = ({ activeTab, setActiveTab ,isMember }) => {
   const tabs = ['TIMESHEET', 'BRIEF', 'NOTES'];
+
+
+
 
   return (
     <div>
@@ -15,7 +18,7 @@ const ProjectTabs = ({ activeTab, setActiveTab }) => {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-2 py-2 text-[12px] font-Figtree transition-colors border-b-2 ${
+              className={`px-2 py-2 text-[12px] font-Figtree transition-colors  ${
                 activeTab === tab
                   ? 'font-bold border-dashboard-blue-primary text-[var(--color-black)]'
                   : 'font-normal border-transparent text-[var(--color-black)] hover:text-dashboard-blue-primary'

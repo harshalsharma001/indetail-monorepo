@@ -5,3 +5,10 @@
 body {
   font-family: "Figtree", "Helvetica Neue", sans-serif;
 }
+
+.ql-editor {
+  min-height: 180px;  
+  padding: 16px 20px;  
+  font-size: 14px;  
+  line-height: 1.6; 
+}

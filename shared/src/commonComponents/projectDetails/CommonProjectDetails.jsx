@@ -6,6 +6,7 @@ import {
   CommonLayout,
   images,
   MatrixCard,
+  Pagination,
   ProgressBar,
   ProjectNotesPage,
   ProjectTabs,
@@ -13,138 +14,108 @@ import {
   UserContext,
 } from '@in-detail/shared';
 import Image from 'next/image';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useCallback, useContext, useEffect, useState } from 'react';
 import {
+  fetchAdminProjectDetails,
   fetchAdminProjectsNotes,
-  fetchProjectMemberDetails,
 } from '../../services/APIClient';
 
-export default function CommonProjectDetails({ id }) {
-  const router = useRouter();
+export default function CommonProjectDetails({ id, isMember }) {
   const { setIsLoading } = useContext(UserContext);
-  const tabs = ['TIMESHEET', 'BRIEF', 'NOTES'];
   const [activeTab, setActiveTab] = useState('TIMESHEET');
   const [notesData, setNotesData] = useState([]);
+  const [notesProjectDetails, setNotesProjectDetails] = useState([]);
+  const [limit] = useState(50);
+  const [offset, setOffset] = useState(0);
+  const [totalRecords, setTotalRecords] = useState(0);
+  const [headerdData, setHeaderData] = useState({});
+  const [projectDetails, setProjectDetails] = useState({});
 
-  const clients = [
-    {
-      clientName: 'Another Client',
-      ce: 'CE452637',
-      in: 'IN452637',
-      po: 'PO452637',
-      project: 'MARKETING CAMPAIGN',
-      tasks: [
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-          status: 'in-progress',
-          logged: '21:30',
-          billable: '20:00',
-          variance: '0',
-          invoice: 'CE000323',
-          bg: 'white',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content.',
-          status: 'completed',
-          logged: '2:30',
-          billable: '10:00',
-          variance: '+7:30',
-          invoice: 'Wsapp',
-          bg: 'white',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content.',
-          status: 'completed',
-          logged: '2:00',
-          billable: '7:00',
-          variance: '+5:00',
-          invoice: 'Kyle Deeley',
-          bg: 'white',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place. Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place. Install Wordpress theme and plugins and setup server and prepare for content and test. Ensure all functions in place',
-          status: 'closed',
-          logged: '0',
-          billable: '4:00',
-          variance: '0',
-          invoice: 'CE000323',
-          bg: 'white',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content.',
-          status: 'completed',
-          logged: '2:00',
-          billable: '7:00',
-          variance: '+5:00',
-          invoice: 'Kyle Deeley',
-          bg: 'white',
-          tm: 'ID',
-        },
-        {
-          task: 'Install Wordpress theme and plugins and setup server and prepare for content.',
-          status: 'completed',
-          logged: '2:00',
-          billable: '7:00',
-          variance: '+5:00',
-          invoice: 'Kyle Deeley',
-          bg: 'white',
-          tm: 'ID',
-        },
-      ],
-    },
-  ];
-
-  const matrixMetrics = [
-    {
-      title: 'TARGET HOURS',
-      value: 0,
-      themeColor: 'orange',
-    },
-    {
-      title: 'LOGGED HOURS',
-      value: 0,
-      themeColor: 'blueShade',
-    },
-    {
-      title: 'BILLABLE HOURS',
-      value: 0,
-      themeColor: 'blueShade',
-    },
-    {
-      title: 'UNDER/OVER',
-      value: 0,
-      themeColor: 'blueShade',
-    },
-  ];
-
-  // fetch project notes api
-  const getProjectNotes = useCallback(async (id) => {
+  // function for fecthing tiesheet data
+  const getAdminProjectsDetails = useCallback(async (id) => {
     try {
       setIsLoading(true);
-      const response = await fetchAdminProjectsNotes(id);
-
-      console.log('response', response);
+      const response = await fetchAdminProjectDetails(id, isMember);
 
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
-        setNotesData(response.data?.data?.projectNotesList || []);
+        setHeaderData(response?.data?.data?.headerData);
+        setProjectDetails(response?.data?.data?.timesheetData);
+      } else {
+        response.code && toast.error(STATUS_MSG[response.code]);
       }
     } catch (error) {
-      console.error('Error fetching project details:', error);
+      console.error('Error fetching client:', error);
     } finally {
       setIsLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    if (activeTab === 'NOTES' && id) {
-      getProjectNotes(id);
+    if (activeTab === 'TIMESHEET' && id) {
+      getAdminProjectsDetails(id);
     }
-  }, [activeTab, id, getProjectNotes]);
+  }, [id, getAdminProjectsDetails]);
+
+  const matrixMetrics = [
+    {
+      title: 'TARGET HOURS',
+      value: headerdData?.totalTargetHours ?? 0,
+      themeColor: 'orange',
+    },
+    {
+      title: 'LOGGED HOURS',
+      value: headerdData?.totalLoggedHours ?? 0,
+      themeColor: 'blueShade',
+    },
+    {
+      title: 'BILLABLE HOURS',
+      value: headerdData?.totalMemberBillableHours ?? 0,
+      themeColor: 'blueShade',
+    },
+    {
+      title: 'UNDER/OVER',
+      value: headerdData?.underOver ?? 0,
+      themeColor: 'blueShade',
+    },
+  ];
+
+  // function for get project notes
+  const getProjectNotes = useCallback(
+    async (id, page) => {
+      try {
+        setIsLoading(true);
+        const response = await fetchAdminProjectsNotes(id, (page = 1));
+        if (response?.data?.code === STATUS_CODES.SUCCESS) {
+          console.log('responseresponseresponse', response);
+          setNotesData(response.data?.data?.projectNoteList);
+          setTotalRecords(response.data?.data?.totalCounts);
+          setNotesProjectDetails(response?.data?.data?.projectDetails);
+        }
+      } catch (error) {
+        console.error('Error fetching project notes:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [setIsLoading]
+  );
+
+  //   useEffect(() => {
+  //   if (activeTab === 'NOTES' && id) {
+  //     getProjectNotes(id, offset);
+  //   }
+  // }, [activeTab, id, offset, getProjectNotes ,isMember]);
+
+  useEffect(() => {
+    if (!isMember && activeTab === 'NOTES' && id) {
+      getProjectNotes(id, offset);
+    }
+  }, [activeTab, id, offset, getProjectNotes, isMember]);
+
+  const handlePageChange = ({ selected }) => {
+    setOffset(selected);
+  };
 
   return (
     <div>
@@ -152,12 +123,16 @@ export default function CommonProjectDetails({ id }) {
         <div className="mx-auto w-full">
           <div className="flex w-full px-3 sm:px-8 ">
             <div className="mt-3 w-full  flex justify-between items-center">
-              <div
-                className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
-                style={{ fontWeight: 400 }}
-              >
-                Car wash club
-              </div>
+              {projectDetails?.projectNumber ? (
+                <div
+                  className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
+                  style={{ fontWeight: 400 }}
+                >
+                  Project #{projectDetails?.projectNumber}
+                </div>
+              ) : (
+                ''
+              )}
 
               {/* <div
                 className="flex flex-col relative"
@@ -198,36 +173,70 @@ export default function CommonProjectDetails({ id }) {
 
           <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
             <ProgressBar
-              totalTargetHours={0}
-              billableHoursPercentage={0}
-              loggedHoursPercentage={0}
-              // title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
-              //   dashboarHeaderdData?.tasksCount || 0
-              // } Tasks`}
-              title={'Car wash'}
+              totalTargetHours={headerdData?.totalTargetHours}
+              billableHoursPercentage={headerdData?.billableHoursPercentage}
+              loggedHoursPercentage={headerdData?.loggedHoursPercentage}
+              title={`${projectDetails?.projectType} -  ${
+                projectDetails?.isActive ? 'Active' : 'Inactive'
+              }`}
             />
           </div>
 
           {/* <ProjectTabs projectId={id} /> */}
 
-          <ProjectTabs activeTab={activeTab} setActiveTab={setActiveTab} />
+          <ProjectTabs
+            activeTab={activeTab}
+            setActiveTab={setActiveTab}
+            isMember={isMember}
+          />
 
           {activeTab === 'TIMESHEET' && (
             <div className="px-3 sm:px-6 md:px-8">
-              {clients.map((client, index) => (
+              {projectDetails?.tasks?.length > 0 ? (
                 <ClientCard
-                  key={index}
-                  clientName={client.clientName}
-                  project={client.project}
-                  tasks={client.tasks}
+                  clientName={projectDetails?.clientName}
+                  project={projectDetails?.projectTitle}
+                  tasks={projectDetails?.tasks}
+                  projectNumber={projectDetails?.projectNumber}
+                  estimate={projectDetails?.estimate}
+                  invoice={projectDetails?.invoice}
+                  approvalTypeId={projectDetails?.approvalTypeId}
+                  projectId={projectDetails?.projectId}
+                  teamMembers={projectDetails?.teamMembers}
+                  refreshDashboard={getAdminProjectsDetails}
+                  memberId={id}
+                  notShowAction={true}
                 />
-              ))}
+              ) : (
+                <p className="text-center text-gray-500 text-sm py-6">
+                  NO PROJECT FOUND
+                </p>
+              )}
             </div>
           )}
 
           <div className="px-3 sm:px-6 md:px-8 mt-6">
-            {activeTab === 'BRIEF' && <CommonBrief id={id} />}
-            {activeTab === 'NOTES' && <ProjectNotesPage id={id} />}
+            {activeTab === 'BRIEF' && (
+              <CommonBrief projectDetails={projectDetails} />
+            )}
+            {activeTab === 'NOTES' && (
+              <ProjectNotesPage
+                notesData={notesData}
+                projectId={id}
+                onRefresh={() => getProjectNotes(id)}
+                projectDetails={notesProjectDetails}
+                isMember={isMember}
+              />
+            )}
+          </div>
+
+          <div className="flex w-full px-3 sm:px-8 ">
+            <Pagination
+              totalRecords={totalRecords}
+              limit={limit}
+              offset={offset}
+              onPageChange={handlePageChange}
+            />
           </div>
         </div>
       </CommonLayout>

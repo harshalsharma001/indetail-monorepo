@@ -1,39 +1,184 @@
 'use client';
-import { IoEllipsisHorizontal, IoDownload, IoClose } from 'react-icons/io5';
+
+import { useContext, useEffect, useRef, useState } from 'react';
+import { IoClose } from 'react-icons/io5';
+import { PiDownloadSimpleBold } from 'react-icons/pi';
+import DeleteConfirmationModal from '../DeleteConfirmationModal';
+import { STATUS_CODES } from '../../utils/statusCode';
+import {
+  deleteProjectNote,
+  deleteProjectNoteFile,
+} from '../../services/APIClient';
+import { UserContext } from '../../Context/UserContext';
+import Toster from '../../utils/Toaster';
+import ContextualPopup from '../contextualPopup';
+import { images } from '../../utils/Images';
+import Image from 'next/image';
 
 const NoteEntry = ({
+  noteId,
   content,
   author,
   date,
   attachments = [],
-  hasMenuButton = true,
   backgroundColor = '#E7E7E7',
   onRemoveAttachment,
+  onEdit,
+  onRefresh,
 }) => {
+  const { setIsLoading } = useContext(UserContext);
+
+  const [deleteModal, setDeleteModal] = useState({
+    isOpen: false,
+    targetId: null,
+    fileId: null,
+    type: 'note',
+  });
+
+  // Open delete modal for attachment
+  const handleDeleteAttachment = (fileId) => {
+    setDeleteModal({
+      isOpen: true,
+      targetId: noteId,
+      fileId,
+      type: 'file',
+    });
+  };
+
+  const handleCloseModal = () => {
+    setDeleteModal({
+      isOpen: false,
+      targetId: null,
+    });
+  };
+
+  // handle file download
+  const handleDownload = (attachment) => {
+    if (attachment.url) {
+      const link = document.createElement('a');
+      link.href = attachment.url;
+      link.download = attachment.name;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } else {
+      console.warn('No file URL found for:', attachment.name);
+    }
+  };
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  // Close when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  // Confirm delete
+  const handleConfirmDelete = async () => {
+    try {
+      setIsLoading(true);
+
+      if (deleteModal.type === 'note') {
+        const response = await deleteProjectNote(deleteModal.targetId);
+        if (response?.code === STATUS_CODES.SUCCESS) {
+          Toster('Project Note deleted successfully.', 'success');
+          onRefresh();
+        }
+      } else if (deleteModal.type === 'file') {
+        const response = await deleteProjectNoteFile(
+          deleteModal.targetId,
+          deleteModal.fileId
+        );
+        if (response?.code === STATUS_CODES.SUCCESS) {
+          Toster('Attachment deleted successfully.', 'success');
+          onRefresh();
+        }
+      }
+    } catch (error) {
+    } finally {
+      setIsLoading(false);
+      setDeleteModal({
+        isOpen: false,
+        targetId: null,
+        fileId: null,
+        type: 'note',
+      });
+    }
+  };
+
   return (
     <div
-      className="w-full rounded-md p-3 sm:p-4 relative"
+      className="w-full rounded-md p-3 sm:p-4 relative "
+      ref={menuRef}
       style={{ backgroundColor }}
     >
-      {hasMenuButton && (
-        <button className="absolute top-2 sm:top-3 right-2 sm:right-3 p-1 hover:bg-black/10 rounded transition-colors">
-          <IoEllipsisHorizontal
-            className={`text-[20px] sm:text-[24px] ${
-              backgroundColor === '#FFF' ? 'text-white' : 'text-black'
-            }`}
-          />
-        </button>
-      )}
-
-      <div className="text-black text-[13px] sm:text-sm font-Figtree leading-5 sm:leading-6 mb-3 sm:mb-4 pr-8 sm:pr-10 break-words">
-        {content.split('\n').map((paragraph, index) => (
-          <span key={index}>
-            {paragraph}
-            {index < content.split('\n').length - 1 && <br />}
-          </span>
-        ))}
+      <div className="absolute top-2 sm:top-3 right-2 sm:right-3">
+        <ContextualPopup
+          triggerIcon={
+            <Image
+              src={images.iconMenuBlack}
+              alt="menu icon black"
+              width={24}
+              height={24}
+              className="ml-1"
+            />
+          }
+          options={[
+            {
+              label: 'Edit Note',
+              icon: (
+                <Image
+                  src={images.iconAddTask}
+                  alt="edit icon"
+                  width={14}
+                  height={14}
+                />
+              ),
+              onClick: () =>
+                onEdit?.({
+                  id: noteId,
+                  content,
+                  attachments,
+                }),
+            },
+            {
+              label: 'Delete Note',
+              icon: (
+                <Image
+                  src={images.iconDelete}
+                  alt="delete icon"
+                  width={14}
+                  height={14}
+                />
+              ),
+              onClick: () =>
+                setDeleteModal({
+                  isOpen: true,
+                  targetId: noteId,
+                  type: 'note',
+                  fileId: null,
+                }),
+            },
+          ]}
+        />
       </div>
 
+      {content && (
+        <div className="text-black text-[13px] sm:text-sm font-Figtree leading-5 sm:leading-6 mb-3 sm:mb-4 pr-8 sm:pr-10 break-words">
+          <span>{content}</span>
+        </div>
+      )}
+
+      {/* Author + Date */}
       <div className="text-[#2381A9] text-[12px] sm:text-[13px] font-Figtree font-semibold leading-5 mb-3 sm:mb-2 break-words">
         <span className="block sm:inline">{author}</span>
         <span className="hidden sm:inline"> | </span>
@@ -42,40 +187,50 @@ const NoteEntry = ({
         </span>
       </div>
 
+      {/* Attachments */}
       {attachments.length > 0 && (
         <div className="space-y-2">
           {attachments.map((attachment, index) => (
             <div
               key={index}
-              className="w-full min-h-[32px] sm:h-8 bg-[#E0F2F9] rounded flex items-center px-2 sm:px-3 py-1 sm:py-0 relative"
+              className="w-full pt-[3px] pb-[3px] bg-[#E0F2F9] rounded flex items-center justify-between px-2 sm:px-3 py-1 sm:py-0"
             >
-              <span className="text-black text-[11px] sm:text-xs font-Figtree font-semibold pr-8 break-all">
-                {attachment.name} ({attachment.size})
+              {/* File name */}
+              <span className="text-black text-[11px] sm:text-xs font-Figtree font-semibold break-all">
+                {attachment.name} {attachment.size && `(${attachment.size})`}
               </span>
-              {attachment.showDownload && (
+
+              <div className="flex items-center gap-2">
                 <button
-                  onClick={() => {
-                    console.log('Download file:', attachment.name);
-                  }}
-                  className="absolute right-2 hover:bg-gray-200 rounded p-1 transition-colors flex-shrink-0"
+                  onClick={() => handleDownload(attachment)}
+                  className="hover:bg-gray-200 rounded p-1 transition-colors"
                 >
-                  <IoDownload className="text-black text-[14px] sm:text-[15px]" />
+                  <PiDownloadSimpleBold className="text-black text-[20px]" />
                 </button>
-              )}
-              {attachment.showClose && (
+
                 <button
-                  onClick={() =>
-                    onRemoveAttachment && onRemoveAttachment(index)
-                  }
-                  className="absolute right-2 hover:bg-gray-200 rounded p-1 transition-colors flex-shrink-0"
+                  onClick={() => onRemoveAttachment?.(index)}
+                  className="hover:bg-gray-200 rounded p-1 transition-colors"
                 >
-                  <IoClose className="text-black text-[12px] sm:text-[10px]" />
+                  <IoClose
+                    className="text-black text-[20px]"
+                    onClick={() => handleDeleteAttachment(attachment._id)}
+                  />
                 </button>
-              )}
+              </div>
             </div>
           ))}
         </div>
       )}
+
+      <DeleteConfirmationModal
+        isOpen={deleteModal.isOpen}
+        onClose={handleCloseModal}
+        onConfirm={handleConfirmDelete}
+        headingName={
+          deleteModal.type === 'note' ? 'Project Note' : 'Attachment'
+        }
+      />
     </div>
   );
 };
