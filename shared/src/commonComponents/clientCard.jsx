@@ -391,7 +391,11 @@ export default function ClientCard({
                         />
                       ),
                       onClick: () => {
+<<<<<<< HEAD
                    
+=======
+                        console.log('projectId', projectId);
+>>>>>>> fe4a80d (working on feedback)
                         router.push(`/projects/add-projects?id=${projectId}`);
                       },
                     },
@@ -498,7 +502,7 @@ export default function ClientCard({
                       {task.variance ?? 'NA'}
                     </td>
                     <td className="text-center px-4 py-2 text-[12px] font-bold">
-                      {task?.tm?.slice(0, 2) ?? 'NA'}
+                      {task?.tm?.slice(0, 2) ?? ''}
                     </td>
                     {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
                       {task.invoice ?? 'NA'}
