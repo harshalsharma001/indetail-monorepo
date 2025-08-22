@@ -158,6 +158,7 @@ export default function ProjectList({
                 >
                   <h3 className="text-[24px] font-helvetica font-normal text-black ml-4 mb-3 uppercase ">
                     {project?.clientName}
+
                   </h3>
                   <div
                     className={`${infoBarClass} px-4 py-2 flex flex-wrap gap-4 items-center`}

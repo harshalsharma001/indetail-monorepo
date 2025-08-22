@@ -169,10 +169,10 @@ export default function AddClient() {
                 Clients{' '}
               </div>
               <div>
-                <p className=" mt-3 font-medium text-[12px] text-black  ">
-                  {' '}
-                  ADD OR EDIT CLIENT BELOW
-                </p>
+               
+              <div className=" mt-3 font-Medium text-[12px] text-black font-Figtree ">
+                      {' '}
+                ADD OR EDIT CLIENT BELOW
               </div>
             </div>
           </div>
@@ -411,8 +411,9 @@ export default function AddClient() {
           </form>
         </div>
 
-        <div />
+        
         <div className="h-5" />
+      </div>
       </div>
     </CommonLayout>
   );
