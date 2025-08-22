@@ -511,10 +511,10 @@ export default function ClientCard({
                         : task.approval}
                     </td>
                   </tr>
-                  {task?.timeLogs?.map((log) => {
+                  {task?.timeLogs?.map((log ,index) => {
                     return (
                       <tr
-                        key={log?._id}
+                        key={log?._id || `${task?._id || 'task'}-log-${index}`} 
                         className="bg-[#f6f2bb] text-black transition-all duration-200 border-b border-gray-300"
                       >
                         <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">

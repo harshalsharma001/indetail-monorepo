@@ -35,7 +35,6 @@ const NoteEntry = ({
     type: 'note',
   });
 
-
   // Open delete modal for attachment
   const handleDeleteAttachment = (fileId) => {
     setDeleteModal({

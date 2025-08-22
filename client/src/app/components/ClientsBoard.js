@@ -15,7 +15,6 @@ export default function ClientBoard({ id }) {
   const path = usePathname();
   const [clientCode, setClientCode] = useState('');
 
- 
   const handleClick = (projectId) => {
     router.push(`/projects/${projectId}`);
   };
@@ -90,7 +89,7 @@ export default function ClientBoard({ id }) {
                     >
                       <div className="flex flex-wrap items-center gap-3">
                         <div className="font-bold text-[16px] uppercase">
-                          {project.projectTitle}
+                          {project.projectTitle ? project.projectTitle : 'NA'}
                         </div>
                         <div className="flex gap-2 flex-wrap">
                           {project.projectNumber && (
@@ -140,24 +139,27 @@ export default function ClientBoard({ id }) {
                       onClick={() => handleClick(project._id)}
                       className="bg-[#218DB2] text-white px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"
                     >
-                      <div className="flex gap-2 flex-wrap">
-                        {project.projectNumber && (
-                          <span className="text-[11px] font-semibold bg-[#269CCD] rounded-[3px] px-[13px] py-[2px]">
-                            PR{project.projectNumber}
-                          </span>
-                        )}
-
-                        {project.estimate && (
-                          <span className="text-[11px] font-semibold bg-[#F39200] rounded-[3px] px-[13px] py-[2px]">
-                            CE{project.estimate}
-                          </span>
-                        )}
-
-                        {project.invoice && (
-                          <span className="text-[11px] font-semibold bg-[#8DA411] rounded-[3px] px-[13px] py-[2px]">
-                            IN{project.invoice}
-                          </span>
-                        )}
+                      <div className="flex flex-wrap items-center gap-3">
+                        <div className="font-bold text-[16px] uppercase">
+                          {project.projectTitle ? project.projectTitle : 'NA'}
+                        </div>
+                        <div className="flex gap-2 flex-wrap">
+                          {project.projectNumber && (
+                            <span className="text-[11px] font-semibold bg-[#269CCD] rounded-[3px] px-[13px] py-[2px]">
+                              PR{project.projectNumber}
+                            </span>
+                          )}
+                          {project.estimate && (
+                            <span className="text-[11px] font-semibold bg-[#F39200] rounded-[3px] px-[13px] py-[2px]">
+                              CE{project.estimate}
+                            </span>
+                          )}
+                          {project.invoice && (
+                            <span className="text-[11px] font-semibold bg-[#8DA411] rounded-[3px] px-[13px] py-[2px]">
+                              IN{project.invoice}
+                            </span>
+                          )}
+                        </div>
                       </div>
 
                       <div className="flex justify-end">

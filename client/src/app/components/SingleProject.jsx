@@ -12,6 +12,7 @@ import { MdMoreHoriz } from 'react-icons/md';
 import { images } from '../../../../shared/src/utils/Images';
 import {
   ClientCard,
+  CommonBrief,
   ContextualPopup,
   MatrixCard,
   MonthDropdown,
@@ -267,7 +268,9 @@ export default function SingleProject({ id }) {
                       headerdData?.billableHoursPercentage
                     }
                     loggedHoursPercentage={headerdData?.loggedHoursPercentage}
-                    title={projectDetails?.projectType}
+                    title={`${projectDetails?.projectType} -  ${
+                      projectDetails?.isActive ? 'Active' : 'Inactive'
+                    }`}
                   />
                 </div>
 
@@ -295,7 +298,7 @@ export default function SingleProject({ id }) {
                       ))}
                     </div>
                     {/* Legend (Centered) */}
-                    {activeTab === 'TIMESHEET' && (
+                    {/* {activeTab === 'TIMESHEET' && (
                       <div className="flex-1 flex justify-center items-center flex-wrap gap-x-4 gap-y-2">
                         <span className="text-black text-xs font-normal">
                           All Tasks
@@ -315,7 +318,7 @@ export default function SingleProject({ id }) {
                           </div>
                         ))}
                       </div>
-                    )}
+                    )} */}
                   </div>
                 </div>
 
@@ -424,69 +427,9 @@ export default function SingleProject({ id }) {
                 ) : (
                   <>
                     <div>
-                      <h2 className="text-[20px] sm:text-[24px] font-normal text-[#000000] mt-4 ml-1 mb-2">
-                        Brief
-                      </h2>
-                      {/* Brief Section */}
-                      <div className="bg-[#f7f7f7] ">
-                        {/* Project Header */}
-                        <div className="bg-[#2489b3] px-3 py-2 text-white text-sm flex flex-wrap items-center gap-2 sm:flex-nowrap sm:h-[42px] sm:gap-4 sm:text-sm">
-                          <span className="font-bold text-[14px] sm:text-[16px]">
-                            WEBSITE REVAMP
-                          </span>
-
-                          <span className="bg-[#269CCD] text-[10px] sm:text-[11px] font-semibold rounded-[3px] px-[10px] py-[2px]">
-                            PR00032
-                          </span>
-                          <span className="bg-[#F39200] text-[10px] sm:text-[11px] font-semibold rounded-[3px] px-[10px] py-[2px]">
-                            CE00032
-                          </span>
-                          <span className="bg-[#8DA411] text-[10px] sm:text-[11px] font-semibold rounded-[3px] px-[10px] py-[2px]">
-                            IN00032
-                          </span>
-
-                        </div>
-
-                        <div className="text-[14px] text-[#000000] font-normal space-y-3  p-3">
-                          <p className="text-[14px] font-normal text-[#000000]">
-                            <strong>Install Wordpress</strong> theme and plugins
-                            and setup server and prepare for content and test.
-                            Ensure all functionsInstall Wordpress theme and
-                            plugins and setup server and prepare for content and
-                            test. Ensure all functionInstall Wordpress theme and
-                            plugins and setup server and prepare for content and
-                            test. Ensure all functions in place.
-                          </p>
-                          <p>
-                            Install Wordpress theme and plugins and setup server
-                            and prepare for content and test. Ensure all
-                            functionsInstall Wordpress theme and plugins and
-                            setup server and prepare for content and test.
-                            Ensure all functionInstall Wordpress theme and
-                            plugins and setup server and prepare for content and
-                            test. Ensure all functions in place.
-                          </p>
-                          <p>
-                            Lorem Ipsum is simply dummy text of the printing and
-                            typesetting industry. Lorem Ipsum has been the
-                            industry standard dummy text ever since the 1500
-                            when an unknown printer took a galley of type and
-                            scrambled it to make a type specimen book Lorem
-                            Ipsum is simply dummy text of the printing and
-                            typesetting industry. Lorem Ipsum has been the
-                            industry standard dummy text ever since the 1500s,
-                            when an unknown printer took a galley of type and
-                            scrambled it to make a type specimen book. It has
-                            survived not only five centuries, but also the leap
-                            into electronic typesetting, remaining essentially
-                            unchanged. It was popularised in the 1960s with the
-                            release of Letraset sheets containing Lorem Ipsum
-                            passages, and more recently with desktop publishing
-                            software like Aldus PageMaker including versions of
-                            Lorem Ipsum.
-                          </p>
-                        </div>
-                      </div>
+                      {activeTab === 'BRIEF' && (
+                        <CommonBrief projectDetails={projectDetails} />
+                      )}
                     </div>
                   </>
                 )}

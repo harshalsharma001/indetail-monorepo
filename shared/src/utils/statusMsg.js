@@ -48,6 +48,7 @@ export const STATUS_MSG = {
   149: 'Member already added to client',
   150: 'Hourly rate already exists',
   151: 'Invalid hourly rate ID',
+  152: "Project not completed",
   153: 'Hourly rate is in use',
   154: 'Invalid approval type ID',
   155: 'Approval type is in use',
@@ -68,4 +69,5 @@ export const STATUS_MSG = {
   172: `Member can't delete the task`,
   173: `Member can't update the task`,
   174: `Member can't delete the log`,
+
 };

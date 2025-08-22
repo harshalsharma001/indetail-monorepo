@@ -30,7 +30,7 @@ const MatrixCard = ({ metrics = [], className = "" }) => {
               {metric.title}
             </p>
             <p className="text-white text-[24px] sm:text-[28px] md:text-[32px] lg:text-[36px] xl:text-[38px] font-Figtree font-medium leading-none">
-              {metric.value}
+              {metric.value.toFixed(2)}
             </p>
           </div>
         );
