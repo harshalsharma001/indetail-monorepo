@@ -85,7 +85,7 @@ export default function CommonProjectDetails({ id, isMember }) {
     async (id, page) => {
       try {
         setIsLoading(true);
-        const response = await fetchAdminProjectsNotes(id, (page = 1));
+        const response = await fetchAdminProjectsNotes(id, (page = 1) ,isMember);
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
           console.log('responseresponseresponse', response);
           setNotesData(response.data?.data?.projectNoteList);
@@ -108,7 +108,7 @@ export default function CommonProjectDetails({ id, isMember }) {
   // }, [activeTab, id, offset, getProjectNotes ,isMember]);
 
   useEffect(() => {
-    if (!isMember && activeTab === 'NOTES' && id) {
+    if (activeTab === 'NOTES' && id) {
       getProjectNotes(id, offset);
     }
   }, [activeTab, id, offset, getProjectNotes, isMember]);

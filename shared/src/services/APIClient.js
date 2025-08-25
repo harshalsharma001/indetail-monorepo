@@ -47,6 +47,7 @@ import {
   ADMIN_PROJECTS_DETAILS,
   MEMBER_PROJECTS_DETAILS,
   MEMBER_SAVE_LOG_TIME,
+  MEMBER_PROJECTS_NOTES,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -431,11 +432,16 @@ export const fetchAdminProjectDetails = async (id, isMember) => {
   } catch (error) {}
 };
 
-export const fetchAdminProjectsNotes = async (id, page) => {
+export const fetchAdminProjectsNotes = async (id, page ,isMember) => {
   try {
-    const response = await getMethod(
-      `${ADMIN_PROJECT_NOTES}/${id}/notes?page=${page}`
-    );
+    // const response = await getMethod(
+    //   `${ADMIN_PROJECT_NOTES}/${id}/notes?page=${page}`
+    // );
+
+    const url = isMember
+      ? `${MEMBER_PROJECTS_NOTES}/${id}/notes?page=${page}`
+      : `${ADMIN_PROJECT_NOTES}/${id}/notes?page=${page}`;
+    const response = await getMethod(url);
     return response;
   } catch (error) {
     console.error('Error fetching project notes:', error);

@@ -62,12 +62,9 @@ export const MEMBER_DELETE_TASK = `${MEMBER_BASE}/task`;
 export const MEMBER_UPDATE_TASK = `${MEMBER_BASE}/task`;
 export const MEMBER_ADD_NEW_TASK = `${MEMBER_BASE}/task`;
 
+export const MEMBER_PROJECTS_NOTES = `${MEMBER_BASE}/project`;
 
 export const MEMBER_PROJECTS_DETAILS = `${MEMBER_BASE}/project`;
-
-
-
-
 
 // export const ADMIN_MEMBER_PROJECT_LIST = `${ADMIN_BASE}/project`;
 
