@@ -17,6 +17,9 @@ import {
   getClientLinkCode,
 } from '../../services/APIClient';
 import { useSelector } from 'react-redux';
+import { MdAccessTime } from 'react-icons/md';
+import { MdOutlineEditOff } from 'react-icons/md';
+import { HiOutlineDotsHorizontal } from 'react-icons/hi';
 
 export default function AdminClient() {
   const { setIsLoading } = useContext(UserContext);
@@ -35,6 +38,21 @@ export default function AdminClient() {
   const userType = useSelector((state) => state.user.userDetail?.type);
   const isAdmin = userType === PROJECT_TYPES.ADMIN;
   const isTeamMember = userType === PROJECT_TYPES.TEAM_MEMBER;
+
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async (item) => {
+    try {
+      const link = `https://yourdomain.com/client/${item.clientId}`; // build or fetch link here
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+
+      // reset after 2s
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy link:', err);
+    }
+  };
 
   const handleOpenDeleteModal = (memberName, clientId) => {
     setDeleteModal({
@@ -263,14 +281,43 @@ export default function AdminClient() {
 
                   {isAdmin && (
                     <div className="flex items-center justify-center cursor-pointer">
-                      <Image
+                      {/* <Image
                         src={images.iconLink}
                         alt="Link"
                         width={18}
                         height={8}
                         className="ml-1.5"
                         onClick={() => fetchClientLinkCode(item.clientId)}
+                      /> */}
+
+                      <ContextualPopup
+                        triggerIcon={
+                          <Image
+                            src={images.iconLink}
+                            alt="Link"
+                            width={18}
+                            height={8}
+                            className="ml-1.5 cursor-pointer hover:opacity-80 transition-opacity"
+                            // onClick={() => fetchClientLinkCode(item.clientId)}
+                          />
+                        }
+                        options={[
+                          {
+                            label: 'Copy Link',
+                            icon: (
+                              <MdAccessTime className="w-[14px] h-[14px]" />
+                            ),
+                             onClick: handleCopy,
+                          },
+                          {
+                            label: 'Regenerate Link',
+                            icon: (
+                              <MdOutlineEditOff className="w-[14px] h-[14px]" />
+                            ),
+                          },
+                        ]}
                       />
+
                       <ContextualPopup
                         triggerIcon={
                           <Image

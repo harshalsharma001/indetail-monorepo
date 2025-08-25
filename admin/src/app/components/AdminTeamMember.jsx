@@ -4,7 +4,6 @@ import {
   CommonLayout,
   images,
   MatrixCard,
-  MonthDropdown,
   ProgressBar,
   STATUS_CODES,
   UserContext,

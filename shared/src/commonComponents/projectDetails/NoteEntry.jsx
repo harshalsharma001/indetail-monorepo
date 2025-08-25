@@ -28,6 +28,7 @@ const NoteEntry = ({
 }) => {
   const { setIsLoading } = useContext(UserContext);
 
+
   const [deleteModal, setDeleteModal] = useState({
     isOpen: false,
     targetId: null,
@@ -52,12 +53,12 @@ const NoteEntry = ({
     });
   };
 
-  // handle file download
   const handleDownload = (attachment) => {
     if (attachment.url) {
       const link = document.createElement('a');
       link.href = attachment.url;
-      link.download = attachment.name;
+      link.setAttribute('download', attachment.name || 'file');
+      link.setAttribute('target', '_blank');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -65,6 +66,7 @@ const NoteEntry = ({
       console.warn('No file URL found for:', attachment.name);
     }
   };
+
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef(null);
 

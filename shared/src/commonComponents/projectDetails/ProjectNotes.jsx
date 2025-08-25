@@ -8,7 +8,10 @@ import {
 
 import { useContext, useState } from 'react';
 import NoteEntry from './NoteEntry';
-import { formatNoteDate } from '../../commonFunction/CommonFunction';
+import {
+  formatNoteDate,
+  hasHtmlContent,
+} from '../../commonFunction/CommonFunction';
 import { adminSaveNotes } from '../../services/APIClient';
 import { stripHtmlTags } from '../../utils/ValidationSchema';
 
@@ -23,16 +26,6 @@ const ProjectNotesPage = ({
   const [editingNote, setEditingNote] = useState(null);
   const { setIsLoading } = useContext(UserContext);
 
-  const hasHtmlContent = (htmlString) => {
-    if (!htmlString) return false; // null, undefined, empty string
-
-    // Remove HTML tags
-    const text = htmlString?.replace(/<[^>]*>/g, '')?.trim();
-
-    // Check if there is any text left
-    return text?.length > 0;
-  };
-
   // function for handle save notes
   const handleSaveNote = async (noteText, files = []) => {
     const haveText = hasHtmlContent(noteText);
@@ -40,9 +33,6 @@ const ProjectNotesPage = ({
       Toster('Please add note', 'error');
       return;
     }
-    // console.log('noteText', noteText);
-    // const projectId = notesData?.[0]?.projectId || '';
-    // console.log('projectIdprojectId', projectId);
 
     const formData = new FormData();
     formData.append('projectId', projectId);
@@ -73,6 +63,8 @@ const ProjectNotesPage = ({
     setShowEditor(false);
     setEditingNote(null);
   };
+
+  console.log('notesData+++', notesData);
 
   return (
     <>
@@ -119,16 +111,18 @@ const ProjectNotesPage = ({
                       author={note.addedBy}
                       date={formatNoteDate(note.addedAt)}
                       backgroundColor={note.backgroundColor}
-                      attachments={note.files?.map((file) => ({
-                        _id: file._id,
-                        name: file.name,
-                        size: file.size
-                          ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
-                          : '',
-                        url: file.url || '',
-                        showDownload: true,
-                        showClose: true,
-                      }))}
+                      attachments={note.files?.map((file) => {
+                        const fullUrl = file.name;
+                        const fileName = fullUrl.split('/').pop() || fullUrl;
+
+                        return {
+                          _id: file._id,
+                          name: fileName,
+                          url: fullUrl,
+                          showDownload: true,
+                          showClose: true,
+                        };
+                      })}
                       onEdit={() => {
                         setEditingNote(note);
                         setShowEditor(true);
@@ -156,7 +150,7 @@ const ProjectNotesPage = ({
                   </div>
                 ))}
               </div>
-              {/* Add Note Editor (only for add case) */}
+
               {showEditor && !editingNote && (
                 <div className="mt-4 mb-5">
                   <CommonTextEditor
@@ -168,7 +162,6 @@ const ProjectNotesPage = ({
                 </div>
               )}
 
-              {/* ✅ Add Note Button when notes exist */}
               {!isMember && !showEditor && (
                 <div className="flex justify-end mt-4">
                   <button
@@ -189,9 +182,6 @@ const ProjectNotesPage = ({
         </div>
       ) : (
         <div className="text-center py-6">
-          {/* <p className="text-center text-gray-500 text-sm py-6">
-            NO NOTES FOUND
-          </p> */}
           <div className="flex justify-end mt-4">
             {!isMember && !showEditor && (
               <button
@@ -205,7 +195,6 @@ const ProjectNotesPage = ({
             )}
           </div>
 
-          {/* Editor also works when no notes */}
           {showEditor && (
             <div className="mt-4 mb-5">
               <CommonTextEditor
