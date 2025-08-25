@@ -128,7 +128,7 @@ const AddLogModal = ({
 
   const generateHoursOptionsForLog = () => {
     const options = [];
-    for (let h = 0; h < 24; h++) {
+    for (let h = 0; h < 40; h++) {
       for (let m of [0, 15, 30, 45]) {
         // skip 00:00
         if (h === 0 && m === 0) continue;
@@ -142,6 +142,12 @@ const AddLogModal = ({
         });
       }
     }
+
+    // Add the explicit last time value of '40:00'
+    options.push({
+      value: '40:00',
+      label: '40:00',
+    });
     return options;
   };
 
@@ -220,8 +226,6 @@ const AddLogModal = ({
   const generateHoursOptionsForBill = () => {
     const options = [];
 
-    // const sumOfTotalTimePresentInEditCase=
-
     const timeUpto = logDefaultData?.billableHours
       ? sumOfTotalTimePresentInEditCase
       : remaining;
@@ -229,10 +233,12 @@ const AddLogModal = ({
     const [rh, rm] = timeUpto?.split(':')?.map(Number);
     const remainingMinutes = rh * 60 + rm;
 
-    for (let h = 0; h < 24; h++) {
+    // calculate max hours needed (round up to next full hour)
+    const maxHours = Math.ceil(remainingMinutes / 60);
+
+    for (let h = 0; h <= maxHours; h++) {
       for (let m of [0, 15, 30, 45]) {
-        // skip 00:00
-        if (h === 0 && m === 0) continue;
+        if (h === 0 && m === 0) continue; // skip 00:00
 
         const currentMinutes = h * 60 + m;
 
@@ -248,6 +254,7 @@ const AddLogModal = ({
         });
       }
     }
+
     return options;
   };
 
