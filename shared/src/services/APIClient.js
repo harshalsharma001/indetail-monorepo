@@ -422,15 +422,31 @@ export const fetchMemberDashboardList = async (params) => {
   }
 };
 
-export const fetchAdminProjectDetails = async (id, isMember) => {
+// export const fetchAdminProjectDetails = async (id, isMember) => {
+//   try {
+//     const url = isMember
+//       ? `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
+//       : `${ADMIN_PROJECTS_DETAILS}/${id}/timesheet`;
+//     const response = await getMethod(url);
+//     return response;
+//   } catch (error) {}
+// };
+
+export const fetchAdminProjectDetails = async (id, isMember, taskStatus) => {
   try {
     const url = isMember
       ? `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
       : `${ADMIN_PROJECTS_DETAILS}/${id}/timesheet`;
-    const response = await getMethod(url);
+
+    const query = taskStatus ? `?taskStatus=${taskStatus}` : '';
+    const response = await getMethod(`${url}${query}`);
+
     return response;
-  } catch (error) {}
+  } catch (error) {
+    console.error("Error fetching project details:", error);
+  }
 };
+
 
 export const fetchAdminProjectsNotes = async (id, page ,isMember) => {
   try {
@@ -522,11 +538,3 @@ export const memberDeleteTask = async (id) => {
   } catch (error) {}
 };
 
-export const fetchMemberProjectDetails = async (id) => {
-  try {
-    const response = await getMethod(
-      `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
-    );
-    return response;
-  } catch (error) {}
-};

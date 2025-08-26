@@ -13,8 +13,7 @@ import {
   STATUS_CODES,
   UserContext,
 } from '@in-detail/shared';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+
 import { useCallback, useContext, useEffect, useState } from 'react';
 import {
   fetchAdminProjectDetails,
@@ -32,24 +31,53 @@ export default function CommonProjectDetails({ id, isMember }) {
   const [headerdData, setHeaderData] = useState({});
   const [projectDetails, setProjectDetails] = useState({});
 
-  // function for fecthing tiesheet data
-  const getAdminProjectsDetails = useCallback(async (id) => {
-    try {
-      setIsLoading(true);
-      const response = await fetchAdminProjectDetails(id, isMember);
+  const [selectedStatus, setSelectedStatus] = useState(null);
 
-      if (response?.data?.code === STATUS_CODES.SUCCESS) {
-        setHeaderData(response?.data?.data?.headerData);
-        setProjectDetails(response?.data?.data?.timesheetData);
-      } else {
-        response.code && toast.error(STATUS_MSG[response.code]);
+  console.log('projectDetailsprojectDetails', projectDetails);
+
+  // function for fecthing tiesheet data
+  // const getAdminProjectsDetails = useCallback(async (id) => {
+  //   try {
+  //     setIsLoading(true);
+  //     const response = await fetchAdminProjectDetails(id, isMember);
+
+  //     if (response?.data?.code === STATUS_CODES.SUCCESS) {
+  //       setHeaderData(response?.data?.data?.headerData);
+  //       setProjectDetails(response?.data?.data?.timesheetData);
+  //     } else {
+  //       response.code && toast.error(STATUS_MSG[response.code]);
+  //     }
+  //   } catch (error) {
+  //     console.error('Error fetching client:', error);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // }, []);
+
+  const getAdminProjectsDetails = useCallback(
+    async (id, taskStatus) => {
+      try {
+        setIsLoading(true);
+        const response = await fetchAdminProjectDetails(
+          id,
+          isMember,
+          taskStatus
+        );
+
+        if (response?.data?.code === STATUS_CODES.SUCCESS) {
+          setHeaderData(response?.data?.data?.headerData);
+          setProjectDetails(response?.data?.data?.timesheetData);
+        } else {
+          response.code && toast.error(STATUS_MSG[response.code]);
+        }
+      } catch (error) {
+        console.error('Error fetching client:', error);
+      } finally {
+        setIsLoading(false);
       }
-    } catch (error) {
-      console.error('Error fetching client:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+    },
+    [isMember]
+  );
 
   useEffect(() => {
     if (activeTab === 'TIMESHEET' && id) {
@@ -85,7 +113,11 @@ export default function CommonProjectDetails({ id, isMember }) {
     async (id, page) => {
       try {
         setIsLoading(true);
-        const response = await fetchAdminProjectsNotes(id, (page = 1) ,isMember);
+        const response = await fetchAdminProjectsNotes(
+          id,
+          (page = 1),
+          isMember
+        );
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
           console.log('responseresponseresponse', response);
           setNotesData(response.data?.data?.projectNoteList);
@@ -100,12 +132,6 @@ export default function CommonProjectDetails({ id, isMember }) {
     },
     [setIsLoading]
   );
-
-  //   useEffect(() => {
-  //   if (activeTab === 'NOTES' && id) {
-  //     getProjectNotes(id, offset);
-  //   }
-  // }, [activeTab, id, offset, getProjectNotes ,isMember]);
 
   useEffect(() => {
     if (activeTab === 'NOTES' && id) {
@@ -178,12 +204,15 @@ export default function CommonProjectDetails({ id, isMember }) {
             />
           </div>
 
-          {/* <ProjectTabs projectId={id} /> */}
-
           <ProjectTabs
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             isMember={isMember}
+            onStatusChange={(status) => {
+              if (activeTab === 'TIMESHEET' && id) {
+                getAdminProjectsDetails(id, status);
+              }
+            }}
           />
 
           {activeTab === 'TIMESHEET' && (
