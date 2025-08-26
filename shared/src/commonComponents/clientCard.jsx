@@ -521,8 +521,12 @@ export default function ClientCard({
                     <td className="text-center px-4 py-2 text-[12px] font-bold">
                       {task.taskBillable ?? 'NA'}
                     </td>
-                    <td className="text-center px-4 py-2 text-[12px] font-bold">
-                      {task.variance ?? 'NA'}
+                    <td
+                      className={`text-center px-4 py-2 text-[12px] font-bold ${returnColor(
+                        task?.variance
+                      )}`}
+                    >
+                      {task?.variance ?? 'NA'}
                     </td>
                     <td className="text-center px-4 py-2 text-[12px] font-bold">
                       {task?.tm ? task?.tm?.slice(0, 2) : ''}

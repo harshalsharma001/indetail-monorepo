@@ -226,7 +226,7 @@ const AddTaskModal = ({
 
   const generateHoursOptions = () => {
     const options = [];
-    for (let h = 0; h < 24; h++) {
+    for (let h = 0; h < 40; h++) {
       for (let m of [0, 15, 30, 45]) {
         // skip 00:00
         if (h === 0 && m === 0) continue;
@@ -240,6 +240,11 @@ const AddTaskModal = ({
         });
       }
     }
+    // Add the explicit last time value of '40:00'
+    options.push({
+      value: '40:00',
+      label: '40:00',
+    });
     return options;
   };
 

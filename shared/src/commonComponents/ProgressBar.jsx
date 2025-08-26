@@ -22,6 +22,17 @@ const ProgressBar = ({
     }
   };
 
+  function convertToDecimal(value) {
+    // Check if value is in 'hh:mm' format (string)
+    if (typeof value === 'string' && value?.includes(':')) {
+      const [hours, minutes] = value?.split(':')?.map(Number); // Split and convert to numbers
+      return hours + minutes / 60; // Convert to decimal hours
+    }
+
+    // If value is an integer or already in decimal form, return it as is
+    return parseFloat(value);
+  }
+
   return (
     <div
       onClick={handleClick}
@@ -52,8 +63,8 @@ const ProgressBar = ({
           </span>
         )}
         <span className="text-left sm:text-right text-[11px] sm:text-[13px]">
-          {billableHoursPercentage?.toFixed(0)} of {totalTargetHours} billable
-          hours completed
+          {convertToDecimal(billableHoursPercentage)?.toFixed(0)} of{' '}
+          {convertToDecimal(totalTargetHours)} billable hours completed
         </span>
       </div>
 
@@ -61,18 +72,21 @@ const ProgressBar = ({
       <div className="w-full bg-white h-3 sm:h-[13px] rounded-md overflow-hidden">
         <div
           className="h-full bg-[#2489B3] rounded-md transition-all duration-500 ease-out"
-          style={{ width: `${billableHoursPercentage?.toFixed(0)}%` }}
+          style={{
+            width: `${convertToDecimal(billableHoursPercentage)?.toFixed(0)}%`,
+          }}
         />
       </div>
 
       {/* Bottom Text */}
       <div className="flex flex-col sm:flex-row sm:justify-between mt-3 text-[12px] sm:text-[13px] font-Figtree font-medium gap-1 sm:gap-0">
         <span className="text-blueShade">
-          {totalTargetHours} Hours - {billableHoursPercentage?.toFixed(0)}%
-          Complete
+          {convertToDecimal(totalTargetHours)} Hours -{' '}
+          {convertToDecimal(billableHoursPercentage)?.toFixed(0)}% Complete
         </span>
         <span className="text-blueShade text-left sm:text-right">
-          {loggedHoursPercentage?.toFixed(0)}% Logged vs Billable
+          {convertToDecimal(loggedHoursPercentage)?.toFixed(0)}% Logged vs
+          Billable
         </span>
       </div>
     </div>
