@@ -127,7 +127,7 @@ export default function CommonProjectDetails({ id, isMember }) {
                 className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
                 style={{ fontWeight: 400 }}
               >
-             Project #{projectDetails.projectNumber}
+                Project #{projectDetails.projectNumber}
               </div>
 
               {/* <div
@@ -201,7 +201,6 @@ export default function CommonProjectDetails({ id, isMember }) {
                   teamMembers={projectDetails?.teamMembers}
                   refreshDashboard={getAdminProjectsDetails}
                   memberId={id}
-                  notShowAction={true}
                 />
               ) : (
                 <p className="text-center text-gray-500 text-sm py-6">
