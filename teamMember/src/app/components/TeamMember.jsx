@@ -8,6 +8,7 @@ import {
   MonthDropdown,
   Pagination,
   ProgressBar,
+  STATUS_CODES,
   UserContext,
 } from '@in-detail/shared';
 import React, { useCallback, useContext, useEffect, useState } from 'react';
@@ -15,7 +16,7 @@ import {
   fetchAdminDashboardList,
   fetchMemberDashboardList,
 } from '../../../../shared/src/services/APIClient';
-import { STATUS_CODES } from 'http';
+
 import {
   formatDate,
   getCurrentMonthLabelAndIndex,
@@ -40,10 +41,13 @@ const TeamMember = () => {
 
   const [totalRecords, setTotalRecords] = useState(0);
 
+  // at top with other state
+  const [taskStatus, setTaskStatus] = useState('');
+
   useEffect(() => {
     const now = new Date();
     const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0'); // 01, 02 ... 12
+    const month = String(now.getMonth() + 1).padStart(2, '0');
     setSelectedMonth(`${year}-${month}`);
   }, []);
 
@@ -54,18 +58,28 @@ const TeamMember = () => {
   };
 
   const getMemberDashboardList = async (params) => {
-    const parameterToPass = params?.monthYear
+    // const parameterToPass = params?.monthYear
+    //   ? params
+    //   : {
+    //       monthYear: selectedMonth,
+    //       page: currentPage,
+    //     };
+
+    const base = params?.monthYear
       ? params
-      : {
-          monthYear: selectedMonth,
-          page: currentPage,
-        };
+      : { monthYear: selectedMonth, page: currentPage };
+
+    const parameterToPass = {
+      ...base,
+      taskStatus: base.taskStatus ?? taskStatus,
+    };
+
     try {
       setIsLoading(true);
 
       const response = await fetchMemberDashboardList(parameterToPass);
 
-      if (response?.data?.data?.code === STATUS_CODES.SUCCESS) {
+      if (response?.data?.code === STATUS_CODES.SUCCESS) {
         const dashboardData = response.data?.data?.memberDashboard;
 
         setDashbaordHeaderData(dashboardData?.headerData || {});
@@ -81,16 +95,23 @@ const TeamMember = () => {
     }
   };
 
+  // useEffect(() => {
+  //   if (selectedMonth) {
+  //     const params = {
+  //       monthYear: selectedMonth,
+  //       page: currentPage,
+  //     };
+
+  //     getMemberDashboardList(params);
+  //   }
+  // }, [selectedMonth, currentPage]);
+
   useEffect(() => {
     if (selectedMonth) {
-      const params = {
-        monthYear: selectedMonth,
-        page: currentPage,
-      };
-
+      const params = { monthYear: selectedMonth, page: currentPage };
       getMemberDashboardList(params);
     }
-  }, [selectedMonth, currentPage]);
+  }, [selectedMonth, currentPage, taskStatus]);
 
   const handlePageChange = ({ selected }) => {
     setCurrentPage(selected);
@@ -182,23 +203,28 @@ const TeamMember = () => {
               } Tasks`}
             />
           </div>
-          
 
           <div className="flex-1 flex pl-8 items-center flex-wrap gap-x-4 gap-y-2">
-            <span className="text-black text-xs font-normal">All Tasks</span>
             {[
-              { label: 'Pending', color: '#e0f2f9' },
-              { label: 'In Progress', color: '#EAEAEA' },
-              { label: 'Completed', color: '#E6EFB5' },
-              { label: 'Invoiced', color: '#CFDEE5' },
-            ].map(({ label, color }) => (
-              <div key={label} className="flex items-center gap-2">
+              { label: 'All Tasks', value: '', color: '#ffffff' },
+              { label: 'Pending', value: 'pending', color: '#e0f2f9' },
+              { label: 'In Progress', value: 'in-progress', color: '#EAEAEA' },
+              { label: 'Completed', value: 'completed', color: '#E6EFB5' },
+              { label: 'Invoiced', value: 'invoiced', color: '#CFDEE5' },
+            ].map(({ label, value, color }) => (
+              <button
+                key={label}
+                onClick={() => setTaskStatus(value)}
+                className={`flex items-center gap-2 ${
+                  taskStatus === value ? 'underline' : ''
+                }`}
+              >
                 <div
                   className="w-4 h-4 rounded-full border border-[#c4c4c4]"
                   style={{ backgroundColor: color }}
                 />
                 <span className="text-black text-xs">{label}</span>
-              </div>
+              </button>
             ))}
           </div>
 

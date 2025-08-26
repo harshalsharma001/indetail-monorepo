@@ -24,15 +24,12 @@ export default function SingleProject({ id }) {
   const [headerdData, setHeaderData] = useState({});
   const [projectDetails, setProjectDetails] = useState({});
 
-  // const [selectedMonth, setSelectedMonth] = useState('December 2025');
-  // const [selectedMonthIndex, setSelectedMonthIndex] = useState(11);
-
   const [selectedMonth, setSelectedMonth] = useState();
 
   useEffect(() => {
     const now = new Date();
     const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0'); // 01, 02 ... 12
+    const month = String(now.getMonth() + 1).padStart(2, '0');
     setSelectedMonth(`${year}-${month}`);
   }, []);
 
@@ -40,11 +37,6 @@ export default function SingleProject({ id }) {
     setSelectedMonth(value);
     setCurrentPage(1);
   };
-
-  // const handleMonthSelect = (month, index) => {
-  //   setSelectedMonth(month);
-  //   setSelectedMonthIndex(index);
-  // };
 
   const pathname = usePathname();
 
@@ -177,7 +169,6 @@ export default function SingleProject({ id }) {
     }
   };
 
-  console.log('projectDetails?.projectType', projectDetails?.projectType);
 
   return (
     <>

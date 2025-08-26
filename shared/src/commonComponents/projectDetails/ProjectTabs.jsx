@@ -3,12 +3,22 @@
 import { images } from '../../utils/Images';
 import Image from 'next/image';
 import ContextualPopup from '../contextualPopup';
-import { useState } from 'react';
+import { useCallback, useContext, useState } from 'react';
 import { MdAccessTime } from 'react-icons/md';
 import { MdOutlineEditOff } from 'react-icons/md';
+import { getClientLinkCode } from '../../services/APIClient';
+import { STATUS_CODES } from '../../utils/statusCode';
+import Toster from '../../utils/Toaster';
+import { UserContext } from '../../Context/UserContext';
 
-const ProjectTabs = ({ activeTab, setActiveTab, onStatusChange }) => {
+const ProjectTabs = ({
+  activeTab,
+  setActiveTab,
+  onStatusChange,
+  projectDetails,
+}) => {
   const tabs = ['TIMESHEET', 'BRIEF', 'NOTES'];
+  const { setIsLoading } = useContext(UserContext);
   const [copied, setCopied] = useState(false);
 
   const statuses = [
@@ -18,7 +28,56 @@ const ProjectTabs = ({ activeTab, setActiveTab, onStatusChange }) => {
     { label: 'Invoiced', value: 'invoiced', color: '#CFDEE5' },
   ];
 
-  console.log("onStatusChange",onStatusChange)
+  // function for copy link
+  const handleCopy = async (projectDetails) => {
+    try {
+      const link = `https://clients.in-detail.com/${projectDetails.clientLinkCode}`;
+      await navigator.clipboard.writeText(link);
+      setCopied(true);
+
+      setTimeout(() => setCopied(false), 2000);
+      Toster('Link copied to clipboard', 'success');
+    } catch (err) {
+      console.error('Failed to copy link:', err);
+      Toster('Failed to copy link', 'error');
+    }
+  };
+
+  // function for regenrated link
+  const fetchClientLinkCode = useCallback(
+    async (clientId) => {
+      try {
+        setIsLoading(true);
+        const response = await getClientLinkCode(clientId);
+
+        if (response?.code === STATUS_CODES.SUCCESS) {
+          const linkCode = response?.data?.clientLinkCode;
+
+          if (linkCode) {
+            const baseUrl = process.env.NEXT_PUBLIC_CLIENT_SERVER_LINK;
+
+            const url = `${baseUrl}${linkCode}`;
+
+            await navigator.clipboard.writeText(url);
+            setCopied(true);
+
+            setTimeout(() => setCopied(false), 2000);
+
+            Toster('Link regenerated & copied to clipboard', 'success');
+          }
+        } else {
+          response.code && toast.error(STATUS_MSG[response.code]);
+        }
+      } catch (error) {
+        console.error('Error fetching clients:', error);
+        Toster('Failed to regenerate link', 'error');
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [setIsLoading]
+  );
+
 
   return (
     <div>
@@ -43,28 +102,12 @@ const ProjectTabs = ({ activeTab, setActiveTab, onStatusChange }) => {
           ))}
         </div>
 
-        {/* <div className="flex-1 flex justify-center items-center flex-wrap gap-x-4 gap-y-2">
-          <span className="text-black text-xs font-normal">All Tasks</span>
-          {[
-            { label: 'Pending', color: '#e0f2f9' },
-            { label: 'In Progress', color: '#EAEAEA' },
-            { label: 'Completed', color: '#E6EFB5' },
-            { label: 'Invoiced', color: '#CFDEE5' },
-          ].map(({ label, color }) => (
-            <div key={label} className="flex items-center gap-2">
-              <div
-                className="w-4 h-4 rounded-full border border-[#c4c4c4]"
-                style={{ backgroundColor: color }}
-              />
-              <span className="text-black text-xs">{label}</span>
-            </div>
-          ))}
-        </div> */}
+    
 
         {/* Task Status Filter */}
         <div className="flex-1 flex justify-center items-center flex-wrap gap-x-4 gap-y-2">
           <button
-            onClick={() => onStatusChange(null)} // reset filter
+            onClick={() => onStatusChange(null)} 
             className="text-black text-xs font-normal"
           >
             All Tasks
@@ -84,14 +127,7 @@ const ProjectTabs = ({ activeTab, setActiveTab, onStatusChange }) => {
           ))}
         </div>
 
-        {/* <button className="flex items-center justify-center gap-2 font-normal text-[12px] font-Figtree text-[#000000]">
-          <Image
-            src={images.iconClientLink}
-            alt="icon client link"
-            className="w-[18px] h-[8px] ml-1.5"
-          />
-          <span>Client Link</span>
-        </button> */}
+        
 
         <ContextualPopup
           triggerIcon={
@@ -108,12 +144,12 @@ const ProjectTabs = ({ activeTab, setActiveTab, onStatusChange }) => {
             {
               label: copied ? 'Copied!' : 'Copy Link',
               icon: <MdAccessTime className="w-[14px] h-[14px]" />,
-              // onClick: () => handleCopy(item),
+              onClick: () => handleCopy(projectDetails),
             },
             {
               label: 'Regenerate Link',
               icon: <MdOutlineEditOff className="w-[14px] h-[14px]" />,
-              // onClick: () => fetchClientLinkCode(item.clientId),
+              onClick: () => fetchClientLinkCode(projectDetails?.clientId),
             },
           ]}
         />

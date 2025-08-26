@@ -41,7 +41,6 @@ export default function AdminClient() {
 
   // function for copy link
   const handleCopy = async (item) => {
-    console.log('item', item.clientLinkCode);
     try {
       const link = `https://clients.in-detail.com/${item.clientLinkCode}`;
       await navigator.clipboard.writeText(link);

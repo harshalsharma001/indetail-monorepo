@@ -64,7 +64,6 @@ const ProjectNotesPage = ({
     setEditingNote(null);
   };
 
-  console.log('notesData+++', notesData);
 
   return (
     <>
