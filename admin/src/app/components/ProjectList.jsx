@@ -66,14 +66,14 @@ export default function ProjectList({
   const handleProjectClick = (id) => {
     router.push(`${addProjectRoute}?id=${id}`);
   };
-
+  const handleProjectClickForDetails = (id) => {
+    router.push(`/project-details/${id}`);
+  };
   const handlePageChange = ({ selected }) => {
     setOffset(selected);
   };
 
-  const handleProjectClickForDetails = (id) => {
-    router.push(`/project-details/${id}`);
-  };
+
 
   return (
     <LayoutComponent>

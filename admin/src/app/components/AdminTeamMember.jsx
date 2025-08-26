@@ -158,7 +158,6 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
             metrics={matrixMetrics}
             className="px-3 sm:px-6 md:px-8 mt-4"
           />
-
           <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
             <ProgressBar
               totalTargetHours={dashboarHeaderdData?.totalTargetHours}
@@ -179,7 +178,9 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
             {dashboardMemberData?.projectsList?.length > 0 ? (
               dashboardMemberData?.projectsList.map((client, index) =>
                 client.projects.map((project, index) => (
-                  <ClientCard
+                  
+                 
+                   <ClientCard
                     key={index + 1}
                     clientName={client.clientName}
                     project={project.projectTitle}
@@ -190,9 +191,11 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
                     approvalTypeId={project.approvalTypeId}
                     projectId={project.projectId}
                     teamMembers={project.teamMembers}
+                  
                     refreshDashboard={getAdminDashboardDetails}
                     memberId={memberId}
                   />
+               
                 ))
               )
             ) : (

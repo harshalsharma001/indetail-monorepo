@@ -22,6 +22,7 @@ import { UserContext } from '../Context/UserContext';
 import Toster from '../utils/Toaster';
 import { FiMoreHorizontal } from 'react-icons/fi';
 import { useRouter } from 'next/navigation';
+import { useSelector } from 'react-redux';
 
 export default function ClientCard({
   clientName,
@@ -29,6 +30,7 @@ export default function ClientCard({
   tasks,
   projectNumber,
   estimate,
+  addTasksKey,
   invoice,
   teamMembers,
   projectId,
@@ -37,7 +39,9 @@ export default function ClientCard({
   memberId,
   isMember,
   notShowAction,
+  creatorId,
 }) {
+  console.log('addTasksKey', addTasksKey);
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
   const [showTaskModal, setShowTaskModal] = useState(false);
@@ -61,6 +65,8 @@ export default function ClientCard({
         return 'bg-lightWhite';
     }
   };
+  const userDetail = useSelector((state) => state.user.userDetail);
+  console.log('userDetail', userDetail);
 
   const renderStatusContent = (status, task) => {
     switch (status?.toLowerCase()) {
@@ -94,22 +100,26 @@ export default function ClientCard({
                   setShowLogModal(true);
                 },
               },
-              {
-                label: 'Edit Task',
-                icon: (
-                  <Image
-                    src={images.iconAddTask}
-                    alt="Edit Task"
-                    width={16}
-                    height={16}
-                  />
-                ),
+              ...(userDetail?._id === task.taskCreatorId
+                ? [
+                    {
+                      label: 'Edit Task',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="Edit Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowTaskModal(true);
+                      },
+                    },
+                  ]
+                : []),
 
-                onClick: () => {
-                  setSelectedTask(task);
-                  setShowTaskModal(true);
-                },
-              },
               {
                 label: 'Complete',
                 icon: (
@@ -341,7 +351,7 @@ export default function ClientCard({
                 />
               }
               options={
-                isMember
+                isMember && addTasksKey
                   ? [
                       {
                         label: 'Add Task',
@@ -356,6 +366,8 @@ export default function ClientCard({
                         onClick: () => setShowTaskModal(true),
                       },
                     ]
+                  : isMember & !addTasksKey
+                  ? []
                   : [
                       {
                         label: 'Add Task',
@@ -539,9 +551,7 @@ export default function ClientCard({
                         ? task.invoice
                         : task.estimate
                         ? task.estimate
-                        : task.approval
-                        ? task.approval
-                        : 'NA'}
+                        : task.taskApprovalTypeName}
                     </td>
                   </tr>
                   {task?.timeLogs?.map((log, index) => {
