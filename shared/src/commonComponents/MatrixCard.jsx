@@ -1,6 +1,6 @@
 'use client';
 
-const MatrixCard = ({ metrics = [], className = "" }) => {
+const MatrixCard = ({ metrics = [], className = '' }) => {
   const colorClassMap = {
     blue: 'bg-blue',
     orange: 'bg-orange',
@@ -9,7 +9,9 @@ const MatrixCard = ({ metrics = [], className = "" }) => {
   };
 
   return (
-    <div className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 ${className}`}>
+    <div
+      className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 ${className}`}
+    >
       {metrics.map((metric, idx) => {
         const backgroundClass = metric.themeColor
           ? colorClassMap[metric.themeColor] || 'bg-gray-500'
@@ -31,8 +33,7 @@ const MatrixCard = ({ metrics = [], className = "" }) => {
             </p>
             <p className="text-white text-[24px] sm:text-[28px] md:text-[32px] lg:text-[36px] xl:text-[38px] font-Figtree font-medium leading-none">
               {/* {metric.value.toFixed(2)} */}
-              {Number(metric.value || 0).toFixed(2)}
-
+              {metric.value ? metric.value : '00:00'}
             </p>
           </div>
         );
