@@ -106,38 +106,59 @@ export const formatToYYYYMMDD = (dateString) => {
 export const returnColor = (value) => {
   if (String(value)?.includes('-')) {
     return 'text-[#ff0000]';
+  } else if (String(value) === '00:00') {
+    return 'text-[#000000]';
   } else {
     return 'text-[#2489b3]';
   }
 };
 
 export const formatNoteDate = (dateString) => {
-  if (!dateString) return "";
+  if (!dateString) return '';
 
   const date = new Date(dateString);
 
-  const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const days = [
+    'Sunday',
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+  ];
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
 
   const dayName = days[date.getDay()];
-  const day = String(date.getDate()).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, '0');
   const month = months[date.getMonth()];
 
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
+  const hours = String(date.getHours()).padStart(2, '0');
+  const minutes = String(date.getMinutes()).padStart(2, '0');
 
   return `${dayName} ${day} ${month} at ${hours}:${minutes}`;
 };
-
 
 // Convert "YYYY-MM" or valid date string to "Month YYYY"
 export const formatMonthYear = (dateString) => {
   if (!dateString) return 'NA';
 
   try {
-   
     if (/^\d{4}-\d{2}$/.test(dateString)) {
-      dateString = dateString + '-01'; 
+      dateString = dateString + '-01';
     }
 
     const date = new Date(dateString);
