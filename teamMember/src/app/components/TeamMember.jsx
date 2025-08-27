@@ -211,21 +211,40 @@ const TeamMember = () => {
               { label: 'In Progress', value: 'in-progress', color: '#EAEAEA' },
               { label: 'Completed', value: 'completed', color: '#E6EFB5' },
               { label: 'Invoiced', value: 'invoiced', color: '#CFDEE5' },
-            ].map(({ label, value, color }) => (
-              <button
-                key={label}
-                onClick={() => setTaskStatus(value)}
-                className={`flex items-center gap-2 ${
-                  taskStatus === value ? 'underline' : ''
-                }`}
-              >
-                <div
-                  className="w-4 h-4 rounded-full border border-[#c4c4c4]"
-                  style={{ backgroundColor: color }}
-                />
-                <span className="text-black text-xs">{label}</span>
-              </button>
-            ))}
+            ].map(({ label, value, color }) => {
+              const isActive = taskStatus === value;
+              const isAll = value === '';
+              return (
+                <button
+                  key={label}
+                  onClick={() => setTaskStatus(value)}
+                  className="flex items-center gap-2"
+                >
+                  <div
+                    className="w-4 h-4 rounded-full border border-[#c4c4c4] flex items-center justify-center"
+                    style={{ backgroundColor: color }}
+                  >
+                    {!isAll && isActive && (
+                      <div className="w-2 h-2 rounded-full bg-black" />
+                    )}
+                  </div>
+
+                  <span
+                    className={`text-xs ${
+                      isAll
+                        ? isActive
+                          ? 'font-bold text-black'
+                          : 'font-normal text-gray-700'
+                        : isActive
+                        ? 'font-semibold text-black'
+                        : 'font-normal text-gray-700'
+                    }`}
+                  >
+                    {label}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="px-3 sm:px-6 md:px-8 mt-5">

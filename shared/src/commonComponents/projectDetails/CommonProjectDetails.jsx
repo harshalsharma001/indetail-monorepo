@@ -31,6 +31,8 @@ export default function CommonProjectDetails({ id, isMember }) {
   const [headerdData, setHeaderData] = useState({});
   const [projectDetails, setProjectDetails] = useState({});
 
+  const [taskStatus, setTaskStatus] = useState(null);
+
 
 
 
@@ -207,11 +209,18 @@ export default function CommonProjectDetails({ id, isMember }) {
             setActiveTab={setActiveTab}
             isMember={isMember}
             projectDetails={projectDetails}
-            onStatusChange={(status) => {
-              if (activeTab === 'TIMESHEET' && id) {
-                getAdminProjectsDetails(id, status);
-              }
-            }}
+             currentStatus={taskStatus}  
+  onStatusChange={(status) => {
+    setTaskStatus(status);
+    if (activeTab === 'TIMESHEET' && id) {
+      getAdminProjectsDetails(id, status);
+    }
+  }}
+            // onStatusChange={(status) => {
+            //   if (activeTab === 'TIMESHEET' && id) {
+            //     getAdminProjectsDetails(id, status);
+            //   }
+            // }}
           />
 
           {activeTab === 'TIMESHEET' && (

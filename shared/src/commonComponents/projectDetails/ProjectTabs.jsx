@@ -16,6 +16,7 @@ const ProjectTabs = ({
   setActiveTab,
   onStatusChange,
   projectDetails,
+  currentStatus,
 }) => {
   const tabs = ['TIMESHEET', 'BRIEF', 'NOTES'];
   const { setIsLoading } = useContext(UserContext);
@@ -78,7 +79,6 @@ const ProjectTabs = ({
     [setIsLoading]
   );
 
-
   return (
     <div>
       <div className="flex items-center justify-between gap-6 mt-6 mb-6  px-3 sm:px-8 sm:mt-0 flex-wrap">
@@ -89,45 +89,59 @@ const ProjectTabs = ({
               onClick={() => setActiveTab(tab)}
               className={`px-2 py-2 text-[12px] font-Figtree transition-colors  ${
                 activeTab === tab
-                  ? 'font-bold border-dashboard-blue-primary text-[var(--color-black)]'
-                  : 'font-normal border-transparent text-[var(--color-black)] hover:text-dashboard-blue-primary'
+                  ? 'font-bold border-dashboard-blue-primary text-black'
+                  : 'font-normal border-transparent text-black hover:text-dashboard-blue-primary'
               }`}
               style={{ fontSize: '12px' }}
             >
               {tab}
               {index < tabs.length - 1 && (
-                <span className="ml-4 text-[var(--color-black)]">|</span>
+                <span className="ml-4 text-black">|</span>
               )}
             </button>
           ))}
         </div>
 
-    
-
         {/* Task Status Filter */}
         <div className="flex-1 flex justify-center items-center flex-wrap gap-x-4 gap-y-2">
           <button
-            onClick={() => onStatusChange(null)} 
-            className="text-black text-xs font-normal"
+            onClick={() => onStatusChange(null)}
+            className={`text-xs ${
+              currentStatus === null
+                ? 'font-bold text-black'
+                : 'font-normal text-gray-700'
+            }`}
           >
             All Tasks
           </button>
-          {statuses.map(({ label, value, color }) => (
-            <button
-              key={value}
-              onClick={() => onStatusChange(value)}
-              className="flex items-center gap-2"
-            >
-              <div
-                className="w-4 h-4 rounded-full border border-[#c4c4c4]"
-                style={{ backgroundColor: color }}
-              />
-              <span className="text-black text-xs">{label}</span>
-            </button>
-          ))}
-        </div>
 
-        
+          {statuses.map(({ label, value, color }) => {
+            const isActive = currentStatus === value;
+            return (
+              <button
+                key={value}
+                onClick={() => onStatusChange(value)}
+                className="flex items-center gap-2"
+              >
+                <div
+                  className={`w-4 h-4 rounded-full border border-[#c4c4c4] flex items-center justify-center`}
+                  style={{ backgroundColor: color }}
+                >
+                  {isActive && (
+                    <div className="w-2 h-2 rounded-full bg-black" />
+                  )}
+                </div>
+                <span
+                  className={`text-xs ${
+                    isActive ? 'font-semibold text-black' : 'text-gray-700'
+                  }`}
+                >
+                  {label}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
         <ContextualPopup
           triggerIcon={

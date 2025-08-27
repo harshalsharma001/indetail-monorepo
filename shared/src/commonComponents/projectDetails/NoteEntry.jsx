@@ -14,6 +14,8 @@ import Toster from '../../utils/Toaster';
 import ContextualPopup from '../contextualPopup';
 import { images } from '../../utils/Images';
 import Image from 'next/image';
+import { PROJECT_TYPES } from '../../utils/Constant';
+import { useSelector } from 'react-redux';
 
 const NoteEntry = ({
   noteId,
@@ -27,7 +29,6 @@ const NoteEntry = ({
   onRefresh,
 }) => {
   const { setIsLoading } = useContext(UserContext);
-
 
   const [deleteModal, setDeleteModal] = useState({
     isOpen: false,
@@ -116,6 +117,8 @@ const NoteEntry = ({
       });
     }
   };
+  const userType = useSelector((state) => state.user.userDetail?.type);
+  const isAdmin = userType === PROJECT_TYPES.ADMIN;
 
   return (
     <div
@@ -123,56 +126,58 @@ const NoteEntry = ({
       ref={menuRef}
       style={{ backgroundColor }}
     >
-      <div className="absolute top-2 sm:top-3 right-2 sm:right-3">
-        <ContextualPopup
-          triggerIcon={
-            <Image
-              src={images.iconMenuBlack}
-              alt="menu icon black"
-              width={24}
-              height={24}
-              className="ml-1"
-            />
-          }
-          options={[
-            {
-              label: 'Edit Note',
-              icon: (
-                <Image
-                  src={images.iconAddTask}
-                  alt="edit icon"
-                  width={14}
-                  height={14}
-                />
-              ),
-              onClick: () =>
-                onEdit?.({
-                  id: noteId,
-                  content,
-                  attachments,
-                }),
-            },
-            {
-              label: 'Delete Note',
-              icon: (
-                <Image
-                  src={images.iconDelete}
-                  alt="delete icon"
-                  width={14}
-                  height={14}
-                />
-              ),
-              onClick: () =>
-                setDeleteModal({
-                  isOpen: true,
-                  targetId: noteId,
-                  type: 'note',
-                  fileId: null,
-                }),
-            },
-          ]}
-        />
-      </div>
+      {isAdmin && (
+        <div className="absolute top-2 sm:top-3 right-2 sm:right-3">
+          <ContextualPopup
+            triggerIcon={
+              <Image
+                src={images.iconMenuBlack}
+                alt="menu icon black"
+                width={24}
+                height={24}
+                className="ml-1"
+              />
+            }
+            options={[
+              {
+                label: 'Edit Note',
+                icon: (
+                  <Image
+                    src={images.iconAddTask}
+                    alt="edit icon"
+                    width={14}
+                    height={14}
+                  />
+                ),
+                onClick: () =>
+                  onEdit?.({
+                    id: noteId,
+                    content,
+                    attachments,
+                  }),
+              },
+              {
+                label: 'Delete Note',
+                icon: (
+                  <Image
+                    src={images.iconDelete}
+                    alt="delete icon"
+                    width={14}
+                    height={14}
+                  />
+                ),
+                onClick: () =>
+                  setDeleteModal({
+                    isOpen: true,
+                    targetId: noteId,
+                    type: 'note',
+                    fileId: null,
+                  }),
+              },
+            ]}
+          />
+        </div>
+      )}
 
       {content && (
         <div className="text-black text-[13px] sm:text-sm font-Figtree leading-5 sm:leading-6 mb-3 sm:mb-4 pr-8 sm:pr-10 break-words">
@@ -210,15 +215,17 @@ const NoteEntry = ({
                   <PiDownloadSimpleBold className="text-black text-[20px]" />
                 </button>
 
-                <button
-                  onClick={() => onRemoveAttachment?.(index)}
-                  className="hover:bg-gray-200 rounded p-1 transition-colors"
-                >
-                  <IoClose
-                    className="text-black text-[20px]"
-                    onClick={() => handleDeleteAttachment(attachment._id)}
-                  />
-                </button>
+                {isAdmin && (
+                  <button
+                    onClick={() => onRemoveAttachment?.(index)}
+                    className="hover:bg-gray-200 rounded p-1 transition-colors"
+                  >
+                    <IoClose
+                      className="text-black text-[20px]"
+                      onClick={() => handleDeleteAttachment(attachment._id)}
+                    />
+                  </button>
+                )}
               </div>
             </div>
           ))}
