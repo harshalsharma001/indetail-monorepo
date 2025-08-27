@@ -17,7 +17,8 @@ import iconLink from '../../../admin/public/images/icon-link.webp';
 import iconSearch from '../../../admin/public/images/icon-search.webp';
 import iconModalCancel from '../../../admin/public/images/icon-modal-cancel.webp';
 import iconhourdropdown from '../../../admin/public/images/icon-hours-dropdown.png';
-import iconClientLink from "../../../admin/public/images/icon-client-link.webp";
+import iconClientLink from '../../../admin/public/images/icon-client-link.webp';
+import iconCancel from '../../../admin/public/images/icon-cancel-popup.webp';
 // import { MdOutlineEditOff } from "react-icons/md";
 export const images = {
   logoIndetail,
@@ -39,6 +40,7 @@ export const images = {
   iconSearch,
   iconModalCancel,
   iconhourdropdown,
- iconClientLink,
+  iconClientLink,
+  iconCancel,
   // MdOutlineEditOff
 };

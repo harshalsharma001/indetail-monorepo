@@ -38,10 +38,7 @@ export default function ClientCard({
   refreshDashboard,
   memberId,
   isMember,
-
-  creatorId,
 }) {
-  console.log('addTasksKey', addTasksKey);
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
   const [showTaskModal, setShowTaskModal] = useState(false);
@@ -66,7 +63,6 @@ export default function ClientCard({
     }
   };
   const userDetail = useSelector((state) => state.user.userDetail);
-  console.log('userDetail', userDetail);
 
   const renderStatusContent = (status, task) => {
     switch (status?.toLowerCase()) {
@@ -85,35 +81,54 @@ export default function ClientCard({
               </div>
             }
             options={[
-              teamMembers?.some((member) => member.memberId === userDetail?._id)
-                ? {
-                    label: 'Log Time',
-                    icon: (
-                      <Image
-                        src={images.iconInprogress}
-                        alt="Log Time"
-                        width={16}
-                        height={16}
-                      />
-                    ),
-                    onClick: () => {
-                      setSelectedTask(task);
-                      setShowLogModal(true);
+              ...(isMember
+                ? [
+                    task.assignees?.includes(userDetail?._id)
+                      ? {
+                          label: 'Log Time',
+                          icon: (
+                            <Image
+                              src={images.iconInprogress}
+                              alt="Log Time"
+                              width={16}
+                              height={16}
+                            />
+                          ),
+                          onClick: () => {
+                            setSelectedTask(task);
+                            setShowLogModal(true);
+                          },
+                        }
+                      : {
+                          label: 'Not assigned to you',
+                          icon: (
+                            <Image
+                              src={images.iconCancel}
+                              alt="Not Allowed"
+                              width={16}
+                              height={16}
+                            />
+                          ),
+                          onClick: () => {},
+                        },
+                  ]
+                : [
+                    {
+                      label: 'Log Time',
+                      icon: (
+                        <Image
+                          src={images.iconInprogress}
+                          alt="Log Time"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowLogModal(true);
+                      },
                     },
-                  }
-                : {
-                    label: 'Not assigned to you',
-                    icon: (
-                      <Image
-                        src={images.iconInprogress}
-                        alt="Not Allowed"
-                        width={16}
-                        height={16}
-                      />
-                    ),
-                    onClick: () => {},
-                  },
-
+                  ]),
               ...(userDetail?._id === task.taskCreatorId
                 ? [
                     {
@@ -183,18 +198,31 @@ export default function ClientCard({
               </div>
             }
             options={[
-              {
-                label: 'Log Time',
-                icon: (
-                  <Image
-                    src={images.iconInprogress}
-                    alt="Log Time"
-                    width={16}
-                    height={16}
-                  />
-                ),
-                onClick: () => setShowLogModal(true),
-              },
+              task.assignees?.includes(userDetail?._id)
+                ? {
+                    label: 'Log Time',
+                    icon: (
+                      <Image
+                        src={images.iconInprogress}
+                        alt="Log Time"
+                        width={16}
+                        height={16}
+                      />
+                    ),
+                    onClick: () => setShowLogModal(true),
+                  }
+                : {
+                    label: 'Not assigned to you',
+                    icon: (
+                      <Image
+                        src={images.iconCancel}
+                        alt="Not Allowed"
+                        width={16}
+                        height={16}
+                      />
+                    ),
+                    onClick: () => {},
+                  },
               ...(userDetail?._id === task.taskCreatorId
                 ? [
                     {
@@ -599,38 +627,46 @@ export default function ClientCard({
                                 />
                               }
                               options={[
-                                {
-                                  label: 'Edit Log',
-                                  icon: (
-                                    <Image
-                                      src={images.iconAddTask}
-                                      alt="Edit Log"
-                                      width={16}
-                                      height={16}
-                                    />
-                                  ),
-                                  onClick: () => {
-                                    setLogDefaultData(log);
-                                    setSelectedTask(task);
-                                    setShowLogModal(true);
-                                  },
-                                },
-                                {
-                                  label: 'Delete Log',
-                                  icon: (
-                                    <Image
-                                      src={images.iconDelete}
-                                      alt="Delete Log"
-                                      width={16}
-                                      height={16}
-                                    />
-                                  ),
-                                  onClick: () => {
-                                    setIsShowDel(true);
-                                    setDeleteWho('log');
-                                    setDelId(log?._id);
-                                  },
-                                },
+                                ...(log?.creatorId === userDetail?._id
+                                  ? [
+                                      {
+                                        label: 'Edit Log',
+                                        icon: (
+                                          <Image
+                                            src={images.iconAddTask}
+                                            alt="Edit Log"
+                                            width={16}
+                                            height={16}
+                                          />
+                                        ),
+                                        onClick: () => {
+                                          console.log(
+                                            'log?.creatorId',
+                                            log?.creatorId
+                                          );
+                                          setLogDefaultData(log);
+                                          setSelectedTask(task);
+                                          setShowLogModal(true);
+                                        },
+                                      },
+                                      {
+                                        label: 'Delete Log',
+                                        icon: (
+                                          <Image
+                                            src={images.iconDelete}
+                                            alt="Delete Log"
+                                            width={16}
+                                            height={16}
+                                          />
+                                        ),
+                                        onClick: () => {
+                                          setIsShowDel(true);
+                                          setDeleteWho('log');
+                                          setDelId(log?._id);
+                                        },
+                                      },
+                                    ]
+                                  : []),
                               ]}
                             />
                           </div>

@@ -24,8 +24,6 @@ import Image from 'next/image';
 import { useSelector } from 'react-redux';
 
 const TeamMember = () => {
-    const userDetail = useSelector((state) => state.user.userDetail);
-    console.log("userDetail",userDetail)
   const { setIsLoading } = useContext(UserContext);
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -221,7 +219,7 @@ const TeamMember = () => {
                     teamMembers={project.teamMembers}
                     refreshDashboard={getMemberDashboardList}
                     isMember={true}
-                      addTasksKey={project.addTasks}
+                    addTasksKey={project.addTasks}
                   />
                 ))
               )
