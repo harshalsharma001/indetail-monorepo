@@ -3,17 +3,9 @@
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
 import React, { useCallback, useContext, useEffect, useState } from 'react';
-import { FiMoreHorizontal } from 'react-icons/fi';
-import { CgHashtag } from 'react-icons/cg';
-import { MdOutlineAccessTime } from 'react-icons/md';
-import { FaRegCircleCheck } from 'react-icons/fa6';
-import { MdWbSunny } from 'react-icons/md';
-import { MdMoreHoriz } from 'react-icons/md';
 import { images } from '../../../../shared/src/utils/Images';
 import {
-  ClientCard,
   CommonBrief,
-  ContextualPopup,
   MatrixCard,
   MonthDropdown,
   ProgressBar,
@@ -22,72 +14,28 @@ import {
   UserContext,
 } from '@in-detail/shared';
 import { fetchClientProjectDetails } from '../../../../shared/src/services/APIClient';
-import {
-  formatToDDMMYYYY,
-  returnColor,
-} from '../../../../shared/src/commonFunction/CommonFunction';
 
 export default function SingleProject({ id }) {
   const projectId = id;
   const router = useRouter();
   const { setIsLoading } = useContext(UserContext);
-  const [selectedFilter, setSelectedFilter] = useState('all');
   const tabs = ['TIMESHEET', 'BRIEF'];
   const [activeTab, setActiveTab] = useState('TIMESHEET');
   const [headerdData, setHeaderData] = useState({});
   const [projectDetails, setProjectDetails] = useState({});
 
-  const SunIcon = () => (
-    <div className="w-[30px] h-[30px] rounded-[50%] bg-[#E0F2F9] flex justify-center items-center">
-      <svg
-        width="20"
-        height="20"
-        viewBox="0 0 20 20"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M11.25 1.25C11.25 0.5 10.75 0 10 0C9.25 0 8.75 0.5 8.75 1.25V3.75C8.75 4.5 9.25 5 10 5C10.75 5 11.25 4.5 11.25 3.75V1.25Z"
-          fill="black"
-        />
-        <path
-          d="M10 15C9.25 15 8.75 15.5 8.75 16.25V18.75C8.75 19.5 9.25 20 10 20C10.75 20 11.25 19.5 11.25 18.75V16.25C11.25 15.5 10.75 15 10 15Z"
-          fill="black"
-        />
-        <path
-          d="M6.5 4.75L4.75 2.875C4.25 2.5 3.375 2.5 2.875 2.875C2.5 3.375 2.5 4.25 2.875 4.75L4.625 6.5C5.125 7 5.875 7 6.375 6.5C7 6 7 5.125 6.5 4.75Z"
-          fill="black"
-        />
-        <path
-          d="M15.25 17.125C15.75 17.625 16.5 17.625 17 17.125C17.5 16.625 17.5 15.875 17 15.375L15.25 13.625C14.75 13.125 14 13.125 13.5 13.625C13 14.125 13 14.875 13.5 15.375L15.25 17.125Z"
-          fill="black"
-        />
-        <path
-          d="M0 10C0 10.75 0.5 11.25 1.25 11.25H3.75C4.5 11.25 5 10.75 5 10C5 9.25 4.5 8.75 3.75 8.75H1.25C0.5 8.75 0 9.25 0 10Z"
-          fill="black"
-        />
-        <path
-          d="M20 10C20 9.25 19.5 8.75 18.75 8.75H16.25C15.5 8.75 15 9.25 15 10C15 10.75 15.5 11.25 16.25 11.25H18.75C19.5 11.25 20 10.75 20 10Z"
-          fill="black"
-        />
-        <path
-          d="M4.75 17.125L6.5 15.375C7 14.875 7 14.125 6.5 13.625C6 13.125 5.25 13.125 4.75 13.625L3 15.375C2.5 15.875 2.5 16.625 3 17.125C3.375 17.5 4.25 17.5 4.75 17.125Z"
-          fill="black"
-        />
-        <path
-          d="M15.25 2.875L13.5 4.625C13 5.125 13 5.875 13.5 6.375C14 6.875 14.75 6.875 15.25 6.375L17 4.625C17.5 4.125 17.5 3.375 17 2.875C16.625 2.5 15.75 2.5 15.25 2.875Z"
-          fill="black"
-        />
-      </svg>
-    </div>
-  );
+  const [selectedMonth, setSelectedMonth] = useState();
 
-  const [selectedMonth, setSelectedMonth] = useState('December 2025');
-  const [selectedMonthIndex, setSelectedMonthIndex] = useState(11);
+  useEffect(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    setSelectedMonth(`${year}-${month}`);
+  }, []);
 
-  const handleMonthSelect = (month, index) => {
-    setSelectedMonth(month);
-    setSelectedMonthIndex(index);
+  const handleMonthSelect = (value) => {
+    setSelectedMonth(value);
+    setCurrentPage(1);
   };
 
   const pathname = usePathname();
@@ -221,6 +169,7 @@ export default function SingleProject({ id }) {
     }
   };
 
+
   return (
     <>
       <div className="w-full  max-w-[100vw] overflow-x-hidden p-4 sm:p-6">
@@ -237,16 +186,48 @@ export default function SingleProject({ id }) {
             </div>
 
             <div className="pt-[30px] w-full lg:w-auto">
-              <div className="w-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-6 text-center sm:text-left pt-[14px]">
-                <h1 className="text-[#000000] text-[31px] sm:text-[27px] font-normal">
-                  Project #623
-                </h1>
-                <div className="w-full sm:w-[160px] max-w-[200px] mx-auto sm:mx-0">
-                  <MonthDropdown
-                    selectedMonth={selectedMonth}
-                    onMonthSelect={handleMonthSelect}
-                    className="w-full"
-                  />
+              <div className="flex w-full">
+                <div className="mt-3 w-full  flex justify-between items-center">
+                  <div
+                    className="sm:text-[28px] text-[20px] text-black !font-helvetica"
+                    style={{ fontWeight: 400 }}
+                  >
+                    <h1 className="text-[#000000] text-[31px] sm:text-[27px] font-normal">
+                      Project #{projectDetails?.projectNumber}
+                    </h1>
+                  </div>
+
+                  {projectDetails?.projectType == 'repeating' && (
+                    <div
+                      className="flex flex-col relative"
+                      onClick={() =>
+                        document.getElementById('month-input')?.showPicker?.()
+                      }
+                    >
+                      <div className="pointer-events-none absolute bg-[#F0F0F0] h-[20px] w-[20px] top-[10px] right-[12px] flex justify-center items-center">
+                        <Image
+                          src={images.iconDropdownCalendar}
+                          alt="dropdown icon"
+                          width={11}
+                          height={9}
+                          className="flex-shrink-0"
+                        />
+                      </div>
+                      {selectedMonth ? (
+                        <input
+                          id="month-input"
+                          type="month"
+                          value={selectedMonth}
+                          onChange={(e) => {
+                            handleMonthSelect(e.target.value);
+                          }}
+                          className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal  border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
+                        />
+                      ) : (
+                        ''
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -294,28 +275,6 @@ export default function SingleProject({ id }) {
                         </button>
                       ))}
                     </div>
-                    {/* Legend (Centered) */}
-                    {/* {activeTab === 'TIMESHEET' && (
-                      <div className="flex-1 flex justify-center items-center flex-wrap gap-x-4 gap-y-2">
-                        <span className="text-black text-xs font-normal">
-                          All Tasks
-                        </span>
-                        {[
-                          { label: 'Pending', color: '#e0f2f9' },
-                          { label: 'In Progress', color: '#EAEAEA' },
-                          { label: 'Completed', color: '#E6EFB5' },
-                          { label: 'Invoiced', color: '#CFDEE5' },
-                        ].map(({ label, color }) => (
-                          <div key={label} className="flex items-center gap-2">
-                            <div
-                              className="w-4 h-4 rounded-full border border-[#c4c4c4]"
-                              style={{ backgroundColor: color }}
-                            />
-                            <span className="text-black text-xs">{label}</span>
-                          </div>
-                        ))}
-                      </div>
-                    )} */}
                   </div>
                 </div>
 
