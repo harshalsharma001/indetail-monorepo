@@ -66,7 +66,9 @@ export default function ClientCard({
   const getRowColor = (status) => {
     switch (status) {
       case 'completed':
-        return 'bg-yellow';
+        return 'bg-[#e6efb5]';
+      case 'pending':
+        return 'bg-[#E0F2F9]';
       default:
         return 'bg-lightWhite';
     }
@@ -138,7 +140,8 @@ export default function ClientCard({
                       },
                     },
                   ]),
-              ...(userDetail?._id === task.taskCreatorId
+              ...(!isMember ||
+              (isMember && userDetail?._id === task.taskCreatorId)
                 ? [
                     {
                       label: 'Edit Task',
@@ -174,7 +177,8 @@ export default function ClientCard({
                   setIsShowAlert(true);
                 },
               },
-              ...(userDetail?._id === task.taskCreatorId
+              ...(!isMember ||
+              (isMember && userDetail?._id === task.taskCreatorId)
                 ? [
                     {
                       label: 'Delete Task',
@@ -351,7 +355,8 @@ export default function ClientCard({
                       },
                     },
                   ]),
-              ...(userDetail?._id === task.taskCreatorId
+              ...(!isMember ||
+              (isMember && userDetail?._id === task.taskCreatorId)
                 ? [
                     {
                       label: 'Edit Task',
@@ -363,10 +368,10 @@ export default function ClientCard({
                           height={16}
                         />
                       ),
-                      // onClick: () => {
-                      //   setSelectedTask(task);
-                      //   setShowTaskModal(true);
-                      // },
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowTaskModal(true);
+                      },
                     },
                   ]
                 : []),
@@ -382,7 +387,8 @@ export default function ClientCard({
                   />
                 ),
               },
-              ...(userDetail?._id === task.taskCreatorId
+              ...(!isMember ||
+              (isMember && userDetail?._id === task.taskCreatorId)
                 ? [
                     {
                       label: 'Delete Task',
@@ -455,7 +461,7 @@ export default function ClientCard({
     setIsLoading(true);
 
     const formData = new FormData();
-    formData.append('status', 'closed');
+    formData.append('status', 'completed');
 
     try {
       const apiUrl = `${ADMIN_UPDATE_TASK}/${selectedTask?.taskId}`;
@@ -463,7 +469,7 @@ export default function ClientCard({
       const response = await changeTaskStatus(apiUrl, formData);
       setIsLoading(false);
       if (response?.code === STATUS_CODES.SUCCESS) {
-        const TosterMsg = 'Closed task successfully';
+        const TosterMsg = 'Completed task successfully';
         Toster(TosterMsg, 'success');
         refreshDashboard();
         setSelectedTask(null);
