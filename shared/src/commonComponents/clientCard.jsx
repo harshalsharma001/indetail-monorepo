@@ -349,10 +349,10 @@ export default function ClientCard({
                           height={16}
                         />
                       ),
-                      onClick: () => {
-                        setSelectedTask(task);
-                        setShowLogModal(true);
-                      },
+                      // onClick: () => {
+                      //   setSelectedTask(task);
+                      //   setShowLogModal(true);
+                      // },
                     },
                   ]),
               ...(!isMember ||
