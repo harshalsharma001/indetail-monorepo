@@ -459,7 +459,7 @@ export default function ClientCard({
                         />
                       ),
                       onClick: () => {
-                        console.log('projectId', projectId);
+                      
                         router.push(`/projects/add-projects?id=${projectId}`);
                       },
                     },
