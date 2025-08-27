@@ -443,12 +443,21 @@ export const fetchAdminProjectDetails = async (id, isMember, taskStatus) => {
 
     return response;
   } catch (error) {
-    console.error("Error fetching project details:", error);
+    console.error('Error fetching project details:', error);
   }
 };
 
+export const changeTaskStatus = async (url, data) => {
+  try {
+    const response = await patchMethod(url, data);
 
-export const fetchAdminProjectsNotes = async (id, page ,isMember) => {
+    return response;
+  } catch (error) {
+    console.error('Error fetching project details:', error);
+  }
+};
+
+export const fetchAdminProjectsNotes = async (id, page, isMember) => {
   try {
     // const response = await getMethod(
     //   `${ADMIN_PROJECT_NOTES}/${id}/notes?page=${page}`
@@ -537,4 +546,3 @@ export const memberDeleteTask = async (id) => {
     return response;
   } catch (error) {}
 };
-
