@@ -123,16 +123,12 @@ export default function CommonProjectDetails({ id, isMember }) {
         <div className="mx-auto w-full">
           <div className="flex w-full px-3 sm:px-8 ">
             <div className="mt-3 w-full  flex justify-between items-center">
-              {projectDetails?.projectNumber ? (
-                <div
-                  className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
-                  style={{ fontWeight: 400 }}
-                >
-                  Project #{projectDetails?.projectNumber}
-                </div>
-              ) : (
-                ''
-              )}
+              <div
+                className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
+                style={{ fontWeight: 400 }}
+              >
+                Project #{projectDetails.projectNumber}
+              </div>
 
               {/* <div
                 className="flex flex-col relative"
@@ -205,7 +201,6 @@ export default function CommonProjectDetails({ id, isMember }) {
                   teamMembers={projectDetails?.teamMembers}
                   refreshDashboard={getAdminProjectsDetails}
                   memberId={id}
-                  notShowAction={true}
                 />
               ) : (
                 <p className="text-center text-gray-500 text-sm py-6">

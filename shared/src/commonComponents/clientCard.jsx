@@ -22,6 +22,7 @@ import { UserContext } from '../Context/UserContext';
 import Toster from '../utils/Toaster';
 import { FiMoreHorizontal } from 'react-icons/fi';
 import { useRouter } from 'next/navigation';
+import { useSelector } from 'react-redux';
 
 export default function ClientCard({
   clientName,
@@ -29,6 +30,7 @@ export default function ClientCard({
   tasks,
   projectNumber,
   estimate,
+  addTasksKey,
   invoice,
   teamMembers,
   projectId,
@@ -36,7 +38,6 @@ export default function ClientCard({
   refreshDashboard,
   memberId,
   isMember,
-  notShowAction,
 }) {
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
@@ -61,6 +62,7 @@ export default function ClientCard({
         return 'bg-lightWhite';
     }
   };
+  const userDetail = useSelector((state) => state.user.userDetail);
 
   const renderStatusContent = (status, task) => {
     switch (status?.toLowerCase()) {
@@ -79,37 +81,74 @@ export default function ClientCard({
               </div>
             }
             options={[
-              {
-                label: 'Log Time',
-                icon: (
-                  <Image
-                    src={images.iconInprogress}
-                    alt="Log Time"
-                    width={16}
-                    height={16}
-                  />
-                ),
-                onClick: () => {
-                  setSelectedTask(task);
-                  setShowLogModal(true);
-                },
-              },
-              {
-                label: 'Edit Task',
-                icon: (
-                  <Image
-                    src={images.iconAddTask}
-                    alt="Edit Task"
-                    width={16}
-                    height={16}
-                  />
-                ),
+              ...(isMember
+                ? [
+                    task.assignees?.includes(userDetail?._id)
+                      ? {
+                          label: 'Log Time',
+                          icon: (
+                            <Image
+                              src={images.iconInprogress}
+                              alt="Log Time"
+                              width={16}
+                              height={16}
+                            />
+                          ),
+                          onClick: () => {
+                            setSelectedTask(task);
+                            setShowLogModal(true);
+                          },
+                        }
+                      : {
+                          label: 'Not assigned to you',
+                          icon: (
+                            <Image
+                              src={images.iconCancel}
+                              alt="Not Allowed"
+                              width={16}
+                              height={16}
+                            />
+                          ),
+                          onClick: () => {},
+                        },
+                  ]
+                : [
+                    {
+                      label: 'Log Time',
+                      icon: (
+                        <Image
+                          src={images.iconInprogress}
+                          alt="Log Time"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowLogModal(true);
+                      },
+                    },
+                  ]),
+              ...(userDetail?._id === task.taskCreatorId
+                ? [
+                    {
+                      label: 'Edit Task',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="Edit Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowTaskModal(true);
+                      },
+                    },
+                  ]
+                : []),
 
-                onClick: () => {
-                  setSelectedTask(task);
-                  setShowTaskModal(true);
-                },
-              },
               {
                 label: 'Complete',
                 icon: (
@@ -121,21 +160,25 @@ export default function ClientCard({
                   />
                 ),
               },
-              {
-                label: 'Delete Task',
-                icon: (
-                  <Image
-                    src={images.iconDelete}
-                    alt="Delete Task"
-                    width={16}
-                    height={16}
-                  />
-                ),
-                onClick: () => {
-                  setIsShowDel(true);
-                  setDelId(task?.taskId);
-                },
-              },
+              ...(userDetail?._id === task.taskCreatorId
+                ? [
+                    {
+                      label: 'Delete Task',
+                      icon: (
+                        <Image
+                          src={images.iconDelete}
+                          alt="Delete Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        setIsShowDel(true);
+                        setDelId(task?.taskId);
+                      },
+                    },
+                  ]
+                : []),
             ]}
           />
         );
@@ -155,34 +198,51 @@ export default function ClientCard({
               </div>
             }
             options={[
-              {
-                label: 'Log Time',
-                icon: (
-                  <Image
-                    src={images.iconInprogress}
-                    alt="Log Time"
-                    width={16}
-                    height={16}
-                  />
-                ),
-                onClick: () => setShowLogModal(true),
-              },
-              {
-                label: 'Edit Task',
-                icon: (
-                  <Image
-                    src={images.iconAddTask}
-                    alt="Edit Task"
-                    width={16}
-                    height={16}
-                  />
-                ),
+              task.assignees?.includes(userDetail?._id)
+                ? {
+                    label: 'Log Time',
+                    icon: (
+                      <Image
+                        src={images.iconInprogress}
+                        alt="Log Time"
+                        width={16}
+                        height={16}
+                      />
+                    ),
+                    onClick: () => setShowLogModal(true),
+                  }
+                : {
+                    label: 'Not assigned to you',
+                    icon: (
+                      <Image
+                        src={images.iconCancel}
+                        alt="Not Allowed"
+                        width={16}
+                        height={16}
+                      />
+                    ),
+                    onClick: () => {},
+                  },
+              ...(userDetail?._id === task.taskCreatorId
+                ? [
+                    {
+                      label: 'Edit Task',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="Edit Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
 
-                onClick: () => {
-                  setSelectedTask(task);
-                  setShowTaskModal(true);
-                },
-              },
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowTaskModal(true);
+                      },
+                    },
+                  ]
+                : []),
               {
                 label: 'Complete',
                 icon: (
@@ -194,17 +254,21 @@ export default function ClientCard({
                   />
                 ),
               },
-              {
-                label: 'Delete Task',
-                icon: (
-                  <Image
-                    src={images.iconDelete}
-                    alt="Delete Task"
-                    width={16}
-                    height={16}
-                  />
-                ),
-              },
+              ...(userDetail?._id === task.taskCreatorId
+                ? [
+                    {
+                      label: 'Delete Task',
+                      icon: (
+                        <Image
+                          src={images.iconDelete}
+                          alt="Delete Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                    },
+                  ]
+                : []),
             ]}
           />
         );
@@ -329,100 +393,92 @@ export default function ClientCard({
             </div>
           </div>
 
-          {!notShowAction ? (
-            <ContextualPopup
-              triggerIcon={
-                <Image
-                  src={images.iconMenuWhite}
-                  alt="menu_Icon"
-                  width={24}
-                  height={24}
-                  className="ml-1"
-                />
-              }
-              options={
-                isMember
-                  ? [
-                      {
-                        label: 'Add Task',
-                        icon: (
-                          <Image
-                            src={images.iconAddTask}
-                            alt="Add Task"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => setShowTaskModal(true),
+          <ContextualPopup
+            triggerIcon={
+              <Image
+                src={images.iconMenuWhite}
+                alt="menu_Icon"
+                width={24}
+                height={24}
+                className="ml-1"
+              />
+            }
+            options={
+              isMember && addTasksKey
+                ? [
+                    {
+                      label: 'Add Task',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="Add Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => setShowTaskModal(true),
+                    },
+                  ]
+                : isMember & !addTasksKey
+                ? []
+                : [
+                    {
+                      label: 'Add Task',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="Add Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => setShowTaskModal(true),
+                    },
+                    {
+                      label: 'Add Project',
+                      icon: (
+                        <Image
+                          src={images.iconAddProject}
+                          alt="Add Project"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        router.push('/projects/add-projects');
                       },
-                    ]
-                  : [
-                      {
-                        label: 'Add Task',
-                        icon: (
-                          <Image
-                            src={images.iconAddTask}
-                            alt="Add Task"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => setShowTaskModal(true),
+                    },
+                    {
+                      label: 'Edit Project',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="edit Project"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        console.log('projectId', projectId);
+                        router.push(`/projects/add-projects?id=${projectId}`);
                       },
-                      {
-                        label: 'Add Project',
-                        icon: (
-                          <Image
-                            src={images.iconAddProject}
-                            alt="Add Project"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => {
-                          router.push('/projects/add-projects');
-                        },
-                      },
-                      {
-                        label: 'Edit Project',
-                        icon: (
-                          <Image
-                            src={images.iconAddTask}
-                            alt="edit Project"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => {
-                          console.log('projectId', projectId);
-                          router.push(`/projects/add-projects?id=${projectId}`);
-                        },
-                      },
+                    },
 
-                      {
-                        label: 'Add Client',
-                        icon: (
-                          <Image
-                            src={images.iconDelete}
-                            alt="Add Client"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => setShowClientModal(true),
-                      },
-                    ]
-              }
-            />
-          ) : (
-            <Image
-              src={images.iconMenuWhite}
-              alt="menu_Icon"
-              width={24}
-              height={24}
-              className="ml-1"
-            />
-          )}
+                    {
+                      label: 'Add Client',
+                      icon: (
+                        <Image
+                          src={images.iconDelete}
+                          alt="Add Client"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => setShowClientModal(true),
+                    },
+                  ]
+            }
+          />
 
           {showTaskModal && (
             <AddTaskModal
@@ -499,19 +555,7 @@ export default function ClientCard({
                       <div className="flex justify-center items-center">
                         {/* {renderStatusContent(task.taskStatus || 'NA')} */}
 
-                        {!notShowAction ? (
-                          renderStatusContent(task.taskStatus || 'NA', task)
-                        ) : (
-                          <div className="bg-[#E0F2F9] rounded-full">
-                            <Image
-                              src={images.iconPending}
-                              alt="Pending"
-                              width={24}
-                              height={24}
-                              className="p-1"
-                            />
-                          </div>
-                        )}
+                        {renderStatusContent(task.taskStatus || 'NA', task)}
                         {}
                       </div>
                     </td>
@@ -539,9 +583,7 @@ export default function ClientCard({
                         ? task.invoice
                         : task.estimate
                         ? task.estimate
-                        : task.approval
-                        ? task.approval
-                        : 'NA'}
+                        : task.taskApprovalTypeName}
                     </td>
                   </tr>
                   {task?.timeLogs?.map((log, index) => {
@@ -574,58 +616,59 @@ export default function ClientCard({
                         </td>
                         <td className="text-center px-4 py-2 text-[12px] font-bold">
                           <div className="flex justify-center">
-                            {!notShowAction ? (
-                              <ContextualPopup
-                                triggerIcon={
-                                  // <span className="cursor-pointer text-blue-600 underline">
-                                  //   Actions
-                                  // </span>
-                                  <FiMoreHorizontal
-                                    size={18}
-                                    className="text-black"
-                                  />
-                                }
-                                options={[
-                                  {
-                                    label: 'Edit Log',
-                                    icon: (
-                                      <Image
-                                        src={images.iconAddTask}
-                                        alt="Edit Log"
-                                        width={16}
-                                        height={16}
-                                      />
-                                    ),
-                                    onClick: () => {
-                                      setLogDefaultData(log);
-                                      setSelectedTask(task);
-                                      setShowLogModal(true);
-                                    },
-                                  },
-                                  {
-                                    label: 'Delete Log',
-                                    icon: (
-                                      <Image
-                                        src={images.iconDelete}
-                                        alt="Delete Log"
-                                        width={16}
-                                        height={16}
-                                      />
-                                    ),
-                                    onClick: () => {
-                                      setIsShowDel(true);
-                                      setDeleteWho('log');
-                                      setDelId(log?._id);
-                                    },
-                                  },
-                                ]}
-                              />
-                            ) : (
-                              <FiMoreHorizontal
-                                size={18}
-                                className="text-black"
-                              />
-                            )}
+                            <ContextualPopup
+                              triggerIcon={
+                                // <span className="cursor-pointer text-blue-600 underline">
+                                //   Actions
+                                // </span>
+                                <FiMoreHorizontal
+                                  size={18}
+                                  className="text-black"
+                                />
+                              }
+                              options={[
+                                ...(log?.creatorId === userDetail?._id
+                                  ? [
+                                      {
+                                        label: 'Edit Log',
+                                        icon: (
+                                          <Image
+                                            src={images.iconAddTask}
+                                            alt="Edit Log"
+                                            width={16}
+                                            height={16}
+                                          />
+                                        ),
+                                        onClick: () => {
+                                          console.log(
+                                            'log?.creatorId',
+                                            log?.creatorId
+                                          );
+                                          setLogDefaultData(log);
+                                          setSelectedTask(task);
+                                          setShowLogModal(true);
+                                        },
+                                      },
+                                      {
+                                        label: 'Delete Log',
+                                        icon: (
+                                          <Image
+                                            src={images.iconDelete}
+                                            alt="Delete Log"
+                                            width={16}
+                                            height={16}
+                                          />
+                                        ),
+                                        onClick: () => {
+                                          setIsShowDel(true);
+                                          setDeleteWho('log');
+                                          setDelId(log?._id);
+                                        },
+                                      },
+                                    ]
+                                  : []),
+                              ]}
+                            />
                           </div>
                         </td>
                       </tr>

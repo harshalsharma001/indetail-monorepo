@@ -21,6 +21,7 @@ import {
   getCurrentMonthLabelAndIndex,
 } from '../../../../shared/src/commonFunction/CommonFunction';
 import Image from 'next/image';
+import { useSelector } from 'react-redux';
 
 const TeamMember = () => {
   const { setIsLoading } = useContext(UserContext);
@@ -214,9 +215,11 @@ const TeamMember = () => {
                     invoice={project.invoice}
                     approvalTypeId={project.approvalTypeId}
                     projectId={project.projectId}
+                    // creatorId={project.tasks.taskCreatorId}
                     teamMembers={project.teamMembers}
                     refreshDashboard={getMemberDashboardList}
                     isMember={true}
+                    addTasksKey={project.addTasks}
                   />
                 ))
               )
