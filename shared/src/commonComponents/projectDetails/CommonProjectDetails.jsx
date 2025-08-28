@@ -226,7 +226,7 @@ export default function CommonProjectDetails({ id, isMember }) {
                 <ClientCard
                   clientName={projectDetails?.clientName}
                   project={projectDetails?.projectTitle}
-                  isProjectActive={project?.isActive}
+                  isProjectActive={projectDetails?.isActive}
                   tasks={projectDetails?.tasks}
                   projectNumber={projectDetails?.projectNumber}
                   estimate={projectDetails?.estimate}
@@ -239,7 +239,7 @@ export default function CommonProjectDetails({ id, isMember }) {
                 />
               ) : (
                 <p className="text-center text-gray-500 text-sm py-6">
-                  NO PROJECT FOUND
+                  NO PROJECT TASK FOUND
                 </p>
               )}
             </div>

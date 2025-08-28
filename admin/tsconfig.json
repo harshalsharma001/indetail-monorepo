@@ -28,7 +28,7 @@
   "include": [
     "src/**/*",
     ".next/types/**/*.ts"
-  ],
+, "../shared/src/commonComponents/ProjectList.jsx"  ],
   "exclude": [
     "node_modules",
     "dist",

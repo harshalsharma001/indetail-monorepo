@@ -70,6 +70,9 @@ export { default as ProjectTabs } from './commonComponents/projectDetails/Projec
 
 export { default as CommonTextEditor } from './commonComponents/CommonTextEditor.jsx';
 
+export { default as ProjectList } from './commonComponents/ProjectList.jsx';
+
+
 export { default as AddLogModal } from './commonModal/AddLogModal.jsx';
 
 // export { default as ToastContainer } from './utils/Toaster';
