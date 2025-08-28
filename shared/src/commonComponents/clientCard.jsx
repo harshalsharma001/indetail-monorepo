@@ -592,9 +592,19 @@ export default function ClientCard({
     try {
       setIsLoading(true);
       const response = await getAdminDuplicateProject(projectId);
+
       if (response?.code === STATUS_CODES.SUCCESS) {
         refreshDashboard();
-        router.push(`/projects/add-projects?id=${projectId}`);
+
+        const newProjectId = response?.data?.projectId;
+
+        if (newProjectId) {
+          router.push(`/projects/add-projects?id=${newProjectId}`);
+        } else {
+          toast.error('New project ID not found in response');
+        }
+
+        // router.push(`/projects/add-projects?id=${projectId}`);
       } else {
         response.code && toast.error(STATUS_MSG[response.code]);
       }
@@ -711,35 +721,37 @@ export default function ClientCard({
                         },
                       },
 
-                    {
-                      label: 'Add Client',
-                      icon: (
-                        <Image
-                          src={images.iconDelete}
-                          alt="Add Client"
-                          width={16}
-                          height={16}
-                        />
-                      ),
-                      onClick: () => setShowClientModal(true),
-                    },
+                      {
+                        label: 'Add Client',
+                        icon: (
+                          <Image
+                            src={images.iconDelete}
+                            alt="Add Client"
+                            width={16}
+                            height={16}
+                          />
+                        ),
+                        onClick: () => setShowClientModal(true),
+                      },
 
-                    {
-                      label: 'Duplicate Project',
-                      icon: (
-                        <Image
-                          src={images.duplicateImage}
-                          alt="Duplicate Project"
-                          width={16}
-                          height={16}
-                        />
-                      ),
-                      onClick: () => fetchDuplicateProject(projectId),
-                    },
-                  ]
-            }
-          />) : ""}
-
+                      {
+                        label: 'Duplicate Project',
+                        icon: (
+                          <Image
+                            src={images.duplicateImage}
+                            alt="Duplicate Project"
+                            width={16}
+                            height={16}
+                          />
+                        ),
+                        onClick: () => fetchDuplicateProject(projectId),
+                      },
+                    ]
+              }
+            />
+          ) : (
+            ''
+          )}
 
           {showTaskModal && (
             <AddTaskModal
