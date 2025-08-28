@@ -22,6 +22,7 @@ import {
   DELETE_LOG_MEMBER,
   DELETE_TASK,
   DELETE_TASK_MEMBER,
+  MEMBER_UPDATE_TASK,
 } from '../services/APIEndPoints';
 import { UserContext } from '../Context/UserContext';
 import Toster from '../utils/Toaster';
@@ -34,6 +35,7 @@ export default function ClientCard({
   clientName,
   project,
   tasks,
+  isProjectActive,
   projectNumber,
   estimate,
   addTasksKey,
@@ -78,6 +80,7 @@ export default function ClientCard({
   const renderStatusContent = (status, task) => {
     switch (status?.toLowerCase()) {
       case 'pending':
+      case 'reopen':
         return (
           <ContextualPopup
             triggerIcon={
@@ -141,7 +144,9 @@ export default function ClientCard({
                     },
                   ]),
               ...(!isMember ||
-              (isMember && userDetail?._id === task.taskCreatorId)
+              (isMember &&
+                userDetail?._id === task.taskCreatorId &&
+                addTasksKey)
                 ? [
                     {
                       label: 'Edit Task',
@@ -172,13 +177,14 @@ export default function ClientCard({
                   />
                 ),
                 onClick: () => {
-                  console.log('Mark as Complete clicked');
                   setSelectedTask(task);
                   setIsShowAlert(true);
                 },
               },
               ...(!isMember ||
-              (isMember && userDetail?._id === task.taskCreatorId)
+              (isMember &&
+                userDetail?._id === task.taskCreatorId &&
+                addTasksKey)
                 ? [
                     {
                       label: 'Delete Task',
@@ -349,10 +355,10 @@ export default function ClientCard({
                           height={16}
                         />
                       ),
-                      // onClick: () => {
-                      //   setSelectedTask(task);
-                      //   setShowLogModal(true);
-                      // },
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowLogModal(true);
+                      },
                     },
                   ]),
               ...(!isMember ||
@@ -413,15 +419,92 @@ export default function ClientCard({
 
       case 'completed':
         return (
-          <div className="bg-[#F3F9C3] rounded-full">
-            <Image
-              src={images.iconAddProject}
-              alt="Completed"
-              width={24}
-              height={24}
-              className="p-1"
-            />
-          </div>
+          <ContextualPopup
+            triggerIcon={
+              <div className="bg-[#F3F9C3] rounded-full">
+                <Image
+                  src={images.iconAddProject}
+                  alt="Completed"
+                  width={24}
+                  height={24}
+                  className="p-1"
+                />
+              </div>
+            }
+            options={[
+              ...(isMember
+                ? []
+                : [
+                    {
+                      label: 'Log Time',
+                      icon: (
+                        <Image
+                          src={images.iconInprogress}
+                          alt="Log Time"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowLogModal(true);
+                      },
+                    },
+                  ]),
+              ...(!isMember ||
+              (isMember && userDetail?._id === task.taskCreatorId)
+                ? [
+                    {
+                      label: 'Edit Task',
+                      icon: (
+                        <Image
+                          src={images.iconAddTask}
+                          alt="Edit Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowTaskModal(true);
+                      },
+                    },
+                  ]
+                : []),
+
+              {
+                label: 'Reopen Task',
+                icon: (
+                  <Image
+                    src={images.iconAddProject}
+                    alt="Complete"
+                    width={16}
+                    height={16}
+                  />
+                ),
+              },
+              ...(!isMember ||
+              (isMember && userDetail?._id === task.taskCreatorId)
+                ? [
+                    {
+                      label: 'Delete Task',
+                      icon: (
+                        <Image
+                          src={images.iconDelete}
+                          alt="Delete Task"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        setIsShowDel(true);
+                        setDelId(task?.taskId);
+                      },
+                    },
+                  ]
+                : []),
+            ]}
+          />
         );
 
       default:
@@ -464,7 +547,9 @@ export default function ClientCard({
     formData.append('status', 'completed');
 
     try {
-      const apiUrl = `${ADMIN_UPDATE_TASK}/${selectedTask?.taskId}`;
+      const apiUrl = isMember
+        ? `/${MEMBER_UPDATE_TASK}/${selectedTask?.taskId}`
+        : `${ADMIN_UPDATE_TASK}/${selectedTask?.taskId}`;
 
       const response = await changeTaskStatus(apiUrl, formData);
       setIsLoading(false);
@@ -524,91 +609,95 @@ export default function ClientCard({
             </div>
           </div>
 
-          <ContextualPopup
-            triggerIcon={
-              <Image
-                src={images.iconMenuWhite}
-                alt="menu_Icon"
-                width={24}
-                height={24}
-                className="ml-1"
-              />
-            }
-            options={
-              isMember && addTasksKey
-                ? [
-                    {
-                      label: 'Add Task',
-                      icon: (
-                        <Image
-                          src={images.iconAddTask}
-                          alt="Add Task"
-                          width={16}
-                          height={16}
-                        />
-                      ),
-                      onClick: () => setShowTaskModal(true),
-                    },
-                  ]
-                : isMember & !addTasksKey
-                ? []
-                : [
-                    {
-                      label: 'Add Task',
-                      icon: (
-                        <Image
-                          src={images.iconAddTask}
-                          alt="Add Task"
-                          width={16}
-                          height={16}
-                        />
-                      ),
-                      onClick: () => setShowTaskModal(true),
-                    },
-                    {
-                      label: 'Add Project',
-                      icon: (
-                        <Image
-                          src={images.iconAddProject}
-                          alt="Add Project"
-                          width={16}
-                          height={16}
-                        />
-                      ),
-                      onClick: () => {
-                        router.push('/projects/add-projects');
+          {!isMember || (isMember && isProjectActive) ? (
+            <ContextualPopup
+              triggerIcon={
+                <Image
+                  src={images.iconMenuWhite}
+                  alt="menu_Icon"
+                  width={24}
+                  height={24}
+                  className="ml-1"
+                />
+              }
+              options={
+                isMember && addTasksKey
+                  ? [
+                      {
+                        label: 'Add Task',
+                        icon: (
+                          <Image
+                            src={images.iconAddTask}
+                            alt="Add Task"
+                            width={16}
+                            height={16}
+                          />
+                        ),
+                        onClick: () => setShowTaskModal(true),
                       },
-                    },
-                    {
-                      label: 'Edit Project',
-                      icon: (
-                        <Image
-                          src={images.iconAddTask}
-                          alt="edit Project"
-                          width={16}
-                          height={16}
-                        />
-                      ),
-                      onClick: () => {
-                        router.push(`/projects/add-projects?id=${projectId}`);
+                    ]
+                  : isMember & !addTasksKey
+                  ? []
+                  : [
+                      {
+                        label: 'Add Task',
+                        icon: (
+                          <Image
+                            src={images.iconAddTask}
+                            alt="Add Task"
+                            width={16}
+                            height={16}
+                          />
+                        ),
+                        onClick: () => setShowTaskModal(true),
                       },
-                    },
+                      {
+                        label: 'Add Project',
+                        icon: (
+                          <Image
+                            src={images.iconAddProject}
+                            alt="Add Project"
+                            width={16}
+                            height={16}
+                          />
+                        ),
+                        onClick: () => {
+                          router.push('/projects/add-projects');
+                        },
+                      },
+                      {
+                        label: 'Edit Project',
+                        icon: (
+                          <Image
+                            src={images.iconAddTask}
+                            alt="edit Project"
+                            width={16}
+                            height={16}
+                          />
+                        ),
+                        onClick: () => {
+                          router.push(`/projects/add-projects?id=${projectId}`);
+                        },
+                      },
 
-                    {
-                      label: 'Add Client',
-                      icon: (
-                        <Image
-                          src={images.iconDelete}
-                          alt="Add Client"
-                          width={16}
-                          height={16}
-                        />
-                      ),
-                      onClick: () => setShowClientModal(true),
-                    },
-                  ]
-            }
-          />
+                      {
+                        label: 'Add Client',
+                        icon: (
+                          <Image
+                            src={images.iconDelete}
+                            alt="Add Client"
+                            width={16}
+                            height={16}
+                          />
+                        ),
+                        onClick: () => setShowClientModal(true),
+                      },
+                    ]
+              }
+            />
+          ) : (
+            ''
+          )}
 
           {showTaskModal && (
             <AddTaskModal
@@ -697,9 +786,11 @@ export default function ClientCard({
                     </td>
                     <td className="px-4 py-2 text-[12.5px] text-center">
                       <div className="flex justify-center items-center">
-                        {/* {renderStatusContent(task.taskStatus || 'NA')} */}
+                        {!isMember || (isMember && isProjectActive)
+                          ? renderStatusContent(task.taskStatus || 'NA', task)
+                          : 'Inactive'}
 
-                        {renderStatusContent(task.taskStatus || 'NA', task)}
+                        {/* {renderStatusContent(task.taskStatus || 'NA', task)} */}
                         {}
                       </div>
                     </td>
@@ -762,14 +853,6 @@ export default function ClientCard({
                             {log?.timeSheetInitials?.slice(0, 2) ?? 'NA'}
                           </td>
                           <td className="text-center px-4 py-2 text-[12px] font-bold">
-                            {console.log(
-                              'isMember',
-                              isMember,
-                              'log?.creatorId',
-                              log?.creatorId,
-                              ' userDetail?._id',
-                              userDetail?._id
-                            )}
                             <div className="flex justify-center">
                               <ContextualPopup
                                 triggerIcon={
@@ -797,10 +880,6 @@ export default function ClientCard({
                                             />
                                           ),
                                           onClick: () => {
-                                            console.log(
-                                              'log?.creatorId',
-                                              log?.creatorId
-                                            );
                                             setLogDefaultData(log);
                                             setSelectedTask(task);
                                             setShowLogModal(true);

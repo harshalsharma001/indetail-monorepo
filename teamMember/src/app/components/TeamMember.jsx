@@ -255,6 +255,7 @@ const TeamMember = () => {
                     key={index + 1}
                     clientName={client.clientName}
                     project={project.projectTitle}
+                    isProjectActive={project?.isActive}
                     tasks={project.tasks}
                     projectNumber={project.projectNumber}
                     estimate={project.estimate}
