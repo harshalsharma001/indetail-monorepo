@@ -9,6 +9,7 @@ import {
   STATUS_CODES,
   Pagination,
 } from '@in-detail/shared';
+import { fetchMemberProjectList } from '../services/APIClient';
 
 export default function ProjectList({
   title,
@@ -18,6 +19,7 @@ export default function ProjectList({
   images,
   cardBgClass = 'bg-nuteralGrey',
   infoBarClass = 'bg-blue text-white',
+  isMember
 }) {
   const router = useRouter();
   const { setIsLoading } = useContext(UserContext);
@@ -28,6 +30,8 @@ export default function ProjectList({
   const [limit] = useState(50);
   const [offset, setOffset] = useState(0);
   const [totalRecords, setTotalRecords] = useState(0);
+
+  console.log("isMember",isMember)
 
   const getProjectList = useCallback(async () => {
     try {
@@ -42,7 +46,12 @@ export default function ProjectList({
         projectType,
         page: offset + 1,
       };
-      const response = await fetchProjectList(params);
+      // const response = await fetchProjectList(params);
+
+         const response = isMember
+      ? await fetchMemberProjectList(params)
+      : await fetchProjectList(params);
+
       if (response?.code === STATUS_CODES.SUCCESS) {
         setProjectList(response.data?.projectList);
         setTotalRecords(response?.data?.totalCounts || 0);
@@ -74,6 +83,8 @@ export default function ProjectList({
   };
 
 
+
+  
 
   return (
     <LayoutComponent>

@@ -35,7 +35,6 @@ export default function SingleProject({ id }) {
 
   const handleMonthSelect = (value) => {
     setSelectedMonth(value);
-    setCurrentPage(1);
   };
 
   const pathname = usePathname();
@@ -52,29 +51,44 @@ export default function SingleProject({ id }) {
     router.push('/');
   };
 
-  const getClientProjectsDetails = useCallback(async (projectId) => {
-    try {
-      setIsLoading(true);
-      const response = await fetchClientProjectDetails(projectId);
+  console.log('selectedMonth', selectedMonth);
 
-      if (response?.data?.code === STATUS_CODES.SUCCESS) {
-        setHeaderData(response?.data?.data?.headerData);
-        setProjectDetails(response?.data?.data?.timesheetData);
-      } else {
-        response.code && toast.error(STATUS_MSG[response.code]);
+  const getClientProjectsDetails = useCallback(
+    async (projectId) => {
+      try {
+        setIsLoading(true);
+
+        const params = {
+          monthYear: selectedMonth,
+        };
+        const response = await fetchClientProjectDetails(projectId, params);
+
+        if (response?.data?.code === STATUS_CODES.SUCCESS) {
+          setHeaderData(response?.data?.data?.headerData);
+          setProjectDetails(response?.data?.data?.timesheetData);
+        } else {
+          response.code && toast.error(STATUS_MSG[response.code]);
+        }
+      } catch (error) {
+        console.error('Error fetching client:', error);
+      } finally {
+        setIsLoading(false);
       }
-    } catch (error) {
-      console.error('Error fetching client:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+    },
+    [selectedMonth, projectId]
+  );
+
+  // useEffect(() => {
+  //   if (projectId) {
+  //     getClientProjectsDetails(projectId);
+  //   }
+  // }, [projectId, getClientProjectsDetails]);
 
   useEffect(() => {
-    if (projectId) {
+    if (projectId && selectedMonth) {
       getClientProjectsDetails(projectId);
     }
-  }, [projectId, getClientProjectsDetails]);
+  }, [projectId, selectedMonth, getClientProjectsDetails]);
 
   // dynamic matrix card data
   const matrixMetrics = [
@@ -168,7 +182,6 @@ export default function SingleProject({ id }) {
         return <span className="text-[12px]">{status || 'NA'}</span>;
     }
   };
-
 
   return (
     <>

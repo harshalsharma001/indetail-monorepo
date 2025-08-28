@@ -66,7 +66,7 @@ export const MEMBER_PROJECTS_NOTES = `${MEMBER_BASE}/project`;
 
 export const MEMBER_PROJECTS_DETAILS = `${MEMBER_BASE}/project`;
 
-// export const ADMIN_MEMBER_PROJECT_LIST = `${ADMIN_BASE}/project`;
+export const MEMBER_PROJECTS_LIST = `${MEMBER_BASE}/project`;
 
 //client side api======
 const CLIENT_BASE = '/client';
