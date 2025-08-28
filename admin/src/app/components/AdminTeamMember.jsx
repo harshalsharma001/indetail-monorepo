@@ -177,12 +177,11 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
             {dashboardMemberData?.projectsList?.length > 0 ? (
               dashboardMemberData?.projectsList.map((client, index) =>
                 client.projects.map((project, index) => (
-                  
-                 
-                   <ClientCard
+                  <ClientCard
                     key={index + 1}
                     clientName={client.clientName}
                     project={project.projectTitle}
+                    isProjectActive={project?.isActive}
                     tasks={project.tasks}
                     projectNumber={project.projectNumber}
                     estimate={project.estimate}
@@ -190,11 +189,9 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
                     approvalTypeId={project.approvalTypeId}
                     projectId={project.projectId}
                     teamMembers={project.teamMembers}
-                  
                     refreshDashboard={getAdminDashboardDetails}
                     memberId={memberId}
                   />
-               
                 ))
               )
             ) : (

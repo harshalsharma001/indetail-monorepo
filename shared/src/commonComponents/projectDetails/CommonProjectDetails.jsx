@@ -33,9 +33,6 @@ export default function CommonProjectDetails({ id, isMember }) {
 
   const [taskStatus, setTaskStatus] = useState(null);
 
-
-
-
   // function for fecthing tiesheet data
   // const getAdminProjectsDetails = useCallback(async (id) => {
   //   try {
@@ -209,13 +206,13 @@ export default function CommonProjectDetails({ id, isMember }) {
             setActiveTab={setActiveTab}
             isMember={isMember}
             projectDetails={projectDetails}
-             currentStatus={taskStatus}  
-  onStatusChange={(status) => {
-    setTaskStatus(status);
-    if (activeTab === 'TIMESHEET' && id) {
-      getAdminProjectsDetails(id, status);
-    }
-  }}
+            currentStatus={taskStatus}
+            onStatusChange={(status) => {
+              setTaskStatus(status);
+              if (activeTab === 'TIMESHEET' && id) {
+                getAdminProjectsDetails(id, status);
+              }
+            }}
             // onStatusChange={(status) => {
             //   if (activeTab === 'TIMESHEET' && id) {
             //     getAdminProjectsDetails(id, status);
@@ -229,6 +226,7 @@ export default function CommonProjectDetails({ id, isMember }) {
                 <ClientCard
                   clientName={projectDetails?.clientName}
                   project={projectDetails?.projectTitle}
+                  isProjectActive={project?.isActive}
                   tasks={projectDetails?.tasks}
                   projectNumber={projectDetails?.projectNumber}
                   estimate={projectDetails?.estimate}
