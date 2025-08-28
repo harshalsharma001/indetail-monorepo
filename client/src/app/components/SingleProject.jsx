@@ -26,6 +26,30 @@ export default function SingleProject({ id }) {
 
   const [selectedMonth, setSelectedMonth] = useState();
 
+  const formatToDDMMYYYY = (dateString) => {
+    if (!dateString) return '';
+
+    const date = new Date(dateString);
+
+    // Ensure it's a valid date
+    if (isNaN(date.getTime())) return '';
+
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+    const year = date.getFullYear();
+
+    return `${day}-${month}-${year}`;
+  };
+
+  const returnColor = (value) => {
+    if (String(value)?.includes('-')) {
+      return 'text-[#ff0000]';
+    } else if (String(value) === '00:00') {
+      return 'text-[#000000]';
+    } else {
+      return 'text-[#2489b3]';
+    }
+  };
 
   useEffect(() => {
     const now = new Date();
@@ -51,7 +75,6 @@ export default function SingleProject({ id }) {
   const handleClick = () => {
     router.push('/');
   };
-
 
   const getClientProjectsDetails = useCallback(
     async (projectId) => {
@@ -117,7 +140,9 @@ export default function SingleProject({ id }) {
   const getRowColor = (status) => {
     switch (status) {
       case 'completed':
-        return 'bg-yellow';
+        return 'bg-[#e6efb5]';
+      case 'pending':
+        return 'bg-[#E0F2F9]';
       default:
         return 'bg-lightWhite';
     }
@@ -348,47 +373,151 @@ export default function SingleProject({ id }) {
 
                             <tbody>
                               {projectDetails?.tasks?.length > 0 ? (
-                                projectDetails.tasks.map((task) => (
-                                  <tr
-                                    key={task?.taskId}
-                                    className={`${getRowColor(
-                                      task.taskStatus
-                                    )} text-black transition-all duration-200 border-b border-gray-300`}
-                                  >
-                                    <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
-                                      {task.description || 'NA'}
-                                    </td>
+                                projectDetails?.tasks?.map((task, index) => {
+                                  return (
+                                    <React.Fragment key={index}>
+                                      <tr
+                                        className={`${getRowColor(
+                                          task.taskStatus
+                                        )} text-black transition-all duration-200 border-b border-gray-300`}
+                                      >
+                                        <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                                          {task.description || 'NA'}
+                                        </td>
 
-                                    <td className="px-4 py-2 text-center">
-                                      <div className="flex justify-center items-center">
-                                        {renderStatusContent(
-                                          task.taskStatus || 'NA',
-                                          task
-                                        )}
-                                      </div>
-                                    </td>
+                                        <td className="px-4 py-2 text-center">
+                                          <div className="flex justify-center items-center">
+                                            {renderStatusContent(
+                                              task.taskStatus || 'NA',
+                                              task
+                                            )}
+                                          </div>
+                                        </td>
 
-                                    <td className="text-center px-4 py-2 text-[12px] font-bold">
-                                      {task.taskLogged ?? 'NA'}
-                                    </td>
+                                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                          {task.taskLogged ?? 'NA'}
+                                        </td>
 
-                                    <td className="text-center px-4 py-2 text-[12px] font-bold">
-                                      {task.taskBillable ?? 'NA'}
-                                    </td>
+                                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                          {task.taskBillable ?? 'NA'}
+                                        </td>
 
-                                    <td className="text-center px-4 py-2 text-[12px] font-bold">
-                                      {task.variance ?? 'NA'}
-                                    </td>
+                                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                          {task.variance ?? 'NA'}
+                                        </td>
 
-                                    <td className="text-center px-4 py-2 text-[12px] font-bold">
-                                      {task?.tm ? task?.tm?.slice(0, 2) : ''}
-                                    </td>
+                                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                          {task?.tm
+                                            ? task?.tm?.slice(0, 2)
+                                            : ''}
+                                        </td>
 
-                                    <td className="text-center px-4 py-2 text-[12px] font-medium">
-                                      {task.invoice ?? 'NA'}
-                                    </td>
-                                  </tr>
-                                ))
+                                        <td className="text-center px-4 py-2 text-[12px] font-medium">
+                                          {task.invoice ?? 'NA'}
+                                        </td>
+                                      </tr>
+
+                                      {task?.timeLogs?.map((log, index) => {
+                                        return (
+                                          task?.timeLogs[0]?.variance !==
+                                            null && (
+                                            <tr
+                                              key={
+                                                log?._id ||
+                                                `${
+                                                  task?._id || 'task'
+                                                }-log-${index}`
+                                              }
+                                              className="bg-[#f6f2bb] text-black transition-all duration-200 border-b border-gray-300"
+                                            >
+                                              <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                                                {log?.note || 'NA'}
+                                              </td>
+                                              <td className="px-4 py-2 text-[12.5px] text-center">
+                                                {formatToDDMMYYYY(log?.date) ||
+                                                  'NA'}
+                                              </td>
+                                              <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                                {log?.actualHours ?? 'NA'}
+                                              </td>
+                                              <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                                {log?.billableHours ?? 'NA'}
+                                              </td>
+                                              <td
+                                                className={`text-center px-4 py-2 text-[12px] font-bold ${returnColor(
+                                                  log?.variance
+                                                )}`}
+                                              >
+                                                {log?.variance ?? 'NA'}
+                                              </td>
+                                              <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                                {log?.timeSheetInitials?.slice(
+                                                  0,
+                                                  2
+                                                ) ?? 'NA'}
+                                              </td>
+                                              <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                                {/* <div className="flex justify-center">
+                              <ContextualPopup
+                                triggerIcon={
+                                  // <span className="cursor-pointer text-blue-600 underline">
+                                  //   Actions
+                                  // </span>
+                                  <FiMoreHorizontal
+                                    size={18}
+                                    className="text-black"
+                                  />
+                                }
+                                options={[
+                                  ...(!isMember ||
+                                  (isMember &&
+                                    log?.creatorId === userDetail?._id)
+                                    ? [
+                                        {
+                                          label: 'Edit Log',
+                                          icon: (
+                                            <Image
+                                              src={images.iconAddTask}
+                                              alt="Edit Log"
+                                              width={16}
+                                              height={16}
+                                            />
+                                          ),
+                                          onClick: () => {
+                                            setLogDefaultData(log);
+                                            setSelectedTask(task);
+                                            setShowLogModal(true);
+                                          },
+                                        },
+                                        {
+                                          label: 'Delete Log',
+                                          icon: (
+                                            <Image
+                                              src={images.iconDelete}
+                                              alt="Delete Log"
+                                              width={16}
+                                              height={16}
+                                            />
+                                          ),
+                                          onClick: () => {
+                                            setIsShowDel(true);
+                                            setDeleteWho('log');
+                                            setDelId(log?._id);
+                                          },
+                                        },
+                                      ]
+                                    : []),
+                                ]}
+                              />
+                            </div> */}
+                                              </td>
+                                            </tr>
+                                          )
+                                        );
+                                      })}
+                                    </React.Fragment>
+                                  );
+                                })
                               ) : (
                                 <tr>
                                   <td
