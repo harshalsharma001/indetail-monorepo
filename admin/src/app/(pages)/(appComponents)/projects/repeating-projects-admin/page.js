@@ -1,5 +1,4 @@
-import ProjectList from "@/app/components/ProjectList";
-import { CommonLayout, images } from "@in-detail/shared";
+import { CommonLayout, images, ProjectList } from "@in-detail/shared";
 
 export default function RepeatingProjectsAdmin() {
   return (

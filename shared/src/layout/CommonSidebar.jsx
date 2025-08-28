@@ -122,8 +122,8 @@ export default function CommonSidebar({ setIsOpen, isOpen }) {
               setIsOpen={setIsOpen}
             />
             <NavLink
-              // href="/projects"
-              href=""
+              href="/projects"
+              // href=""
               matchPath="/projects"
               icon={<MdDashboard />}
               label="Projects"

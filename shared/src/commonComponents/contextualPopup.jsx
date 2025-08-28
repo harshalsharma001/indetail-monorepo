@@ -16,7 +16,7 @@ function ContextualPopup({ triggerIcon, options = [] }) {
       {(close) => (
         // <div className="bg-yellow w-[132px] py-0.5 px-0.5">
                <div
-  className={`bg-yellow w-[132px] px-0.5 transition-all overflow-hidden ${
+  className={`bg-yellow w-[150px] px-0.5 transition-all overflow-hidden ${
     options.length === 0 ? 'py-0' : 'py-0.5 '
   }`}
 >
