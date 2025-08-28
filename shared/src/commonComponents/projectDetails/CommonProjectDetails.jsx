@@ -226,7 +226,7 @@ export default function CommonProjectDetails({ id, isMember }) {
                 <ClientCard
                   clientName={projectDetails?.clientName}
                   project={projectDetails?.projectTitle}
-                  isProjectActive={project?.isActive}
+                  isProjectActive={projectDetails?.isActive}
                   tasks={projectDetails?.tasks}
                   projectNumber={projectDetails?.projectNumber}
                   estimate={projectDetails?.estimate}
