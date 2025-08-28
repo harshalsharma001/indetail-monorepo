@@ -21,12 +21,14 @@ import { Controller } from 'react-hook-form';
 import FormDropdown from './FormDropdown';
 const AddLogModal = ({
   onClose,
+  teamMembers,
   projectId,
   selectedTask,
   onSuccess,
   logDefaultData,
   memberId,
   isMember,
+  isShowMemberLog,
 }) => {
   const {
     register,
@@ -374,6 +376,31 @@ const AddLogModal = ({
             {errors.description.message}
           </p>
         )}
+
+        {isShowMemberLog && (
+          <div className="w-full">
+            <Controller
+              name="MembersList"
+              control={control}
+              rules={{ required: 'Member is required' }}
+              render={({ field }) => (
+                <FormDropdown
+                  label="Logged By"
+                  placeholder="Select Member"
+                  options={generateHoursOptionsForBill()}
+                  {...field}
+                />
+              )}
+            />
+
+            {errors.MembersList && (
+              <p className="text-red-500 text-xs mt-1">
+                {errors.MembersList.message}
+              </p>
+            )}
+          </div>
+        )}
+
         {/* Buttons */}
         <div className="flex justify-between items-center mt-3">
           <button

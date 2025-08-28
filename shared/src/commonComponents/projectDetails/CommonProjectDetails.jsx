@@ -20,7 +20,11 @@ import {
   fetchAdminProjectsNotes,
 } from '../../services/APIClient';
 
-export default function CommonProjectDetails({ id, isMember }) {
+export default function CommonProjectDetails({
+  id,
+  isMember,
+  isShowMemberLog,
+}) {
   const { setIsLoading } = useContext(UserContext);
   const [activeTab, setActiveTab] = useState('TIMESHEET');
   const [notesData, setNotesData] = useState([]);
@@ -238,6 +242,7 @@ export default function CommonProjectDetails({ id, isMember }) {
                     getAdminProjectsDetails(id, taskStatus);
                   }}
                   memberId={id}
+                  isShowMemberLog={isShowMemberLog}
                 />
               ) : (
                 <p className="text-center text-gray-500 text-sm py-6">
