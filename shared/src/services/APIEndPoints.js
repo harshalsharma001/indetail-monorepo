@@ -44,6 +44,8 @@ export const ADMIN_SAVE_PROJECT_NOTES = `${ADMIN_BASE}/project/notes`;
 export const ADMIN_DELETE_PROJECT_NOTE = `${ADMIN_BASE}/project/note`;
 export const ADMIN_DELETE_PROJECT_NOTE_FILES = `${ADMIN_BASE}/project/notes`;
 
+export const ADMIN_DUPLICATE_PROJECT = `${ADMIN_BASE}/project`;
+
 //==========member side apis==========
 const MEMBER_BASE = 'member';
 export const MEMBER_TASK_DETAILS = `${MEMBER_BASE}/task`;

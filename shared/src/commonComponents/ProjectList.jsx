@@ -19,7 +19,7 @@ export default function ProjectList({
   images,
   cardBgClass = 'bg-nuteralGrey',
   infoBarClass = 'bg-blue text-white',
-  isMember
+  isMember,
 }) {
   const router = useRouter();
   const { setIsLoading } = useContext(UserContext);
@@ -31,7 +31,6 @@ export default function ProjectList({
   const [offset, setOffset] = useState(0);
   const [totalRecords, setTotalRecords] = useState(0);
 
-  console.log("isMember",isMember)
 
   const getProjectList = useCallback(async () => {
     try {
@@ -48,9 +47,9 @@ export default function ProjectList({
       };
       // const response = await fetchProjectList(params);
 
-         const response = isMember
-      ? await fetchMemberProjectList(params)
-      : await fetchProjectList(params);
+      const response = isMember
+        ? await fetchMemberProjectList(params)
+        : await fetchProjectList(params);
 
       if (response?.code === STATUS_CODES.SUCCESS) {
         setProjectList(response.data?.projectList);
@@ -82,10 +81,6 @@ export default function ProjectList({
     setOffset(selected);
   };
 
-
-
-  
-
   return (
     <LayoutComponent>
       <div className="mx-auto w-full">
@@ -116,22 +111,25 @@ export default function ProjectList({
                     className="bg-versionGray rounded-md pl-10 pr-4 py-2 focus:outline-none focus:ring-0 placeholder-black text-black text-[13px] font-figtree w-36"
                   />
                 </div>
-                <button
-                  onClick={() =>
-                    router.push(`${addProjectRoute}?type=${projectType}`)
-                  }
-                  className="flex items-center gap-2 px-2 sm:px-4 py-2 bg-ghostWhite text-black rounded-md text-[13px] font-helvetica "
-                >
-                  <span>Add Project</span>
-                  <div className="w-[18px] h-[18px] sm:w-[20px] sm:h-[20px] relative">
-                    <Image
-                      src={images.iconAdd}
-                      alt="icon add"
-                      fill
-                      className="object-contain ml-0.5 sm:ml-1.5"
-                    />
-                  </div>
-                </button>
+
+                {!isMember && (
+                  <button
+                    onClick={() =>
+                      router.push(`${addProjectRoute}?type=${projectType}`)
+                    }
+                    className="flex items-center gap-2 px-2 sm:px-4 py-2 bg-ghostWhite text-black rounded-md text-[13px] font-helvetica "
+                  >
+                    <span>Add Project</span>
+                    <div className="w-[18px] h-[18px] sm:w-[20px] sm:h-[20px] relative">
+                      <Image
+                        src={images.iconAdd}
+                        alt="icon add"
+                        fill
+                        className="object-contain ml-0.5 sm:ml-1.5"
+                      />
+                    </div>
+                  </button>
+                )}
               </div>
             </div>
             {/* Tabs Section */}
@@ -165,18 +163,21 @@ export default function ProjectList({
                 <div
                   key={project?.projectId}
                   className={`${cardBgClass} rounded-lg pr-4 pb-4 pt-4 pl-0 cursor-pointer`}
-                  onClick={() => handleProjectClick(project?.projectId)}
+                  // onClick={() => handleProjectClick(project?.projectId)}
+
+                  onClick={() => {
+                    if (!isMember) handleProjectClick(project?.projectId);
+                  }}
                 >
                   <h3 className="text-[24px] font-helvetica font-normal text-black ml-4 mb-3 uppercase ">
                     {project?.clientName}
-
                   </h3>
                   <div
                     className={`${infoBarClass} px-4 py-2 flex flex-wrap gap-4 items-center`}
                   >
                     <span
                       onClick={(e) => {
-                        e.stopPropagation(); // prevent parent click from firing
+                        e.stopPropagation();
                         handleProjectClickForDetails(project?.projectId);
                       }}
                       className="text-[14px] font-figtree font-bold uppercase"

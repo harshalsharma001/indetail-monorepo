@@ -49,6 +49,7 @@ import {
   MEMBER_SAVE_LOG_TIME,
   MEMBER_PROJECTS_NOTES,
   MEMBER_PROJECTS_LIST,
+  ADMIN_DUPLICATE_PROJECT,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -509,18 +510,18 @@ export const deleteProjectNoteFile = async (noteId, fileId) => {
 //   } catch (error) {}
 // };
 
-
 export const fetchClientProjectDetails = async (id, params = {}) => {
   try {
-  
-    const response = await getMethod(`${CLIENT_PROJECTS_DETAILS}/${id}`, params);
+    const response = await getMethod(
+      `${CLIENT_PROJECTS_DETAILS}/${id}`,
+      params
+    );
     return response;
   } catch (error) {
     console.error('Error in fetchClientProjectDetails:', error);
     throw error;
   }
 };
-
 
 export const memberAddNewTask = async (data) => {
   try {
@@ -543,6 +544,7 @@ export const memberFetchTask = async (id) => {
     return response;
   } catch (error) {}
 };
+
 export const memberDeleteTask = async (id) => {
   try {
     const response = await deleteMethod(`${MEMBER_DELETE_TASK}/${id}`);
@@ -550,13 +552,25 @@ export const memberDeleteTask = async (id) => {
   } catch (error) {}
 };
 
-
 export const fetchMemberProjectList = async (data) => {
   try {
     const response = await getMethod(MEMBER_PROJECTS_LIST, data);
     return response?.data || [];
   } catch (error) {
     console.error('Error fetching client list:', error);
+    return [];
+  }
+};
+
+// add duplicate project api
+export const getAdminDuplicateProject = async (id) => {
+  try {
+    const response = await getMethod(
+      `${ADMIN_DUPLICATE_PROJECT}/${id}/duplicate`
+    );
+    return response?.data || [];
+  } catch (error) {
+    console.error('Error duplicating project', error);
     return [];
   }
 };

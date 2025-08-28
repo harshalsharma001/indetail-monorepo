@@ -239,7 +239,7 @@ export default function CommonProjectDetails({ id, isMember }) {
                 />
               ) : (
                 <p className="text-center text-gray-500 text-sm py-6">
-                  NO PROJECT FOUND
+                  NO PROJECT TASK FOUND
                 </p>
               )}
             </div>

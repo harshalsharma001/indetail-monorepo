@@ -26,6 +26,7 @@ export default function SingleProject({ id }) {
 
   const [selectedMonth, setSelectedMonth] = useState();
 
+
   useEffect(() => {
     const now = new Date();
     const year = now.getFullYear();
@@ -51,7 +52,6 @@ export default function SingleProject({ id }) {
     router.push('/');
   };
 
-  console.log('selectedMonth', selectedMonth);
 
   const getClientProjectsDetails = useCallback(
     async (projectId) => {
@@ -345,48 +345,60 @@ export default function SingleProject({ id }) {
                                 <th className="text-center">INVOICE</th>
                               </tr>
                             </thead>
+
                             <tbody>
-                              {projectDetails?.tasks?.map((task) => (
-                                <tr
-                                  key={task?.taskId}
-                                  className={`${getRowColor(
-                                    task.taskStatus
-                                  )} text-black transition-all duration-200 border-b border-gray-300`}
-                                >
-                                  <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
-                                    {task.description || 'NA'}
-                                  </td>
+                              {projectDetails?.tasks?.length > 0 ? (
+                                projectDetails.tasks.map((task) => (
+                                  <tr
+                                    key={task?.taskId}
+                                    className={`${getRowColor(
+                                      task.taskStatus
+                                    )} text-black transition-all duration-200 border-b border-gray-300`}
+                                  >
+                                    <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                                      {task.description || 'NA'}
+                                    </td>
 
-                                  <td className="px-4 py-2 text-center">
-                                    <div className="flex justify-center items-center">
-                                      {renderStatusContent(
-                                        task.taskStatus || 'NA',
-                                        task
-                                      )}
-                                    </div>
-                                  </td>
+                                    <td className="px-4 py-2 text-center">
+                                      <div className="flex justify-center items-center">
+                                        {renderStatusContent(
+                                          task.taskStatus || 'NA',
+                                          task
+                                        )}
+                                      </div>
+                                    </td>
 
-                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
-                                    {task.taskLogged ?? 'NA'}
-                                  </td>
+                                    <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                      {task.taskLogged ?? 'NA'}
+                                    </td>
 
-                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
-                                    {task.taskBillable ?? 'NA'}
-                                  </td>
+                                    <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                      {task.taskBillable ?? 'NA'}
+                                    </td>
 
-                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
-                                    {task.variance ?? 'NA'}
-                                  </td>
+                                    <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                      {task.variance ?? 'NA'}
+                                    </td>
 
-                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
-                                    {task?.tm ? task?.tm?.slice(0, 2) : ''}
-                                  </td>
+                                    <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                      {task?.tm ? task?.tm?.slice(0, 2) : ''}
+                                    </td>
 
-                                  <td className="text-center px-4 py-2 text-[12px] font-medium">
-                                    {task.invoice ?? 'NA'}
+                                    <td className="text-center px-4 py-2 text-[12px] font-medium">
+                                      {task.invoice ?? 'NA'}
+                                    </td>
+                                  </tr>
+                                ))
+                              ) : (
+                                <tr>
+                                  <td
+                                    colSpan={7}
+                                    className="text-center py-6 text-gray-500 text-[13px] font-medium"
+                                  >
+                                    No task found
                                   </td>
                                 </tr>
-                              ))}
+                              )}
                             </tbody>
                           </table>
                         </div>

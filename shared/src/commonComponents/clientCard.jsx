@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import ContextualPopup from './contextualPopup';
 import { images } from '../utils/Images';
-import React, { useContext, useState } from 'react';
+import React, { useCallback, useContext, useState } from 'react';
 import AddTaskModal from '../commonModal/AddTaskModal';
 import AddLogModal from '../commonModal/AddLogModal';
 import {
@@ -12,8 +12,8 @@ import {
 import DeleteConfirmationModal from './DeleteConfirmationModal';
 import {
   changeTaskStatus,
-  deleteAdminClient,
   deleteTask,
+  getAdminDuplicateProject,
 } from '../services/APIClient';
 import { STATUS_CODES } from '../utils/statusCode';
 import {
@@ -30,6 +30,8 @@ import { FiMoreHorizontal } from 'react-icons/fi';
 import { useRouter } from 'next/navigation';
 import { useSelector } from 'react-redux';
 import AlertBeforeStatusChange from './AlertBeforeStatusChange';
+import { toast } from 'react-toastify';
+import { STATUS_MSG } from '../utils/statusMsg';
 
 export default function ClientCard({
   clientName,
@@ -49,11 +51,12 @@ export default function ClientCard({
 }) {
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
+  const userDetail = useSelector((state) => state.user.userDetail);
+
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showLogModal, setShowLogModal] = useState(false);
   const [logDefaultData, setLogDefaultData] = useState({});
 
-  const [showProjectModal, setShowProjectModal] = useState(false);
   const [showClientModal, setShowClientModal] = useState(false);
 
   const [selectedTask, setSelectedTask] = useState(null);
@@ -77,7 +80,6 @@ export default function ClientCard({
         return 'bg-lightWhite';
     }
   };
-  const userDetail = useSelector((state) => state.user.userDetail);
 
   const renderStatusContent = (status, task) => {
     switch (status?.toLowerCase()) {
@@ -581,13 +583,27 @@ export default function ClientCard({
     }
   };
 
-  // const handleProjectClick = () => {
-  //   router.push('/project-details');
-  // };
-
   const handleProjectClick = (projectId) => {
     router.push(`/project-details/${projectId}`);
   };
+
+  // function for create duplicate project
+  const fetchDuplicateProject = useCallback(async (projectId) => {
+    try {
+      setIsLoading(true);
+      const response = await getAdminDuplicateProject(projectId);
+      if (response?.code === STATUS_CODES.SUCCESS) {
+        refreshDashboard();
+        router.push(`/projects/add-projects?id=${projectId}`);
+      } else {
+        response.code && toast.error(STATUS_MSG[response.code]);
+      }
+    } catch (error) {
+      console.error('Error fetching client:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
   return (
     <div>
@@ -695,24 +711,35 @@ export default function ClientCard({
                         },
                       },
 
-                      {
-                        label: 'Add Client',
-                        icon: (
-                          <Image
-                            src={images.iconDelete}
-                            alt="Add Client"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => setShowClientModal(true),
-                      },
-                    ]
-              }
-            />
-          ) : (
-            ''
-          )}
+                    {
+                      label: 'Add Client',
+                      icon: (
+                        <Image
+                          src={images.iconDelete}
+                          alt="Add Client"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => setShowClientModal(true),
+                    },
+
+                    {
+                      label: 'Duplicate Project',
+                      icon: (
+                        <Image
+                          src={images.duplicateImage}
+                          alt="Duplicate Project"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => fetchDuplicateProject(projectId),
+                    },
+                  ]
+            }
+          />) : ""}
+
 
           {showTaskModal && (
             <AddTaskModal
