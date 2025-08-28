@@ -47,6 +47,7 @@ import {
   ADMIN_PROJECTS_DETAILS,
   MEMBER_PROJECTS_DETAILS,
   MEMBER_SAVE_LOG_TIME,
+  MEMBER_PROJECTS_NOTES,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -421,21 +422,51 @@ export const fetchMemberDashboardList = async (params) => {
   }
 };
 
-export const fetchAdminProjectDetails = async (id, isMember) => {
+// export const fetchAdminProjectDetails = async (id, isMember) => {
+//   try {
+//     const url = isMember
+//       ? `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
+//       : `${ADMIN_PROJECTS_DETAILS}/${id}/timesheet`;
+//     const response = await getMethod(url);
+//     return response;
+//   } catch (error) {}
+// };
+
+export const fetchAdminProjectDetails = async (id, isMember, taskStatus) => {
   try {
     const url = isMember
       ? `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
       : `${ADMIN_PROJECTS_DETAILS}/${id}/timesheet`;
-    const response = await getMethod(url);
+
+    const query = taskStatus ? `?taskStatus=${taskStatus}` : '';
+    const response = await getMethod(`${url}${query}`);
+
     return response;
-  } catch (error) {}
+  } catch (error) {
+    console.error('Error fetching project details:', error);
+  }
 };
 
-export const fetchAdminProjectsNotes = async (id, page) => {
+export const changeTaskStatus = async (url, data) => {
   try {
-    const response = await getMethod(
-      `${ADMIN_PROJECT_NOTES}/${id}/notes?page=${page}`
-    );
+    const response = await patchMethod(url, data);
+
+    return response;
+  } catch (error) {
+    console.error('Error fetching project details:', error);
+  }
+};
+
+export const fetchAdminProjectsNotes = async (id, page, isMember) => {
+  try {
+    // const response = await getMethod(
+    //   `${ADMIN_PROJECT_NOTES}/${id}/notes?page=${page}`
+    // );
+
+    const url = isMember
+      ? `${MEMBER_PROJECTS_NOTES}/${id}/notes?page=${page}`
+      : `${ADMIN_PROJECT_NOTES}/${id}/notes?page=${page}`;
+    const response = await getMethod(url);
     return response;
   } catch (error) {
     console.error('Error fetching project notes:', error);
@@ -512,15 +543,6 @@ export const memberFetchTask = async (id) => {
 export const memberDeleteTask = async (id) => {
   try {
     const response = await deleteMethod(`${MEMBER_DELETE_TASK}/${id}`);
-    return response;
-  } catch (error) {}
-};
-
-export const fetchMemberProjectDetails = async (id) => {
-  try {
-    const response = await getMethod(
-      `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
-    );
     return response;
   } catch (error) {}
 };

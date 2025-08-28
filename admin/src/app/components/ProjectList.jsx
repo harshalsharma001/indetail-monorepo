@@ -66,14 +66,14 @@ export default function ProjectList({
   const handleProjectClick = (id) => {
     router.push(`${addProjectRoute}?id=${id}`);
   };
-
+  const handleProjectClickForDetails = (id) => {
+    router.push(`/project-details/${id}`);
+  };
   const handlePageChange = ({ selected }) => {
     setOffset(selected);
   };
 
-  const handleProjectClickForDetails = (id) => {
-    router.push(`/project-details/${id}`);
-  };
+
 
   return (
     <LayoutComponent>
@@ -158,6 +158,7 @@ export default function ProjectList({
                 >
                   <h3 className="text-[24px] font-helvetica font-normal text-black ml-4 mb-3 uppercase ">
                     {project?.clientName}
+
                   </h3>
                   <div
                     className={`${infoBarClass} px-4 py-2 flex flex-wrap gap-4 items-center`}

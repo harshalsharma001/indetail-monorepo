@@ -172,3 +172,14 @@ export const formatMonthYear = (dateString) => {
     return 'NA';
   }
 };
+
+
+export const hasHtmlContent = (htmlString) => {
+    if (!htmlString) return false; // null, undefined, empty string
+
+    // Remove HTML tags
+    const text = htmlString?.replace(/<[^>]*>/g, '')?.trim();
+
+    // Check if there is any text left
+    return text?.length > 0;
+  };

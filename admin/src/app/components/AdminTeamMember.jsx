@@ -4,7 +4,6 @@ import {
   CommonLayout,
   images,
   MatrixCard,
-  MonthDropdown,
   ProgressBar,
   STATUS_CODES,
   UserContext,
@@ -158,7 +157,6 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
             metrics={matrixMetrics}
             className="px-3 sm:px-6 md:px-8 mt-4"
           />
-
           <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
             <ProgressBar
               totalTargetHours={dashboarHeaderdData?.totalTargetHours}
@@ -183,6 +181,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
                     key={index + 1}
                     clientName={client.clientName}
                     project={project.projectTitle}
+                    isProjectActive={project?.isActive}
                     tasks={project.tasks}
                     projectNumber={project.projectNumber}
                     estimate={project.estimate}

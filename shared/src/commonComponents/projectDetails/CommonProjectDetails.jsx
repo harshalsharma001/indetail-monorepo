@@ -13,8 +13,7 @@ import {
   STATUS_CODES,
   UserContext,
 } from '@in-detail/shared';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+
 import { useCallback, useContext, useEffect, useState } from 'react';
 import {
   fetchAdminProjectDetails,
@@ -32,24 +31,51 @@ export default function CommonProjectDetails({ id, isMember }) {
   const [headerdData, setHeaderData] = useState({});
   const [projectDetails, setProjectDetails] = useState({});
 
-  // function for fecthing tiesheet data
-  const getAdminProjectsDetails = useCallback(async (id) => {
-    try {
-      setIsLoading(true);
-      const response = await fetchAdminProjectDetails(id, isMember);
+  const [taskStatus, setTaskStatus] = useState(null);
 
-      if (response?.data?.code === STATUS_CODES.SUCCESS) {
-        setHeaderData(response?.data?.data?.headerData);
-        setProjectDetails(response?.data?.data?.timesheetData);
-      } else {
-        response.code && toast.error(STATUS_MSG[response.code]);
+  // function for fecthing tiesheet data
+  // const getAdminProjectsDetails = useCallback(async (id) => {
+  //   try {
+  //     setIsLoading(true);
+  //     const response = await fetchAdminProjectDetails(id, isMember);
+
+  //     if (response?.data?.code === STATUS_CODES.SUCCESS) {
+  //       setHeaderData(response?.data?.data?.headerData);
+  //       setProjectDetails(response?.data?.data?.timesheetData);
+  //     } else {
+  //       response.code && toast.error(STATUS_MSG[response.code]);
+  //     }
+  //   } catch (error) {
+  //     console.error('Error fetching client:', error);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // }, []);
+
+  const getAdminProjectsDetails = useCallback(
+    async (id, taskStatus) => {
+      try {
+        setIsLoading(true);
+        const response = await fetchAdminProjectDetails(
+          id,
+          isMember,
+          taskStatus
+        );
+
+        if (response?.data?.code === STATUS_CODES.SUCCESS) {
+          setHeaderData(response?.data?.data?.headerData);
+          setProjectDetails(response?.data?.data?.timesheetData);
+        } else {
+          response.code && toast.error(STATUS_MSG[response.code]);
+        }
+      } catch (error) {
+        console.error('Error fetching client:', error);
+      } finally {
+        setIsLoading(false);
       }
-    } catch (error) {
-      console.error('Error fetching client:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
+    },
+    [isMember]
+  );
 
   useEffect(() => {
     if (activeTab === 'TIMESHEET' && id) {
@@ -85,9 +111,12 @@ export default function CommonProjectDetails({ id, isMember }) {
     async (id, page) => {
       try {
         setIsLoading(true);
-        const response = await fetchAdminProjectsNotes(id, (page = 1));
+        const response = await fetchAdminProjectsNotes(
+          id,
+          (page = 1),
+          isMember
+        );
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
-          console.log('responseresponseresponse', response);
           setNotesData(response.data?.data?.projectNoteList);
           setTotalRecords(response.data?.data?.totalCounts);
           setNotesProjectDetails(response?.data?.data?.projectDetails);
@@ -101,14 +130,8 @@ export default function CommonProjectDetails({ id, isMember }) {
     [setIsLoading]
   );
 
-  //   useEffect(() => {
-  //   if (activeTab === 'NOTES' && id) {
-  //     getProjectNotes(id, offset);
-  //   }
-  // }, [activeTab, id, offset, getProjectNotes ,isMember]);
-
   useEffect(() => {
-    if (!isMember && activeTab === 'NOTES' && id) {
+    if (activeTab === 'NOTES' && id) {
       getProjectNotes(id, offset);
     }
   }, [activeTab, id, offset, getProjectNotes, isMember]);
@@ -123,16 +146,12 @@ export default function CommonProjectDetails({ id, isMember }) {
         <div className="mx-auto w-full">
           <div className="flex w-full px-3 sm:px-8 ">
             <div className="mt-3 w-full  flex justify-between items-center">
-              {projectDetails?.projectNumber ? (
-                <div
-                  className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
-                  style={{ fontWeight: 400 }}
-                >
-                  Project #{projectDetails?.projectNumber}
-                </div>
-              ) : (
-                ''
-              )}
+              <div
+                className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
+                style={{ fontWeight: 400 }}
+              >
+                Project #{projectDetails.projectNumber}
+              </div>
 
               {/* <div
                 className="flex flex-col relative"
@@ -182,12 +201,23 @@ export default function CommonProjectDetails({ id, isMember }) {
             />
           </div>
 
-          {/* <ProjectTabs projectId={id} /> */}
-
           <ProjectTabs
             activeTab={activeTab}
             setActiveTab={setActiveTab}
             isMember={isMember}
+            projectDetails={projectDetails}
+            currentStatus={taskStatus}
+            onStatusChange={(status) => {
+              setTaskStatus(status);
+              if (activeTab === 'TIMESHEET' && id) {
+                getAdminProjectsDetails(id, status);
+              }
+            }}
+            // onStatusChange={(status) => {
+            //   if (activeTab === 'TIMESHEET' && id) {
+            //     getAdminProjectsDetails(id, status);
+            //   }
+            // }}
           />
 
           {activeTab === 'TIMESHEET' && (
@@ -196,6 +226,7 @@ export default function CommonProjectDetails({ id, isMember }) {
                 <ClientCard
                   clientName={projectDetails?.clientName}
                   project={projectDetails?.projectTitle}
+                  isProjectActive={project?.isActive}
                   tasks={projectDetails?.tasks}
                   projectNumber={projectDetails?.projectNumber}
                   estimate={projectDetails?.estimate}
@@ -205,7 +236,6 @@ export default function CommonProjectDetails({ id, isMember }) {
                   teamMembers={projectDetails?.teamMembers}
                   refreshDashboard={getAdminProjectsDetails}
                   memberId={id}
-                  notShowAction={true}
                 />
               ) : (
                 <p className="text-center text-gray-500 text-sm py-6">
