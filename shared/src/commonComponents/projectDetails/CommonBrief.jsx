@@ -9,8 +9,6 @@ function CommonBrief({ projectDetails }) {
 
   const pathname = usePathname();
 
-
-
   useEffect(() => {
     if (pathname === '/single-project') {
       setActiveTab('TIMESHEET');
@@ -83,9 +81,9 @@ function CommonBrief({ projectDetails }) {
                       </span>
                     )}
                   </span>
-                  <div className="ml-auto">
+                  {/* <div className="ml-auto">
                     <MoreIconWhite />
-                  </div>
+                  </div> */}
                 </div>
 
                 <div className="text-[14px] text-[#000000] font-normal space-y-3  p-3">
