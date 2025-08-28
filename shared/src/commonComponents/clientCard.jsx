@@ -62,6 +62,8 @@ export default function ClientCard({
 
   const [isShowAlert, setIsShowAlert] = useState(false);
 
+  const [isReOpenTask, setIsReOpenTask] = useState(false);
+
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
 
@@ -392,6 +394,11 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
+                onClick: () => {
+                  setSelectedTask(task);
+                  setIsShowAlert(true);
+                  setIsReOpenTask(true);
+                },
               },
               ...(!isMember ||
               (isMember && userDetail?._id === task.taskCreatorId)
@@ -482,6 +489,11 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
+                onClick: () => {
+                  setSelectedTask(task);
+                  setIsShowAlert(true);
+                  setIsReOpenTask(true);
+                },
               },
               ...(!isMember ||
               (isMember && userDetail?._id === task.taskCreatorId)
@@ -544,7 +556,7 @@ export default function ClientCard({
     setIsLoading(true);
 
     const formData = new FormData();
-    formData.append('status', 'completed');
+    formData.append('status', isReOpenTask ? 'reopen' : 'completed');
 
     try {
       const apiUrl = isMember
@@ -554,11 +566,14 @@ export default function ClientCard({
       const response = await changeTaskStatus(apiUrl, formData);
       setIsLoading(false);
       if (response?.code === STATUS_CODES.SUCCESS) {
-        const TosterMsg = 'Completed task successfully';
+        const TosterMsg = isReOpenTask
+          ? 'Reopen task successfully'
+          : 'Completed task successfully';
         Toster(TosterMsg, 'success');
         refreshDashboard();
         setSelectedTask(null);
         setIsShowAlert(false);
+        setIsReOpenTask(false);
       }
     } catch (error) {
       setIsLoading(false);
@@ -750,11 +765,12 @@ export default function ClientCard({
               onClose={() => {
                 setIsShowAlert(false);
                 setSelectedTask(null);
+                setIsReOpenTask(false);
               }}
               onConfirm={handleChangeStatus}
-              heading1="Mark task as"
-              heading2="COMPLETE?"
-              activityName="COMPLETE"
+              heading1={isReOpenTask ? 'Reopen' : 'Mark task as'}
+              heading2="this Task?"
+              activityName={isReOpenTask ? 'REOPEN' : 'COMPLETE'}
             />
           )}
         </div>
