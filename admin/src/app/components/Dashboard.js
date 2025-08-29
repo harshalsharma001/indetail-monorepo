@@ -103,6 +103,17 @@ export default function Dashboard() {
     setCurrentPage(1);
   };
 
+  function convertToDecimal(value) {
+    // Check if value is in 'hh:mm' format (string)
+    if (typeof value === 'string' && value?.includes(':')) {
+      const [hours, minutes] = value?.split(':')?.map(Number); // Split and convert to numbers
+      return hours + minutes / 60; // Convert to decimal hours
+    }
+
+    // If value is an integer or already in decimal form, return it as is
+    return parseFloat(value);
+  }
+
   return (
     <CommonLayout>
       <div className="mx-auto w-full">
@@ -159,6 +170,9 @@ export default function Dashboard() {
             billableHoursPercentage={
               dashboarHeaderdData?.billableHoursPercentage
             }
+            totalMemberBillableHours={
+              dashboarHeaderdData?.totalMemberBillableHours
+            }
             loggedHoursPercentage={dashboarHeaderdData?.loggedHoursPercentage}
             title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
               dashboarHeaderdData?.tasksCount || 0
@@ -187,6 +201,7 @@ export default function Dashboard() {
                 taskBillableHours,
                 billableHoursPercentage,
                 loggedHoursPercentage,
+                totalMemberBillableHours,
               } = member;
 
               return (
@@ -194,6 +209,7 @@ export default function Dashboard() {
                   key={_id}
                   totalTargetHours={memberTargetHours}
                   billableHoursPercentage={billableHoursPercentage}
+                  totalMemberBillableHours={member?.memberBillableHours}
                   loggedHoursPercentage={loggedHoursPercentage}
                   showUser={true}
                   userName={`${firstName} ${surname}`}

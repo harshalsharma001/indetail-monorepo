@@ -192,6 +192,9 @@ const TeamMember = () => {
               billableHoursPercentage={
                 dashboarHeaderdData?.billableHoursPercentage
               }
+              totalMemberBillableHours={
+                dashboarHeaderdData?.totalMemberBillableHours
+              }
               loggedHoursPercentage={dashboarHeaderdData?.loggedHoursPercentage}
               title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
                 dashboarHeaderdData?.tasksCount || 0

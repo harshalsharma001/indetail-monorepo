@@ -37,8 +37,6 @@ export default function CommonProjectDetails({
 
   const [taskStatus, setTaskStatus] = useState(null);
 
- 
-
   // function for fecthing tiesheet data
   // const getAdminProjectsDetails = useCallback(async (id) => {
   //   try {
@@ -200,6 +198,7 @@ export default function CommonProjectDetails({
             <ProgressBar
               totalTargetHours={headerdData?.totalTargetHours}
               billableHoursPercentage={headerdData?.billableHoursPercentage}
+              totalMemberBillableHours={headerdData?.totalMemberBillableHours}
               loggedHoursPercentage={headerdData?.loggedHoursPercentage}
               title={`${projectDetails?.projectType} -  ${
                 projectDetails?.isActive ? 'Active' : 'Inactive'

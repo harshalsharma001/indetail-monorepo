@@ -72,8 +72,6 @@ export default function ClientCard({
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
 
- 
-
   const getRowColor = (status) => {
     switch (status) {
       case 'completed':
@@ -696,15 +694,6 @@ export default function ClientCard({
               )}
             </div>
           </div>
-
-          {console.log(
-            'isMember',
-            isMember,
-            'isProjectActive',
-            isProjectActive,
-            'addTasksKey',
-            addTasksKey
-          )}
 
           {!isMember || (isMember && isProjectActive) ? (
             <ContextualPopup
