@@ -234,7 +234,9 @@ export default function CommonProjectDetails({ id, isMember }) {
                   approvalTypeId={projectDetails?.approvalTypeId}
                   projectId={projectDetails?.projectId}
                   teamMembers={projectDetails?.teamMembers}
-                  refreshDashboard={getAdminProjectsDetails}
+                  refreshDashboard={() => {
+                    getAdminProjectsDetails(id, taskStatus);
+                  }}
                   memberId={id}
                 />
               ) : (
