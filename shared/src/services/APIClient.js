@@ -50,6 +50,7 @@ import {
   MEMBER_PROJECTS_NOTES,
   MEMBER_PROJECTS_LIST,
   ADMIN_DUPLICATE_PROJECT,
+  ADMIN_FETCH_TASK_MEMBERS,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -572,5 +573,16 @@ export const getAdminDuplicateProject = async (id) => {
   } catch (error) {
     console.error('Error duplicating project', error);
     return [];
+  }
+};
+export const fetchTaskMembers = async (id) => {
+  try {
+    const response = await getMethod(
+      `${ADMIN_FETCH_TASK_MEMBERS}/${id}/members`
+    );
+    return response?.data || [];
+  } catch (error) {
+    console.error('Error fetching task members list:', error);
+    throw error;
   }
 };

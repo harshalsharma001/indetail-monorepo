@@ -48,6 +48,7 @@ export default function ClientCard({
   refreshDashboard,
   memberId,
   isMember,
+  isShowMemberLog,
 }) {
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
@@ -776,12 +777,14 @@ export default function ClientCard({
                 setLogDefaultData({});
                 setSelectedTask({});
               }}
+              teamMembers={teamMembers}
               projectId={projectId}
               selectedTask={selectedTask}
               onSuccess={refreshDashboard}
               logDefaultData={logDefaultData}
               memberId={memberId}
               isMember={isMember}
+              isShowMemberLog={isShowMemberLog}
             />
           )}
 

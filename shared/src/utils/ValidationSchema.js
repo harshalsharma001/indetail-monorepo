@@ -4,11 +4,10 @@ export const sanitizeHtmlTags = () => ({
 });
 
 // utils/stringHelpers.js
-export const stripHtmlTags = (html = "") => {
-  if (!html) return "";
-  return html.replace(/<[^>]+>/g, "").trim();
+export const stripHtmlTags = (html = '') => {
+  if (!html) return '';
+  return html.replace(/<[^>]+>/g, '').trim();
 };
-
 
 export const cleanInputSpaces = (e) => {
   let value = e.target.value;
@@ -243,5 +242,8 @@ export const ValidationSchema = {
       message: 'Description must not exceed 800 characters',
     },
     ...sanitizeHtmlTags(),
+  },
+  MembersList: {
+    required: 'Member is required',
   },
 };

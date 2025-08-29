@@ -12,21 +12,24 @@ import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { ValidationSchema } from '../utils/ValidationSchema';
 import { UserContext } from '../Context/UserContext';
-import { saveLogTime } from '../services/APIClient';
+import { fetchTaskMembers, saveLogTime } from '../services/APIClient';
 import { STATUS_CODES } from '../utils/statusCode';
 import { STATUS_MSG } from '../utils/statusMsg';
 import Toster from '../utils/Toaster';
 import { formatToYYYYMMDD } from '../commonFunction/CommonFunction';
 import { Controller } from 'react-hook-form';
 import FormDropdown from './FormDropdown';
+
 const AddLogModal = ({
   onClose,
+  teamMembers,
   projectId,
   selectedTask,
   onSuccess,
   logDefaultData,
   memberId,
   isMember,
+  isShowMemberLog,
 }) => {
   const {
     register,
@@ -76,8 +79,31 @@ const AddLogModal = ({
 
   const [isBillableHours, setIsBillableHours] = useState('');
   const [isLoggedHours, setIsLoggedHours] = useState('');
-
+  const [taskMembersList, setTaskMembersList] = useState([]);
   const { setIsLoading } = useContext(UserContext);
+  console.log('log', logDefaultData);
+  const callFetchTaskMembers = useCallback(
+    async (taskId) => {
+      try {
+        setIsLoading(true);
+        const response = await fetchTaskMembers(taskId);
+        const data = response?.data;
+        if (response?.code === STATUS_CODES.SUCCESS) {
+          setTaskMembersList(data.taskMembersList);
+        }
+      } catch (error) {
+        console.error('Error fetching members:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [setIsLoading]
+  );
+  useEffect(() => {
+    if (isShowMemberLog && taskId) {
+      callFetchTaskMembers(taskId);
+    }
+  }, [callFetchTaskMembers]);
 
   const onSubmit = async (data) => {
     try {
@@ -94,7 +120,12 @@ const AddLogModal = ({
       formData.append('billableHours', data.billableHours);
       formData.append('note', data.description || '');
       if (!isMember) {
-        formData.append('memberId', memberId || '');
+        console.log('sfgf', data.MembersList);
+        if (isShowMemberLog) {
+          formData.append('memberId', data.MembersList);
+        } else {
+          formData.append('memberId', memberId || '');
+        }
       }
 
       const response = await saveLogTime(formData, isMember);
@@ -124,6 +155,9 @@ const AddLogModal = ({
     setValue('billableHours', logDefaultData?.billableHours?.toString());
     setValue('description', logDefaultData?.note);
     setValue('date', formatToYYYYMMDD(logDefaultData?.date));
+    if (isShowMemberLog) {
+      setValue('MembersList', logDefaultData?.creatorId);
+    }
   }, []);
 
   const generateHoursOptionsForLog = () => {
@@ -374,6 +408,34 @@ const AddLogModal = ({
             {errors.description.message}
           </p>
         )}
+
+        {isShowMemberLog && (
+          <div className="w-full">
+            <Controller
+              name="MembersList"
+              control={control}
+              rules={{ required: 'Member is required' }}
+              render={({ field }) => (
+                <FormDropdown
+                  label="Logged By"
+                  placeholder="Select Member"
+                  options={taskMembersList.map((val) => ({
+                    value: val._id,
+                    label: `${val.firstName} ${val.surname}`,
+                  }))}
+                  {...field}
+                />
+              )}
+            />
+
+            {errors.MembersList && (
+              <p className="text-red-500 text-xs mt-1">
+                {errors.MembersList.message}
+              </p>
+            )}
+          </div>
+        )}
+
         {/* Buttons */}
         <div className="flex justify-between items-center mt-3">
           <button
