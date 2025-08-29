@@ -808,7 +808,7 @@ export default function ClientCard({
               }}
               onConfirm={handleChangeStatus}
               heading1={isReOpenTask ? 'Reopen' : 'Mark task as'}
-              heading2="this Task?"
+              heading2={isReOpenTask ? 'this Task?' : 'Complete'}
               activityName={isReOpenTask ? 'REOPEN' : 'COMPLETE'}
             />
           )}
