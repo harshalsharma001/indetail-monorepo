@@ -31,8 +31,6 @@ export default function ProjectList({
   const [offset, setOffset] = useState(0);
   const [totalRecords, setTotalRecords] = useState(0);
 
-
-
   const getProjectList = useCallback(async () => {
     try {
       setIsLoading(true);
@@ -73,7 +71,9 @@ export default function ProjectList({
   }, [debouncedInput, activeTab]);
 
   const handleProjectClick = (id) => {
-    router.push(`${addProjectRoute}?id=${id}`);
+    // router.push(`${addProjectRoute}?id=${id}`);
+
+    router.push(`${addProjectRoute}?id=${id}&type=${projectType}`);
   };
   const handleProjectClickForDetails = (id) => {
     router.push(`/project-details/${id}`);
@@ -174,7 +174,11 @@ export default function ProjectList({
                       (!project?.baseProjectId ||
                         project?.baseProjectId === null)
                     ) {
-                      handleProjectClick(project?.projectId);
+                      // handleProjectClick(project?.projectId);
+                      handleProjectClick(
+                        project?.projectId,
+                        project?.projectType
+                      );
                     }
                   }}
                 >
