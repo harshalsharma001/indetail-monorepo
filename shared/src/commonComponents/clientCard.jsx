@@ -82,6 +82,8 @@ export default function ClientCard({
         return 'bg-[#E0F2F9]';
       case 'reopen':
         return 'bg-[#E0F2F9]';
+      case 'closed':
+        return 'bg-[#cfdee5]';
       case 'in-progress':
         return 'bg-[#eaeaea]';
       default:
