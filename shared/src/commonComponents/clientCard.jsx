@@ -49,6 +49,7 @@ export default function ClientCard({
   memberId,
   isMember,
   isShowMemberLog,
+  baseProjectId,
 }) {
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
@@ -70,6 +71,8 @@ export default function ClientCard({
 
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
+
+  console.log('baseProjectId', baseProjectId);
 
   const getRowColor = (status) => {
     switch (status) {
@@ -735,7 +738,7 @@ export default function ClientCard({
                         onClick: () => setShowClientModal(true),
                       },
 
-                      {
+                      !baseProjectId && {
                         label: 'Duplicate Project',
                         icon: (
                           <Image
@@ -747,6 +750,19 @@ export default function ClientCard({
                         ),
                         onClick: () => fetchDuplicateProject(projectId),
                       },
+
+                      // {
+                      //   label: 'Duplicate Project',
+                      //   icon: (
+                      //     <Image
+                      //       src={images.duplicateImage}
+                      //       alt="Duplicate Project"
+                      //       width={16}
+                      //       height={16}
+                      //     />
+                      //   ),
+                      //   onClick: () => fetchDuplicateProject(projectId),
+                      // },
                     ]
               }
             />

@@ -10,8 +10,8 @@ import { CommonLayout, images, ProjectList } from '@in-detail/shared';
 export default function SingleProjectsAdmin() {
   return (
     <ProjectList
-      title="Single Projects"
-      projectType="single"
+      title="All Projects"
+      projectType=""
       addProjectRoute="/projects/add-projects"
       LayoutComponent={CommonLayout}
       images={images}

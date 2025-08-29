@@ -37,6 +37,8 @@ export default function CommonProjectDetails({
 
   const [taskStatus, setTaskStatus] = useState(null);
 
+  console.log("projectDetails+++",projectDetails)
+
   // function for fecthing tiesheet data
   // const getAdminProjectsDetails = useCallback(async (id) => {
   //   try {
@@ -243,6 +245,8 @@ export default function CommonProjectDetails({
                   }}
                   memberId={id}
                   isShowMemberLog={isShowMemberLog}
+                  isMember={isMember}
+                  addTasksKey={projectDetails?.addTasks}
                 />
               ) : (
                 <p className="text-center text-gray-500 text-sm py-6">

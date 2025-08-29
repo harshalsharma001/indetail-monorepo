@@ -191,6 +191,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
                     teamMembers={project.teamMembers}
                     refreshDashboard={getAdminDashboardDetails}
                     memberId={memberId}
+                    baseProjectId={project?.projectId}
                   />
                 ))
               )
