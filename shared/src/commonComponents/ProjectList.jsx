@@ -32,6 +32,7 @@ export default function ProjectList({
   const [totalRecords, setTotalRecords] = useState(0);
 
 
+
   const getProjectList = useCallback(async () => {
     try {
       setIsLoading(true);
@@ -163,10 +164,18 @@ export default function ProjectList({
                 <div
                   key={project?.projectId}
                   className={`${cardBgClass} rounded-lg pr-4 pb-4 pt-4 pl-0 cursor-pointer`}
-                  // onClick={() => handleProjectClick(project?.projectId)}
+                  // onClick={() => {
+                  //   if (!isMember) handleProjectClick(project?.projectId);
+                  // }}
 
                   onClick={() => {
-                    if (!isMember) handleProjectClick(project?.projectId);
+                    if (
+                      !isMember &&
+                      (!project?.baseProjectId ||
+                        project?.baseProjectId === null)
+                    ) {
+                      handleProjectClick(project?.projectId);
+                    }
                   }}
                 >
                   <h3 className="text-[24px] font-helvetica font-normal text-black ml-4 mb-3 uppercase ">

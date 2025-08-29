@@ -181,6 +181,8 @@ const ProjectNotesPage = ({
         </div>
       ) : (
         <div className="text-center py-6">
+          {isMember && <p className='text-center text-gray-500 text-sm py-6'>NO NOTES FOUND</p>}
+
           <div className="flex justify-end mt-4">
             {!isMember && !showEditor && (
               <button

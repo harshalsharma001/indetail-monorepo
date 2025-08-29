@@ -161,7 +161,7 @@ export default function Dashboard() {
             }
             loggedHoursPercentage={dashboarHeaderdData?.loggedHoursPercentage}
             title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
-              dashboarHeaderdData?.TasksCount || 0
+              dashboarHeaderdData?.tasksCount || 0
             } Tasks`}
           />
         </div>

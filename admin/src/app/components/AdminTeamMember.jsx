@@ -168,7 +168,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
               }
               loggedHoursPercentage={dashboarHeaderdData?.loggedHoursPercentage}
               title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
-                dashboarHeaderdData?.TasksCount || 0
+                dashboarHeaderdData?.tasksCount || 0
               } Tasks`}
             />
           </div>
@@ -191,6 +191,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
                     teamMembers={project.teamMembers}
                     refreshDashboard={getAdminDashboardDetails}
                     memberId={memberId}
+                    baseProjectId={project?.baseProjectId}
                   />
                 ))
               )
