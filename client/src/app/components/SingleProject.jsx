@@ -7,7 +7,6 @@ import { images } from '../../../../shared/src/utils/Images';
 import {
   CommonBrief,
   MatrixCard,
-  MonthDropdown,
   ProgressBar,
   STATUS_CODES,
   STATUS_MSG,
@@ -35,7 +34,7 @@ export default function SingleProject({ id }) {
     if (isNaN(date.getTime())) return '';
 
     const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+    const month = String(date.getMonth() + 1).padStart(2, '0');
     const year = date.getFullYear();
 
     return `${day}-${month}-${year}`;
@@ -283,6 +282,9 @@ export default function SingleProject({ id }) {
                     billableHoursPercentage={
                       headerdData?.billableHoursPercentage
                     }
+                    totalMemberBillableHours={
+                      headerdData?.totalMemberBillableHours
+                    }
                     loggedHoursPercentage={headerdData?.loggedHoursPercentage}
                     title={`${projectDetails?.projectType} -  ${
                       projectDetails?.isActive ? 'Active' : 'Inactive'
@@ -456,61 +458,7 @@ export default function SingleProject({ id }) {
                                                   2
                                                 ) ?? 'NA'}
                                               </td>
-                                              <td className="text-center px-4 py-2 text-[12px] font-bold">
-                                                {/* <div className="flex justify-center">
-                              <ContextualPopup
-                                triggerIcon={
-                                  // <span className="cursor-pointer text-blue-600 underline">
-                                  //   Actions
-                                  // </span>
-                                  <FiMoreHorizontal
-                                    size={18}
-                                    className="text-black"
-                                  />
-                                }
-                                options={[
-                                  ...(!isMember ||
-                                  (isMember &&
-                                    log?.creatorId === userDetail?._id)
-                                    ? [
-                                        {
-                                          label: 'Edit Log',
-                                          icon: (
-                                            <Image
-                                              src={images.iconAddTask}
-                                              alt="Edit Log"
-                                              width={16}
-                                              height={16}
-                                            />
-                                          ),
-                                          onClick: () => {
-                                            setLogDefaultData(log);
-                                            setSelectedTask(task);
-                                            setShowLogModal(true);
-                                          },
-                                        },
-                                        {
-                                          label: 'Delete Log',
-                                          icon: (
-                                            <Image
-                                              src={images.iconDelete}
-                                              alt="Delete Log"
-                                              width={16}
-                                              height={16}
-                                            />
-                                          ),
-                                          onClick: () => {
-                                            setIsShowDel(true);
-                                            setDeleteWho('log');
-                                            setDelId(log?._id);
-                                          },
-                                        },
-                                      ]
-                                    : []),
-                                ]}
-                              />
-                            </div> */}
-                                              </td>
+                                              <td className="text-center px-4 py-2 text-[12px] font-bold"></td>
                                             </tr>
                                           )
                                         );

@@ -20,7 +20,11 @@ import {
   fetchAdminProjectsNotes,
 } from '../../services/APIClient';
 
-export default function CommonProjectDetails({ id, isMember }) {
+export default function CommonProjectDetails({
+  id,
+  isMember,
+  isShowMemberLog,
+}) {
   const { setIsLoading } = useContext(UserContext);
   const [activeTab, setActiveTab] = useState('TIMESHEET');
   const [notesData, setNotesData] = useState([]);
@@ -194,6 +198,7 @@ export default function CommonProjectDetails({ id, isMember }) {
             <ProgressBar
               totalTargetHours={headerdData?.totalTargetHours}
               billableHoursPercentage={headerdData?.billableHoursPercentage}
+              totalMemberBillableHours={headerdData?.totalMemberBillableHours}
               loggedHoursPercentage={headerdData?.loggedHoursPercentage}
               title={`${projectDetails?.projectType} -  ${
                 projectDetails?.isActive ? 'Active' : 'Inactive'
@@ -222,26 +227,32 @@ export default function CommonProjectDetails({ id, isMember }) {
 
           {activeTab === 'TIMESHEET' && (
             <div className="px-3 sm:px-6 md:px-8">
-              {projectDetails?.tasks?.length > 0 ? (
-                <ClientCard
-                  clientName={projectDetails?.clientName}
-                  project={projectDetails?.projectTitle}
-                  isProjectActive={projectDetails?.isActive}
-                  tasks={projectDetails?.tasks}
-                  projectNumber={projectDetails?.projectNumber}
-                  estimate={projectDetails?.estimate}
-                  invoice={projectDetails?.invoice}
-                  approvalTypeId={projectDetails?.approvalTypeId}
-                  projectId={projectDetails?.projectId}
-                  teamMembers={projectDetails?.teamMembers}
-                  refreshDashboard={getAdminProjectsDetails}
-                  memberId={id}
-                />
-              ) : (
+              {/* {projectDetails?.tasks?.length > 0 ? ( */}
+              <ClientCard
+                clientName={projectDetails?.clientName}
+                project={projectDetails?.projectTitle}
+                isProjectActive={projectDetails?.isActive}
+                tasks={projectDetails?.tasks}
+                projectNumber={projectDetails?.projectNumber}
+                estimate={projectDetails?.estimate}
+                invoice={projectDetails?.invoice}
+                approvalTypeId={projectDetails?.approvalTypeId}
+                projectId={projectDetails?.projectId}
+                teamMembers={projectDetails?.teamMembers}
+                refreshDashboard={() => {
+                  getAdminProjectsDetails(id, taskStatus);
+                }}
+                memberId={id}
+                isShowMemberLog={isShowMemberLog}
+                isMember={isMember}
+                addTasksKey={projectDetails?.addTasks}
+                baseProjectId={projectDetails?.baseProjectId}
+              />
+              {/* ) : (
                 <p className="text-center text-gray-500 text-sm py-6">
                   NO PROJECT TASK FOUND
                 </p>
-              )}
+              )} */}
             </div>
           )}
 

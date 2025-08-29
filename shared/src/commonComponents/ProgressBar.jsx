@@ -8,6 +8,7 @@ const ProgressBar = ({
   billableHoursPercentage = 0,
   totalTargetHours = 0,
   loggedHoursPercentage = 0,
+  totalMemberBillableHours,
   showUser = false,
   userName = '',
   userImage = '',
@@ -63,8 +64,8 @@ const ProgressBar = ({
           </span>
         )}
         <span className="text-left sm:text-right text-[11px] sm:text-[13px]">
-          {convertToDecimal(billableHoursPercentage)?.toFixed(0)} of{' '}
-          {convertToDecimal(totalTargetHours)} billable hours completed
+          {totalMemberBillableHours} of {convertToDecimal(totalTargetHours)}{' '}
+          billable hours completed
         </span>
       </div>
 

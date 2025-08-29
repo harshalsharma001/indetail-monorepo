@@ -5,24 +5,19 @@ import {
   CommonLayout,
   images,
   MatrixCard,
-  MonthDropdown,
   Pagination,
   ProgressBar,
   STATUS_CODES,
   UserContext,
 } from '@in-detail/shared';
-import React, { useCallback, useContext, useEffect, useState } from 'react';
-import {
-  fetchAdminDashboardList,
-  fetchMemberDashboardList,
-} from '../../../../shared/src/services/APIClient';
+import React, { useContext, useEffect, useState } from 'react';
+import { fetchMemberDashboardList } from '../../../../shared/src/services/APIClient';
 
 import {
   formatDate,
   getCurrentMonthLabelAndIndex,
 } from '../../../../shared/src/commonFunction/CommonFunction';
 import Image from 'next/image';
-import { useSelector } from 'react-redux';
 
 const TeamMember = () => {
   const { setIsLoading } = useContext(UserContext);
@@ -196,6 +191,9 @@ const TeamMember = () => {
               totalTargetHours={dashboarHeaderdData?.totalTargetHours}
               billableHoursPercentage={
                 dashboarHeaderdData?.billableHoursPercentage
+              }
+              totalMemberBillableHours={
+                dashboarHeaderdData?.totalMemberBillableHours
               }
               loggedHoursPercentage={dashboarHeaderdData?.loggedHoursPercentage}
               title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${

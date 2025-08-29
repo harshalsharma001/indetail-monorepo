@@ -103,6 +103,7 @@ const ProjectTabs = ({
         </div>
 
         {/* Task Status Filter */}
+        {activeTab === 'TIMESHEET' && (
         <div className="flex-1 flex justify-center items-center flex-wrap gap-x-4 gap-y-2">
           <button
             onClick={() => onStatusChange(null)}
@@ -142,6 +143,8 @@ const ProjectTabs = ({
             );
           })}
         </div>
+
+        )}
 
         <ContextualPopup
           triggerIcon={

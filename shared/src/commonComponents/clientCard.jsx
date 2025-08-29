@@ -48,6 +48,8 @@ export default function ClientCard({
   refreshDashboard,
   memberId,
   isMember,
+  isShowMemberLog,
+  baseProjectId,
 }) {
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
@@ -76,6 +78,12 @@ export default function ClientCard({
         return 'bg-[#e6efb5]';
       case 'pending':
         return 'bg-[#E0F2F9]';
+      case 'reopen':
+        return 'bg-[#E0F2F9]';
+      case 'closed':
+        return 'bg-[#cfdee5]';
+      case 'in-progress':
+        return 'bg-[#eaeaea]';
       default:
         return 'bg-lightWhite';
     }
@@ -217,7 +225,7 @@ export default function ClientCard({
             triggerIcon={
               <div className="bg-[#E0F2F9] rounded-full">
                 <Image
-                  src={images.iconPending}
+                  src={images.iconInprogress}
                   alt="Pending"
                   width={24}
                   height={24}
@@ -226,32 +234,58 @@ export default function ClientCard({
               </div>
             }
             options={[
-              task.assignees?.includes(userDetail?._id)
-                ? {
-                    label: 'Log Time',
-                    icon: (
-                      <Image
-                        src={images.iconInprogress}
-                        alt="Log Time"
-                        width={16}
-                        height={16}
-                      />
-                    ),
-                    onClick: () => setShowLogModal(true),
-                  }
-                : {
-                    label: 'Not assigned to you',
-                    icon: (
-                      <Image
-                        src={images.iconCancel}
-                        alt="Not Allowed"
-                        width={16}
-                        height={16}
-                      />
-                    ),
-                    onClick: () => {},
-                  },
-              ...(userDetail?._id === task.taskCreatorId
+              ...(isMember
+                ? [
+                    task.assignees?.includes(userDetail?._id)
+                      ? {
+                          label: 'Log Time',
+                          icon: (
+                            <Image
+                              src={images.iconInprogress}
+                              alt="Log Time"
+                              width={16}
+                              height={16}
+                            />
+                          ),
+                          onClick: () => {
+                            setSelectedTask(task);
+                            setShowLogModal(true);
+                          },
+                        }
+                      : {
+                          label: 'Not assigned to you',
+                          icon: (
+                            <Image
+                              src={images.iconCancel}
+                              alt="Not Allowed"
+                              width={16}
+                              height={16}
+                            />
+                          ),
+                          onClick: () => {},
+                        },
+                  ]
+                : [
+                    {
+                      label: 'Log Time',
+                      icon: (
+                        <Image
+                          src={images.iconInprogress}
+                          alt="Log Time"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowLogModal(true);
+                      },
+                    },
+                  ]),
+              ...(!isMember ||
+              (isMember &&
+                userDetail?._id === task.taskCreatorId &&
+                addTasksKey)
                 ? [
                     {
                       label: 'Edit Task',
@@ -263,7 +297,6 @@ export default function ClientCard({
                           height={16}
                         />
                       ),
-
                       onClick: () => {
                         setSelectedTask(task);
                         setShowTaskModal(true);
@@ -271,8 +304,9 @@ export default function ClientCard({
                     },
                   ]
                 : []),
+
               {
-                label: 'Complete',
+                label: 'Mark as Complete',
                 icon: (
                   <Image
                     src={images.iconAddProject}
@@ -281,8 +315,15 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
+                onClick: () => {
+                  setSelectedTask(task);
+                  setIsShowAlert(true);
+                },
               },
-              ...(userDetail?._id === task.taskCreatorId
+              ...(!isMember ||
+              (isMember &&
+                userDetail?._id === task.taskCreatorId &&
+                addTasksKey)
                 ? [
                     {
                       label: 'Delete Task',
@@ -294,6 +335,10 @@ export default function ClientCard({
                           height={16}
                         />
                       ),
+                      onClick: () => {
+                        setIsShowDel(true);
+                        setDelId(task?.taskId);
+                      },
                     },
                   ]
                 : []),
@@ -706,20 +751,27 @@ export default function ClientCard({
                           router.push('/projects/add-projects');
                         },
                       },
-                      {
-                        label: 'Edit Project',
-                        icon: (
-                          <Image
-                            src={images.iconAddTask}
-                            alt="edit Project"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => {
-                          router.push(`/projects/add-projects?id=${projectId}`);
-                        },
-                      },
+
+                      ...(baseProjectId
+                        ? []
+                        : [
+                            {
+                              label: 'Edit Project',
+                              icon: (
+                                <Image
+                                  src={images.iconAddTask}
+                                  alt="edit Project"
+                                  width={16}
+                                  height={16}
+                                />
+                              ),
+                              onClick: () => {
+                                router.push(
+                                  `/projects/add-projects?id=${projectId}`
+                                );
+                              },
+                            },
+                          ]),
 
                       {
                         label: 'Add Client',
@@ -734,18 +786,35 @@ export default function ClientCard({
                         onClick: () => setShowClientModal(true),
                       },
 
-                      {
-                        label: 'Duplicate Project',
-                        icon: (
-                          <Image
-                            src={images.duplicateImage}
-                            alt="Duplicate Project"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => fetchDuplicateProject(projectId),
-                      },
+                      ...(baseProjectId
+                        ? []
+                        : [
+                            {
+                              label: 'Duplicate Project',
+                              icon: (
+                                <Image
+                                  src={images.duplicateImage}
+                                  alt="Duplicate Project"
+                                  width={16}
+                                  height={16}
+                                />
+                              ),
+                              onClick: () => fetchDuplicateProject(projectId),
+                            },
+                          ]),
+
+                      // !baseProjectId ?  {
+                      //   label: 'Duplicate Project',
+                      //   icon: (
+                      //     <Image
+                      //       src={images.duplicateImage}
+                      //       alt="Duplicate Project"
+                      //       width={16}
+                      //       height={16}
+                      //     />
+                      //   ),
+                      //   onClick: () => fetchDuplicateProject(projectId),
+                      // } : "",
                     ]
               }
             />
@@ -776,12 +845,14 @@ export default function ClientCard({
                 setLogDefaultData({});
                 setSelectedTask({});
               }}
+              teamMembers={teamMembers}
               projectId={projectId}
               selectedTask={selectedTask}
               onSuccess={refreshDashboard}
               logDefaultData={logDefaultData}
               memberId={memberId}
               isMember={isMember}
+              isShowMemberLog={isShowMemberLog}
             />
           )}
 
@@ -808,7 +879,7 @@ export default function ClientCard({
               }}
               onConfirm={handleChangeStatus}
               heading1={isReOpenTask ? 'Reopen' : 'Mark task as'}
-              heading2="this Task?"
+              heading2={isReOpenTask ? 'this Task?' : 'Complete'}
               activityName={isReOpenTask ? 'REOPEN' : 'COMPLETE'}
             />
           )}
@@ -829,145 +900,176 @@ export default function ClientCard({
               </tr>
             </thead>
             <tbody>
-              {tasks?.map((task, index) => (
-                <React.Fragment key={index}>
-                  <tr
-                    className={`${getRowColor(
-                      task.taskStatus
-                    )} text-black transition-all duration-200 border-b border-gray-300`}
-                  >
-                    <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
-                      {task.description || 'NA'}
-                    </td>
-                    <td className="px-4 py-2 text-[12.5px] text-center">
-                      <div className="flex justify-center items-center">
-                        {!isMember || (isMember && isProjectActive)
-                          ? renderStatusContent(task.taskStatus || 'NA', task)
-                          : 'Inactive'}
-
-                        {/* {renderStatusContent(task.taskStatus || 'NA', task)} */}
-                        {}
-                      </div>
-                    </td>
-                    <td className="text-center px-4 py-2 text-[12px] font-bold">
-                      {task.taskLogged ?? 'NA'}
-                    </td>
-                    <td className="text-center px-4 py-2 text-[12px] font-bold">
-                      {task.taskBillable ?? 'NA'}
-                    </td>
-                    <td
-                      className={`text-center px-4 py-2 text-[12px] font-bold ${returnColor(
-                        task?.variance
-                      )}`}
+              {tasks?.length > 0 ? (
+                tasks?.map((task, index) => (
+                  <React.Fragment key={index}>
+                    <tr
+                      className={`${getRowColor(
+                        task.taskStatus
+                      )} text-black transition-all duration-200 border-b border-gray-300`}
                     >
-                      {task?.variance ?? 'NA'}
-                    </td>
-                    <td className="text-center px-4 py-2 text-[12px] font-bold">
-                      {task?.tm ? task?.tm?.slice(0, 2) : ''}
-                    </td>
-                    {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
+                      <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                        {task.description || 'NA'}
+                      </td>
+                      <td className="px-4 py-2 text-[12.5px] text-center">
+                        <div className="flex justify-center items-center">
+                          {!isMember || (isMember && isProjectActive)
+                            ? renderStatusContent(task.taskStatus || 'NA', task)
+                            : 'Inactive'}
+
+                          {/* {renderStatusContent(task.taskStatus || 'NA', task)} */}
+                          {}
+                        </div>
+                      </td>
+                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+                        {task.taskLogged ?? 'NA'}
+                      </td>
+                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+                        {task.taskBillable ?? 'NA'}
+                      </td>
+                      <td
+                        className={`text-center px-4 py-2 text-[12px] font-bold ${returnColor(
+                          task?.variance
+                        )}`}
+                      >
+                        {task?.variance ?? 'NA'}
+                      </td>
+                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+                        {task?.tm ? task?.tm?.slice(0, 2) : ''}
+                      </td>
+                      {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
                       {task.invoice ?? 'NA'}
                     </td> */}
-                    <td className="text-center px-4 py-2 text-[12px] font-medium">
-                      {task.invoice
-                        ? task.invoice
-                        : task.estimate
-                        ? task.estimate
-                        : task.taskApprovalTypeName}
-                    </td>
-                  </tr>
-                  {task?.timeLogs?.map((log, index) => {
-                    return (
-                      task?.timeLogs[0]?.variance !== null && (
-                        <tr
-                          key={
-                            log?._id || `${task?._id || 'task'}-log-${index}`
-                          }
-                          className="bg-[#f6f2bb] text-black transition-all duration-200 border-b border-gray-300"
-                        >
-                          <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
-                            {log?.note || 'NA'}
-                          </td>
-                          <td className="px-4 py-2 text-[12.5px] text-center">
-                            {formatToDDMMYYYY(log?.date) || 'NA'}
-                          </td>
-                          <td className="text-center px-4 py-2 text-[12px] font-bold">
-                            {log?.actualHours ?? 'NA'}
-                          </td>
-                          <td className="text-center px-4 py-2 text-[12px] font-bold">
-                            {log?.billableHours ?? 'NA'}
-                          </td>
-                          <td
-                            className={`text-center px-4 py-2 text-[12px] font-bold ${returnColor(
-                              log?.variance
-                            )}`}
+                      <td className="text-center px-4 py-2 text-[12px] font-medium">
+                        {task.invoice
+                          ? task.invoice
+                          : task.estimate
+                          ? task.estimate
+                          : task.taskApprovalTypeName}
+                      </td>
+                    </tr>
+                    {task?.timeLogs?.map((log, index) => {
+                      return (
+                        task?.timeLogs[0]?.variance !== null && (
+                          <tr
+                            key={
+                              log?._id || `${task?._id || 'task'}-log-${index}`
+                            }
+                            className="bg-[#f6f2bb] text-black transition-all duration-200 border-b border-gray-300"
                           >
-                            {log?.variance ?? 'NA'}
-                          </td>
-                          <td className="text-center px-4 py-2 text-[12px] font-bold">
-                            {log?.timeSheetInitials?.slice(0, 2) ?? 'NA'}
-                          </td>
-                          <td className="text-center px-4 py-2 text-[12px] font-bold">
-                            <div className="flex justify-center">
-                              <ContextualPopup
-                                triggerIcon={
-                                  // <span className="cursor-pointer text-blue-600 underline">
-                                  //   Actions
-                                  // </span>
-                                  <FiMoreHorizontal
-                                    size={18}
-                                    className="text-black"
-                                  />
-                                }
-                                options={[
-                                  ...(!isMember ||
-                                  (isMember &&
-                                    log?.creatorId === userDetail?._id)
-                                    ? [
-                                        {
-                                          label: 'Edit Log',
-                                          icon: (
-                                            <Image
-                                              src={images.iconAddTask}
-                                              alt="Edit Log"
-                                              width={16}
-                                              height={16}
-                                            />
-                                          ),
-                                          onClick: () => {
-                                            setLogDefaultData(log);
-                                            setSelectedTask(task);
-                                            setShowLogModal(true);
+                            <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                              {log?.note || 'NA'}
+                            </td>
+                            <td className="px-4 py-2 text-[12.5px] text-center">
+                              {formatToDDMMYYYY(log?.date) || 'NA'}
+                            </td>
+                            <td className="text-center px-4 py-2 text-[12px] font-bold">
+                              {log?.actualHours ?? 'NA'}
+                            </td>
+                            <td className="text-center px-4 py-2 text-[12px] font-bold">
+                              {log?.billableHours ?? 'NA'}
+                            </td>
+                            <td
+                              className={`text-center px-4 py-2 text-[12px] font-bold ${returnColor(
+                                log?.variance
+                              )}`}
+                            >
+                              {log?.variance ?? 'NA'}
+                            </td>
+                            <td className="text-center px-4 py-2 text-[12px] font-bold">
+                              {log?.timeSheetInitials?.slice(0, 2) ?? 'NA'}
+                            </td>
+                            <td className="text-center px-4 py-2 text-[12px] font-bold">
+                              <div className="flex justify-center">
+                                <ContextualPopup
+                                  triggerIcon={
+                                    // <span className="cursor-pointer text-blue-600 underline">
+                                    //   Actions
+                                    // </span>
+                                    <FiMoreHorizontal
+                                      size={18}
+                                      className="text-black"
+                                    />
+                                  }
+                                  options={[
+                                    ...(!isMember ||
+                                    (isMember &&
+                                      log?.creatorId === userDetail?._id)
+                                      ? [
+                                          {
+                                            label: 'Edit Log',
+                                            icon: (
+                                              <Image
+                                                src={images.iconAddTask}
+                                                alt="Edit Log"
+                                                width={16}
+                                                height={16}
+                                              />
+                                            ),
+                                            onClick: () => {
+                                              setLogDefaultData(log);
+                                              setSelectedTask(task);
+                                              setShowLogModal(true);
+                                            },
                                           },
-                                        },
-                                        {
-                                          label: 'Delete Log',
-                                          icon: (
-                                            <Image
-                                              src={images.iconDelete}
-                                              alt="Delete Log"
-                                              width={16}
-                                              height={16}
-                                            />
-                                          ),
-                                          onClick: () => {
-                                            setIsShowDel(true);
-                                            setDeleteWho('log');
-                                            setDelId(log?._id);
+                                          {
+                                            label: 'Delete Log',
+                                            icon: (
+                                              <Image
+                                                src={images.iconDelete}
+                                                alt="Delete Log"
+                                                width={16}
+                                                height={16}
+                                              />
+                                            ),
+                                            onClick: () => {
+                                              setIsShowDel(true);
+                                              setDeleteWho('log');
+                                              setDelId(log?._id);
+                                            },
                                           },
-                                        },
-                                      ]
-                                    : []),
-                                ]}
-                              />
-                            </div>
-                          </td>
-                        </tr>
-                      )
-                    );
-                  })}
-                </React.Fragment>
-              ))}
+                                        ]
+                                      : []),
+                                  ]}
+                                />
+                              </div>
+                            </td>
+                          </tr>
+                        )
+                      );
+                    })}
+                  </React.Fragment>
+                ))
+              ) : (
+                <tr
+                  className={`bg-lightWhite text-black transition-all duration-200 border-b border-gray-300`}
+                >
+                  <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                    NA
+                  </td>
+                  <td className="px-4 py-2 text-[12.5px] text-center">NA</td>
+                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                    NA
+                  </td>
+                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                    NA
+                  </td>
+                  <td
+                    className={`text-center px-4 py-2 text-[12px] font-bold `}
+                  >
+                    NA
+                  </td>
+                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                    NA
+                  </td>
+                  {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
+                      {task.invoice ?? 'NA'}
+                    </td> */}
+                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                    NA
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

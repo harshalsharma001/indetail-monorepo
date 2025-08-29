@@ -114,6 +114,10 @@ export const deleteMethod = async (url) => {
 };
 
 export const patchMethod = async (url, data) => {
-  const response = await apiInstance.patch(url, data);
-  return response.data;
+  try {
+    const response = await apiInstance.patch(url, data);
+    return response.data;
+  } catch (error) {
+    return error;
+  }
 };

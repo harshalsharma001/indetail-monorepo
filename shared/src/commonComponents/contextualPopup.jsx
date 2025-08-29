@@ -1,9 +1,9 @@
-'use client'
+'use client';
 
-import dynamic from "next/dynamic";
-import React from "react";
+import dynamic from 'next/dynamic';
+import React from 'react';
 
-const Popup = dynamic(() => import("reactjs-popup"), { ssr: false });
+const Popup = dynamic(() => import('reactjs-popup'), { ssr: false });
 
 function ContextualPopup({ triggerIcon, options = [] }) {
   return (
@@ -15,11 +15,11 @@ function ContextualPopup({ triggerIcon, options = [] }) {
     >
       {(close) => (
         // <div className="bg-yellow w-[132px] py-0.5 px-0.5">
-               <div
-  className={`bg-yellow w-[150px] px-0.5 transition-all overflow-hidden ${
-    options.length === 0 ? 'py-0' : 'py-0.5 '
-  }`}
->
+        <div
+          className={`bg-yellow w-[150px] px-0.5 transition-all overflow-hidden ${
+            options.length === 0 ? 'py-0' : 'py-0.5 '
+          }`}
+        >
           {options.map((option, idx) => (
             <div
               key={idx}
