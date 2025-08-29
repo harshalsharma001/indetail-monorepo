@@ -81,7 +81,7 @@ const AddLogModal = ({
   const [isLoggedHours, setIsLoggedHours] = useState('');
   const [taskMembersList, setTaskMembersList] = useState([]);
   const { setIsLoading } = useContext(UserContext);
-  console.log('log', logDefaultData);
+
   const callFetchTaskMembers = useCallback(
     async (taskId) => {
       try {
@@ -120,7 +120,7 @@ const AddLogModal = ({
       formData.append('billableHours', data.billableHours);
       formData.append('note', data.description || '');
       if (!isMember) {
-        console.log('sfgf', data.MembersList);
+       
         if (isShowMemberLog) {
           formData.append('memberId', data.MembersList);
         } else {

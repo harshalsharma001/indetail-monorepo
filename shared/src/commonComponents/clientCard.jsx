@@ -72,7 +72,7 @@ export default function ClientCard({
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
 
-  console.log('baseProjectId', baseProjectId);
+ 
 
   const getRowColor = (status) => {
     switch (status) {
@@ -710,20 +710,27 @@ export default function ClientCard({
                           router.push('/projects/add-projects');
                         },
                       },
-                      {
-                        label: 'Edit Project',
-                        icon: (
-                          <Image
-                            src={images.iconAddTask}
-                            alt="edit Project"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => {
-                          router.push(`/projects/add-projects?id=${projectId}`);
-                        },
-                      },
+
+                      ...(baseProjectId
+                        ? []
+                        : [
+                            {
+                              label: 'Edit Project',
+                              icon: (
+                                <Image
+                                  src={images.iconAddTask}
+                                  alt="edit Project"
+                                  width={16}
+                                  height={16}
+                                />
+                              ),
+                              onClick: () => {
+                                router.push(
+                                  `/projects/add-projects?id=${projectId}`
+                                );
+                              },
+                            },
+                          ]),
 
                       {
                         label: 'Add Client',
@@ -738,20 +745,24 @@ export default function ClientCard({
                         onClick: () => setShowClientModal(true),
                       },
 
-                      !baseProjectId && {
-                        label: 'Duplicate Project',
-                        icon: (
-                          <Image
-                            src={images.duplicateImage}
-                            alt="Duplicate Project"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => fetchDuplicateProject(projectId),
-                      },
+                      ...(baseProjectId
+                        ? []
+                        : [
+                            {
+                              label: 'Duplicate Project',
+                              icon: (
+                                <Image
+                                  src={images.duplicateImage}
+                                  alt="Duplicate Project"
+                                  width={16}
+                                  height={16}
+                                />
+                              ),
+                              onClick: () => fetchDuplicateProject(projectId),
+                            },
+                          ]),
 
-                      // {
+                      // !baseProjectId ?  {
                       //   label: 'Duplicate Project',
                       //   icon: (
                       //     <Image
@@ -762,7 +773,7 @@ export default function ClientCard({
                       //     />
                       //   ),
                       //   onClick: () => fetchDuplicateProject(projectId),
-                      // },
+                      // } : "",
                     ]
               }
             />
