@@ -37,8 +37,6 @@ export default function CommonProjectDetails({
 
   const [taskStatus, setTaskStatus] = useState(null);
 
- 
-
   // function for fecthing tiesheet data
   // const getAdminProjectsDetails = useCallback(async (id) => {
   //   try {
@@ -200,6 +198,7 @@ export default function CommonProjectDetails({
             <ProgressBar
               totalTargetHours={headerdData?.totalTargetHours}
               billableHoursPercentage={headerdData?.billableHoursPercentage}
+              totalMemberBillableHours={headerdData?.totalMemberBillableHours}
               loggedHoursPercentage={headerdData?.loggedHoursPercentage}
               title={`${projectDetails?.projectType} -  ${
                 projectDetails?.isActive ? 'Active' : 'Inactive'
@@ -228,32 +227,32 @@ export default function CommonProjectDetails({
 
           {activeTab === 'TIMESHEET' && (
             <div className="px-3 sm:px-6 md:px-8">
-              {projectDetails?.tasks?.length > 0 ? (
-                <ClientCard
-                  clientName={projectDetails?.clientName}
-                  project={projectDetails?.projectTitle}
-                  isProjectActive={projectDetails?.isActive}
-                  tasks={projectDetails?.tasks}
-                  projectNumber={projectDetails?.projectNumber}
-                  estimate={projectDetails?.estimate}
-                  invoice={projectDetails?.invoice}
-                  approvalTypeId={projectDetails?.approvalTypeId}
-                  projectId={projectDetails?.projectId}
-                  teamMembers={projectDetails?.teamMembers}
-                  refreshDashboard={() => {
-                    getAdminProjectsDetails(id, taskStatus);
-                  }}
-                  memberId={id}
-                  isShowMemberLog={isShowMemberLog}
-                  isMember={isMember}
-                  addTasksKey={projectDetails?.addTasks}
-                  baseProjectId={projectDetails?.baseProjectId}
-                />
-              ) : (
+              {/* {projectDetails?.tasks?.length > 0 ? ( */}
+              <ClientCard
+                clientName={projectDetails?.clientName}
+                project={projectDetails?.projectTitle}
+                isProjectActive={projectDetails?.isActive}
+                tasks={projectDetails?.tasks}
+                projectNumber={projectDetails?.projectNumber}
+                estimate={projectDetails?.estimate}
+                invoice={projectDetails?.invoice}
+                approvalTypeId={projectDetails?.approvalTypeId}
+                projectId={projectDetails?.projectId}
+                teamMembers={projectDetails?.teamMembers}
+                refreshDashboard={() => {
+                  getAdminProjectsDetails(id, taskStatus);
+                }}
+                memberId={id}
+                isShowMemberLog={isShowMemberLog}
+                isMember={isMember}
+                addTasksKey={projectDetails?.addTasks}
+                baseProjectId={projectDetails?.baseProjectId}
+              />
+              {/* ) : (
                 <p className="text-center text-gray-500 text-sm py-6">
                   NO PROJECT TASK FOUND
                 </p>
-              )}
+              )} */}
             </div>
           )}
 

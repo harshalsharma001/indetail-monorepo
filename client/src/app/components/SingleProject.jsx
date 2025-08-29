@@ -282,6 +282,9 @@ export default function SingleProject({ id }) {
                     billableHoursPercentage={
                       headerdData?.billableHoursPercentage
                     }
+                    totalMemberBillableHours={
+                      headerdData?.totalMemberBillableHours
+                    }
                     loggedHoursPercentage={headerdData?.loggedHoursPercentage}
                     title={`${projectDetails?.projectType} -  ${
                       projectDetails?.isActive ? 'Active' : 'Inactive'
