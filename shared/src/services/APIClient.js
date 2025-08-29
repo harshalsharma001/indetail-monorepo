@@ -446,7 +446,8 @@ export const fetchAdminProjectDetails = async (id, isMember, taskStatus) => {
 
     return response;
   } catch (error) {
-    console.error('Error fetching project details:', error);
+    console.log('Error fetching project details:', error);
+    return response;
   }
 };
 
@@ -456,7 +457,8 @@ export const changeTaskStatus = async (url, data) => {
 
     return response;
   } catch (error) {
-    console.error('Error fetching project details:', error);
+    console.log('Error fetching project details:', error);
+    return response;
   }
 };
 

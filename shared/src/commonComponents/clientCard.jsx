@@ -80,6 +80,8 @@ export default function ClientCard({
         return 'bg-[#e6efb5]';
       case 'pending':
         return 'bg-[#E0F2F9]';
+      case 'in-progress':
+        return 'bg-[#eaeaea]';
       default:
         return 'bg-lightWhite';
     }
@@ -221,7 +223,7 @@ export default function ClientCard({
             triggerIcon={
               <div className="bg-[#E0F2F9] rounded-full">
                 <Image
-                  src={images.iconPending}
+                  src={images.iconInprogress}
                   alt="Pending"
                   width={24}
                   height={24}
@@ -230,32 +232,58 @@ export default function ClientCard({
               </div>
             }
             options={[
-              task.assignees?.includes(userDetail?._id)
-                ? {
-                    label: 'Log Time',
-                    icon: (
-                      <Image
-                        src={images.iconInprogress}
-                        alt="Log Time"
-                        width={16}
-                        height={16}
-                      />
-                    ),
-                    onClick: () => setShowLogModal(true),
-                  }
-                : {
-                    label: 'Not assigned to you',
-                    icon: (
-                      <Image
-                        src={images.iconCancel}
-                        alt="Not Allowed"
-                        width={16}
-                        height={16}
-                      />
-                    ),
-                    onClick: () => {},
-                  },
-              ...(userDetail?._id === task.taskCreatorId
+              ...(isMember
+                ? [
+                    task.assignees?.includes(userDetail?._id)
+                      ? {
+                          label: 'Log Time',
+                          icon: (
+                            <Image
+                              src={images.iconInprogress}
+                              alt="Log Time"
+                              width={16}
+                              height={16}
+                            />
+                          ),
+                          onClick: () => {
+                            setSelectedTask(task);
+                            setShowLogModal(true);
+                          },
+                        }
+                      : {
+                          label: 'Not assigned to you',
+                          icon: (
+                            <Image
+                              src={images.iconCancel}
+                              alt="Not Allowed"
+                              width={16}
+                              height={16}
+                            />
+                          ),
+                          onClick: () => {},
+                        },
+                  ]
+                : [
+                    {
+                      label: 'Log Time',
+                      icon: (
+                        <Image
+                          src={images.iconInprogress}
+                          alt="Log Time"
+                          width={16}
+                          height={16}
+                        />
+                      ),
+                      onClick: () => {
+                        setSelectedTask(task);
+                        setShowLogModal(true);
+                      },
+                    },
+                  ]),
+              ...(!isMember ||
+              (isMember &&
+                userDetail?._id === task.taskCreatorId &&
+                addTasksKey)
                 ? [
                     {
                       label: 'Edit Task',
@@ -267,7 +295,6 @@ export default function ClientCard({
                           height={16}
                         />
                       ),
-
                       onClick: () => {
                         setSelectedTask(task);
                         setShowTaskModal(true);
@@ -275,8 +302,9 @@ export default function ClientCard({
                     },
                   ]
                 : []),
+
               {
-                label: 'Complete',
+                label: 'Mark as Complete',
                 icon: (
                   <Image
                     src={images.iconAddProject}
@@ -285,8 +313,15 @@ export default function ClientCard({
                     height={16}
                   />
                 ),
+                onClick: () => {
+                  setSelectedTask(task);
+                  setIsShowAlert(true);
+                },
               },
-              ...(userDetail?._id === task.taskCreatorId
+              ...(!isMember ||
+              (isMember &&
+                userDetail?._id === task.taskCreatorId &&
+                addTasksKey)
                 ? [
                     {
                       label: 'Delete Task',
@@ -298,6 +333,10 @@ export default function ClientCard({
                           height={16}
                         />
                       ),
+                      onClick: () => {
+                        setIsShowDel(true);
+                        setDelId(task?.taskId);
+                      },
                     },
                   ]
                 : []),
