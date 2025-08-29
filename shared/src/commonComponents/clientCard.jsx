@@ -80,6 +80,8 @@ export default function ClientCard({
         return 'bg-[#e6efb5]';
       case 'pending':
         return 'bg-[#E0F2F9]';
+      case 'reopen':
+        return 'bg-[#E0F2F9]';
       case 'in-progress':
         return 'bg-[#eaeaea]';
       default:
@@ -692,6 +694,15 @@ export default function ClientCard({
               )}
             </div>
           </div>
+
+          {console.log(
+            'isMember',
+            isMember,
+            'isProjectActive',
+            isProjectActive,
+            'addTasksKey',
+            addTasksKey
+          )}
 
           {!isMember || (isMember && isProjectActive) ? (
             <ContextualPopup
