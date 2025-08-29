@@ -76,5 +76,6 @@ export const STATUS_MSG = {
   178: 'Task status already updated',
   179: "Task closed can't update status",
   180: 'Wrong task status',
-  181: "You can't status of task created by other member/admin",
+  181: 'You are unable to change status',
+  182: 'Project title already exists',
 };
