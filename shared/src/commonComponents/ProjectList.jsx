@@ -221,12 +221,10 @@ export default function ProjectList({
                 </div>
               ))}
             </div>
-            {/* Empty State */}
-            {projectList.length === 0 && (
+
+            {projectList?.length === 0 && (
               <div className="text-center py-12">
-                <p className="text-gray-500 font-figtree">
-                  No projects found {searchQuery && `matching "${searchQuery}"`}
-                </p>
+                <p className="text-gray-500 font-figtree">No projects found</p>
               </div>
             )}
           </div>

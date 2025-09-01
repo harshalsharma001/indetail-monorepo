@@ -110,14 +110,14 @@ export default function ClientBoard({ id }) {
                         </div>
                       </div>
 
-                      <div className="flex justify-end">
+                      {/* <div className="flex justify-end">
                         <Image
                           src={images.iconMenuWhite}
                           alt="menu_Icon"
                           width={24}
                           height={24}
                         />
-                      </div>
+                      </div> */}
                     </div>
                   ))
                 ) : (
@@ -162,14 +162,14 @@ export default function ClientBoard({ id }) {
                         </div>
                       </div>
 
-                      <div className="flex justify-end">
+                      {/* <div className="flex justify-end">
                         <Image
                           src={images.iconMenuWhite}
                           alt="menu_Icon"
                           width={24}
                           height={24}
                         />
-                      </div>
+                      </div> */}
                     </div>
                   ))
                 ) : (

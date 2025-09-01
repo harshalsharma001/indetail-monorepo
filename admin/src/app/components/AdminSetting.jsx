@@ -51,23 +51,24 @@ export default function AdminSetting() {
     type: '',
   });
 
-  // State for active tab
   const [activeTab, setActiveTab] = useState('HOURLY RATE');
-  // State for hourly rates
+
   const [rates, setRates] = useState([]);
-  // State for colors
+
   const [colors, setColors] = useState([]);
-  // State for approval types
+
+  const [originalColors, setOriginalColors] = useState([]);
+
   const [approvalTypesList, setApprovalTypesList] = useState([]);
-  // State for edit modal
+
   const [editModalOpen, setEditModalOpen] = useState(false);
-  // State for edit type (rate or approval)
+
   const [editType, setEditType] = useState(null);
-  // State for selected approval type (for editing)
+
   const [selectedApprovalType, setSelectedApprovalType] = useState(null);
-  // Tab options
+
   const tabOptions = ['HOURLY RATE', 'COLOURS', 'APPROVAL TYPES'];
-  // Context for loading state
+
   const { setIsLoading } = useContext(UserContext);
 
   /** Returns the heading for the delete confirmation modal based on type. */
@@ -84,9 +85,10 @@ export default function AdminSetting() {
       const response = await fetchSettingsAPI();
       const data = response?.data?.data;
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
-        setRates(data.hourlyRate);
-        setApprovalTypesList(data.approvalTypes);
-        setColors(data.colors);
+        setRates(data?.hourlyRate);
+        setApprovalTypesList(data?.approvalTypes);
+        setColors(data?.colors);
+        setOriginalColors(data?.colors);
       }
     } catch (error) {
       console.error('Error fetching settings:', error);
@@ -96,23 +98,25 @@ export default function AdminSetting() {
   }, [setIsLoading]);
 
   /* Adds or updates an hourly rate via API, then refreshes settings. */
-  const addUpdateHourlyRateHandler = useCallback(async (rate, id) => {
-    try {
-      setIsLoading(true);
-      const postData = new FormData();
-      postData.append('hourlyRate', rate);
-      const response = await addUpdateHourlyRate(postData);
-      if (response.code === STATUS_CODES.SUCCESS) {
-        fetchSettings();
-        reset();
-        Toster('Hourly rate added successfully.', 'success');
+  const addUpdateHourlyRateHandler = useCallback(
+    async (rate, id) => {
+      try {
+        setIsLoading(true);
+        const postData = new FormData();
+        postData.append('hourlyRate', rate);
+        const response = await addUpdateHourlyRate(postData);
+        if (response.code === STATUS_CODES.SUCCESS) {
+          fetchSettings();
+          reset();
+          Toster('Hourly rate added successfully.', 'success');
+        }
+      } catch (error) {
+      } finally {
+        setIsLoading(false);
       }
-    } catch (error) {
-     
-    } finally {
-      setIsLoading(false);
-    }
-  }, [fetchSettings, reset, setIsLoading]);
+    },
+    [fetchSettings, reset, setIsLoading]
+  );
 
   /** Handles hourly rate form submission.*/
   const onSubmit = (data) => {
@@ -125,29 +129,39 @@ export default function AdminSetting() {
   };
 
   /* Adds or updates an approval type via API, then refreshes settings.*/
-  const handleAddApprovalType = useCallback(async (val, id) => {
-    try {
-      setIsLoading(true);
-      const postData = new FormData();
-      postData.append('approvalType', val);
-      const response = id
-        ? await updateApprovalType(postData, id)
-        : await addApprovalType(postData);
-      if (response.code === STATUS_CODES.SUCCESS) {
-        fetchSettings();
-        Toster(
-          id ? 'Approval type updated successfully.' : 'Approval type added successfully.',
-          'success'
-        );
-        setEditModalOpen(false);
-        resetApprovalValue();
+  const handleAddApprovalType = useCallback(
+    async (val, id) => {
+      try {
+        setIsLoading(true);
+        const postData = new FormData();
+        postData.append('approvalType', val);
+        const response = id
+          ? await updateApprovalType(postData, id)
+          : await addApprovalType(postData);
+        if (response.code === STATUS_CODES.SUCCESS) {
+          fetchSettings();
+          Toster(
+            id
+              ? 'Approval type updated successfully.'
+              : 'Approval type added successfully.',
+            'success'
+          );
+          setEditModalOpen(false);
+          resetApprovalValue();
+        }
+      } catch (error) {
+      } finally {
+        setIsLoading(false);
       }
-    } catch (error) {
-    
-    } finally {
-      setIsLoading(false);
-    }
-  }, [fetchSettings, setIsLoading, updateApprovalType, addApprovalType, resetApprovalValue]);
+    },
+    [
+      fetchSettings,
+      setIsLoading,
+      updateApprovalType,
+      addApprovalType,
+      resetApprovalValue,
+    ]
+  );
 
   /* Deletes an approval type via API, then refreshes settings.*/
   const deleteApproval = async () => {
@@ -160,7 +174,6 @@ export default function AdminSetting() {
         handleCloseModal();
       }
     } catch (error) {
-     
     } finally {
       setIsLoading(false);
     }
@@ -213,7 +226,10 @@ export default function AdminSetting() {
 
   /** Saves the current colors to the API*/
   const handleSaveColours = async () => {
-    const postColors = colors.map((item) => ({ id: item._id, color: item.color }));
+    const postColors = colors.map((item) => ({
+      id: item._id,
+      color: item.color,
+    }));
     const postData = new FormData();
     postData.append('colors', JSON.stringify(postColors));
     try {
@@ -225,7 +241,6 @@ export default function AdminSetting() {
         handleCloseModal();
       }
     } catch (error) {
-     
     } finally {
       setIsLoading(false);
     }
@@ -235,6 +250,15 @@ export default function AdminSetting() {
   useEffect(() => {
     fetchSettings();
   }, [fetchSettings]);
+
+  const handleCancelColours = () => {
+    const hasChanged =
+      JSON.stringify(colors) !== JSON.stringify(originalColors);
+    if (hasChanged) {
+      setColors(originalColors); 
+    }
+ 
+  };
 
   return (
     <CommonLayout>
@@ -289,6 +313,7 @@ export default function AdminSetting() {
                 colors={colors}
                 onColorChange={updateColor}
                 onSave={handleSaveColours}
+                onCancel={handleCancelColours}
               />
             )}
             {activeTab === 'APPROVAL TYPES' && (

@@ -5,6 +5,7 @@ import Image from 'next/image';
 
 const ApprovalTypesTab = ({ approvalTypes, formProps, onEdit, onDelete }) => {
   const { register, errors, handleSubmit, onSubmit } = formProps;
+
   return (
     <>
       {approvalTypes?.map((approvalType, idx) => (
@@ -15,43 +16,48 @@ const ApprovalTypesTab = ({ approvalTypes, formProps, onEdit, onDelete }) => {
           <div className="text-black text-[14px] font-Figtree font-semibold">
             {approvalType?.value}
           </div>
-          <ContextualPopup
-            triggerIcon={
-              <Image
-                src={images.iconMenuBlack}
-                alt="menu icon black"
-                width={24}
-                height={24}
-                className="ml-5"
-              />
-            }
-            options={[
-              {
-                label: 'Edit',
-                icon: (
-                  <Image
-                    src={images.iconAddTask}
-                    alt="edit icon"
-                    width={14}
-                    height={14}
-                  />
-                ),
-                onClick: () => onEdit(approvalType),
-              },
-              {
-                label: 'Delete',
-                icon: (
-                  <Image
-                    src={images.iconDelete}
-                    alt="delete icon"
-                    width={14}
-                    height={14}
-                  />
-                ),
-                onClick: () => onDelete(approvalType._id, 'approval'),
-              },
-            ]}
-          />
+
+          {approvalType?.isDeleted ? (
+            <span className="text-red-500 font-medium ml-5">Deleted</span>
+          ) : (
+            <ContextualPopup
+              triggerIcon={
+                <Image
+                  src={images.iconMenuBlack}
+                  alt="menu icon black"
+                  width={24}
+                  height={24}
+                  className="ml-5"
+                />
+              }
+              options={[
+                {
+                  label: 'Edit',
+                  icon: (
+                    <Image
+                      src={images.iconAddTask}
+                      alt="edit icon"
+                      width={14}
+                      height={14}
+                    />
+                  ),
+                  onClick: () => onEdit(approvalType),
+                },
+                {
+                  label: 'Delete',
+                  icon: (
+                    <Image
+                      src={images.iconDelete}
+                      alt="delete icon"
+                      width={14}
+                      height={14}
+                    />
+                  ),
+                  onClick: () => onDelete(approvalType._id, 'approval'),
+                },
+              ]}
+            />
+          )}
         </div>
       ))}
       <form onSubmit={handleSubmit(onSubmit)}>
