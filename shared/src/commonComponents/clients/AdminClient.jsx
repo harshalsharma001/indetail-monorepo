@@ -130,6 +130,8 @@ export default function AdminClient() {
     [setIsLoading]
   );
 
+ 
+
   const getClientList = useCallback(async () => {
     try {
       setIsLoading(true);

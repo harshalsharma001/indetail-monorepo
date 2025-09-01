@@ -56,7 +56,7 @@ export const ValidationSchema = {
   firstName: {
     required: 'First name is required',
     minLength: {
-      value: 1,
+      value: 2,
       message: 'First name must be at least 1 character',
     },
     maxLength: {
@@ -71,7 +71,7 @@ export const ValidationSchema = {
   surname: {
     required: 'Surname is required',
     minLength: {
-      value: 1,
+      value: 2,
       message: 'Surname must be at least 1 character',
     },
     maxLength: {

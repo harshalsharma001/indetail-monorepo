@@ -1,7 +1,7 @@
-import React from "react";
-import { Icon } from "@iconify/react";
-import { ValidationSchema } from "../utils/ValidationSchema";
-import { validationFieldMsg } from "../commonFunction/CommonFunction.jsx";
+import React from 'react';
+import { Icon } from '@iconify/react';
+import { ValidationSchema } from '../utils/ValidationSchema';
+import { validationFieldMsg } from '../commonFunction/CommonFunction.jsx';
 
 export const TextInput = ({
   label,
@@ -15,18 +15,41 @@ export const TextInput = ({
   notRequired,
   validationRules = {},
   isIconShow,
-  theme = "dark", // Add theme prop with default "dark"
+  theme = 'dark', // Add theme prop with default "dark"
 }) => {
   // Filter function to allow only digits
+  // const handleKeyDown = (e) => {
+
+  //   if (type === "password" && e.key === " ") {
+  //     e.preventDefault();
+  //   }
+
+  //   if (type === "number") {
+  //     const allowedKeys = ["Backspace", "ArrowLeft", "ArrowRight", "Tab"];
+  //     if (!/^[0-9]$/.test(e.key) && !allowedKeys.includes(e.key)) {
+  //       e.preventDefault();
+  //     }
+  //   }
+  // };
+
   const handleKeyDown = (e) => {
-    // Block spaces for password fields
-    if (type === "password" && e.key === " ") {
+    // Prevent leading space only (first character)
+    if (
+      type === 'text' &&
+      e.key === ' ' &&
+      e.currentTarget.selectionStart === 0
+    ) {
+      e.preventDefault();
+    }
+
+    // Block spaces for password fields completely
+    if (type === 'password' && e.key === ' ') {
       e.preventDefault();
     }
 
     // Allow only numbers for number input
-    if (type === "number") {
-      const allowedKeys = ["Backspace", "ArrowLeft", "ArrowRight", "Tab"];
+    if (type === 'number') {
+      const allowedKeys = ['Backspace', 'ArrowLeft', 'ArrowRight', 'Tab'];
       if (!/^[0-9]$/.test(e.key) && !allowedKeys.includes(e.key)) {
         e.preventDefault();
       }
@@ -35,29 +58,29 @@ export const TextInput = ({
 
   // Theme-based styling
   const labelStyles =
-    theme === "light"
-      ? "text-[13px] font-medium text-black mb-[6px]"
-      : "text-[16px] font-medium text-[#ffffff] mb-[6px]";
+    theme === 'light'
+      ? 'text-[13px] font-medium text-black mb-[6px]'
+      : 'text-[16px] font-medium text-[#ffffff] mb-[6px]';
 
   const inputContainerStyles =
-    theme === "light"
-      ? "w-full h-[38px] bg-white rounded-[4px] flex items-center px-[12px]"
-      : "";
+    theme === 'light'
+      ? 'w-full h-[38px] bg-white rounded-[4px] flex items-center px-[12px]'
+      : '';
 
   const inputStyles =
-    theme === "light"
-      ? "w-full bg-transparent text-[13px] font-medium text-black outline-none placeholder:text-[13px] placeholder:font-medium placeholder:text-gray-600"
-      : "w-full pb-[8px] pr-[40px] text-[15px] font-normal text-[#d9d9d9] m-[0] placeholder:text-[15px] placeholder:font-normal placeholder:text-[#d9d9d9] border-b-[1px] border-b-[#7993b8]";
+    theme === 'light'
+      ? 'w-full bg-transparent text-[13px] font-medium text-black outline-none placeholder:text-[13px] placeholder:font-medium placeholder:text-gray-600'
+      : 'w-full pb-[8px] pr-[40px] text-[15px] font-normal text-[#d9d9d9] m-[0] placeholder:text-[15px] placeholder:font-normal placeholder:text-[#d9d9d9] border-b-[1px] border-b-[#7993b8]';
 
   return (
     <div className="relative">
       <p
         className={labelStyles}
         style={
-          theme === "light"
+          theme === 'light'
             ? {
                 fontFamily:
-                  "Figtree, -apple-system, Roboto, Helvetica, sans-serif",
+                  'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
               }
             : {}
         }
@@ -65,24 +88,27 @@ export const TextInput = ({
         {label}
       </p>
 
-      {theme === "light" ? (
+      {theme === 'light' ? (
         <div className={inputContainerStyles}>
           <input
             className={inputStyles}
             style={{
               fontFamily:
-                "Figtree, -apple-system, Roboto, Helvetica, sans-serif",
+                'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
             }}
             disabled={isDisableInput}
             name={RegisterName}
             id={RegisterName}
-            type={type === "number" ? "text" : type}
+            type={type === 'number' ? 'text' : type}
             placeholder={placeholder}
             onKeyDown={handleKeyDown}
             {...register(RegisterName, {
-              ...ValidationSchema[notRequired ? "" : RegisterName],
+              ...ValidationSchema[notRequired ? '' : RegisterName],
               ...validationRules,
-              onChange: onChange,
+              onChange: (e) => {
+                e.target.value = e.target.value.replace(/^\s+/, '');
+                onChange && onChange(e);
+              },
             })}
           />
         </div>
@@ -92,11 +118,11 @@ export const TextInput = ({
           disabled={isDisableInput}
           name={RegisterName}
           id={RegisterName}
-          type={type === "number" ? "text" : type}
+          type={type === 'number' ? 'text' : type}
           placeholder={placeholder}
           onKeyDown={handleKeyDown}
           {...register(RegisterName, {
-            ...ValidationSchema[notRequired ? "" : RegisterName],
+            ...ValidationSchema[notRequired ? '' : RegisterName],
             ...validationRules,
             onChange: onChange,
           })}
@@ -112,7 +138,7 @@ export const TextInput = ({
           className="absolute top-[25px] right-0"
         />
       ) : (
-        ""
+        ''
       )}
 
       {validationFieldMsg(formState.errors[RegisterName]?.message, theme)}

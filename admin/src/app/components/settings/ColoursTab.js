@@ -1,6 +1,6 @@
 import React from 'react';
 
-const ColoursTab = ({ colors, onColorChange, onSave }) => {
+const ColoursTab = ({ colors, onColorChange, onSave, onCancel }) => {
   return (
     <div className="bg-nuteralGrey rounded-md mt-3 grid grid-cols-12">
       <div className="col-span-12 md:col-span-5">
@@ -36,6 +36,7 @@ const ColoursTab = ({ colors, onColorChange, onSave }) => {
           <button
             className="bg-softGray transform transition-transform duration-300  px-8 py-2 rounded text-[14px] font-Figtree text-black font-semibold cursor-pointer"
             type="button"
+            onClick={onCancel}
           >
             Cancel
           </button>
