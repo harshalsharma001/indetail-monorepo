@@ -57,7 +57,7 @@ export const ValidationSchema = {
     required: 'First name is required',
     minLength: {
       value: 2,
-      message: 'First name must be at least 1 character',
+      message: 'First name must be at least 2 character',
     },
     maxLength: {
       value: 50,
@@ -72,7 +72,7 @@ export const ValidationSchema = {
     required: 'Surname is required',
     minLength: {
       value: 2,
-      message: 'Surname must be at least 1 character',
+      message: 'Surname must be at least 2 character',
     },
     maxLength: {
       value: 50,
@@ -86,6 +86,10 @@ export const ValidationSchema = {
 
   timeSheetInitials: {
     required: 'Timesheet initials are required',
+      minLength: {
+      value: 2,
+      message: 'Timesheet initials must be at least 2 character',
+    },
     maxLength: {
       value: 10,
       message: 'Timesheet initials may have a maximum of 10 characters.',

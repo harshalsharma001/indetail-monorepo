@@ -83,6 +83,18 @@ export const fetchSettings = async () => {
   } catch (error) {}
 };
 
+// API utility
+// export const fetchSettingsAPI = async (withDeletedData) => {
+//   try {
+//     const response = await getMethod(`${FETCH_SETTING}?withDeletedData=${withDeletedData}`);
+//     return response;
+//   } catch (error) {
+//     console.error("Error in fetchSettingsAPI:", error);
+//     throw error;
+//   }
+// };
+
+
 export const addUpdateColor = async () => {
   try {
     const response = await postMethod(ADD_UPDATE_COLOR);

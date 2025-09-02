@@ -467,12 +467,32 @@ export default function SingleProject({ id }) {
                                   );
                                 })
                               ) : (
-                                <tr>
+                                <tr
+                                  className={`bg-lightWhite text-black transition-all duration-200 border-b border-gray-300`}
+                                >
+                                  <td className="w-1/2 px-4 py-2 text-[12.5px] font-bold">
+                                    NA
+                                  </td>
+                                  <td className="px-4 py-2 text-[12.5px] text-center font-bold">
+                                    NA
+                                  </td>
+                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                    NA
+                                  </td>
+                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                    NA
+                                  </td>
                                   <td
-                                    colSpan={7}
-                                    className="text-center py-6 text-gray-500 text-[13px] font-medium"
+                                    className={`text-center px-4 py-2 text-[12px] font-bold `}
                                   >
-                                    No task found
+                                    NA
+                                  </td>
+                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                    NA
+                                  </td>
+                         
+                                  <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                    NA
                                   </td>
                                 </tr>
                               )}
