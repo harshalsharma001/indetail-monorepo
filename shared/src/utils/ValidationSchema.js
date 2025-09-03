@@ -40,12 +40,12 @@ export const ValidationSchema = {
   password: {
     required: 'Password is required',
     minLength: {
-      value: 6,
-      message: 'Password must be at least 6 characters',
+      value: 8,
+      message: 'Password must be at least 8 characters',
     },
     maxLength: {
-      value: 50,
-      message: 'Password must not exceed 12 characters',
+      value: 20,
+      message: 'Password must not exceed 20 characters',
     },
     pattern: {
       value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z0-9])(?!.*\s).*$/,
@@ -86,7 +86,7 @@ export const ValidationSchema = {
 
   timeSheetInitials: {
     required: 'Timesheet initials are required',
-      minLength: {
+    minLength: {
       value: 2,
       message: 'Timesheet initials must be at least 2 character',
     },
@@ -103,8 +103,13 @@ export const ValidationSchema = {
       message: 'Please enter a valid hourly rate (e.g., 500 or 500.50)',
     },
     min: {
-      value: 0,
+      value: 1,
       message: 'Hourly rate must be a positive number',
+    },
+
+    maxLength: {
+      value: 9999,
+      message: 'Hourly rate may have a maximum of 9999 characters.',
     },
   },
   targetHours: {
@@ -114,22 +119,26 @@ export const ValidationSchema = {
       message: 'Please enter a valid number for target hours',
     },
     min: {
-      value: 0,
+      value: 1,
       message: 'Target hours must be a positive number',
+    },
+    maxLength: {
+      value: 150,
+      message: 'Target hours may have a maximum of 150 characters.',
     },
   },
 
-  billableHours: {
-    required: 'Target hours is required',
-    pattern: {
-      value: /^\d+$/,
-      message: 'Please enter a valid number for target hours',
-    },
-    min: {
-      value: 0,
-      message: 'Target hours must be a positive number',
-    },
-  },
+  // billableHours: {
+  //   required: 'billableHours  is required',
+  //   pattern: {
+  //     value: /^\d+$/,
+  //     message: 'Please enter a valid number for billableHours ',
+  //   },
+  //   min: {
+  //     value: 0,
+  //     message: 'billableHours  must be a positive number',
+  //   },
+  // },
 
   clientName: {
     required: 'Client name is required',

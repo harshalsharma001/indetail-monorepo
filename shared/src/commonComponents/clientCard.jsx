@@ -72,7 +72,7 @@ export default function ClientCard({
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
 
-  // console.log("tasks",tasks)
+
 
   const getRowColor = (status) => {
     switch (status) {

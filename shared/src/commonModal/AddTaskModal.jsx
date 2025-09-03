@@ -62,14 +62,14 @@ const AddTaskModal = ({
     },
   });
 
-  console.log('tasks+++++++++++++++taskId', taskId);
+ 
 
   const modalRef = useRef(null);
   const description = watch('description') || '';
   const [descriptionCount, setDescriptionCount] = useState(description.length);
   // const [descriptionCount, setDescriptionCount] = useState(0);
 
-  console.log('selectedTask+++=', selectedTask);
+
 
   useEffect(() => {
     setDescriptionCount(description.length);
@@ -168,7 +168,7 @@ const AddTaskModal = ({
   const fetchApprovalTypes = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await fetchSettingsAPI();
+      const response = await fetchSettingsAPI(false);
       const data = response?.data?.data;
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setApprovalTypesList(data.approvalTypes);
