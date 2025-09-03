@@ -935,7 +935,11 @@ export default function ClientCard({
                         {task?.variance ?? 'NA'}
                       </td>
                       <td className="text-center px-4 py-2 text-[12px] font-bold">
-                        {task?.tm ? task?.tm?.slice(0, 2) : ''}
+                        {task?.isMemberDeleted
+                          ? 'Deleted Member'
+                          : task?.tm
+                          ? task?.tm?.slice(0, 2)
+                          : ''}
                       </td>
                       {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
                       {task.invoice ?? 'NA'}
@@ -977,7 +981,9 @@ export default function ClientCard({
                               {log?.variance ?? 'NA'}
                             </td>
                             <td className="text-center px-4 py-2 text-[12px] font-bold">
-                              {log?.timeSheetInitials?.slice(0, 2) ?? 'NA'}
+                              {log?.isMemberDeleted
+                                ? 'Deleted Member'
+                                : log?.timeSheetInitials?.slice(0, 2) ?? 'NA'}
                             </td>
                             <td className="text-center px-4 py-2 text-[12px] font-bold">
                               <div className="flex justify-center">
