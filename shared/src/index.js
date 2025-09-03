@@ -75,7 +75,7 @@ export { default as ProjectList } from './commonComponents/ProjectList.jsx';
 
 export { default as AddLogModal } from './commonModal/AddLogModal.jsx';
 
-export { default as NotFound } from './NotFound.js';
+export { default as NotFound } from './NotFound.jsx';
 
 
 
