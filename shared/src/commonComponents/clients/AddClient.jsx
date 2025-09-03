@@ -356,6 +356,8 @@ export default function AddClient() {
                         </div>
                       ))} */}
 
+                      
+
                       {teamMembers.map((member, i) => {
                         const isChecked = selectedMembers.includes(
                           member.memberId
@@ -364,7 +366,7 @@ export default function AddClient() {
                         return (
                           <div
                             key={member.memberId}
-                            className="flex items-center gap-2 bg-softGray rounded px-3 py-2"
+                            className="flex items-center gap-2 bg-softGray rounded px-3 py-2 break-words"
                           >
                             <input
                               type="checkbox"
@@ -383,7 +385,7 @@ export default function AddClient() {
                             />
                             <label
                               htmlFor={`person${i}`}
-                              className="font-Medium text-[13px] text-[#000000] font-Figtree cursor-pointer"
+                              className="font-Medium text-[13px] text-[#000000] font-Figtree cursor-pointer break-words"
                             >
                               {member.firstName} {member.surname}
                             </label>
