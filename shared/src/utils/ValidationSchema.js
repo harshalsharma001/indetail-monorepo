@@ -261,14 +261,14 @@ export const ValidationSchema = {
   },
 
   projectTitle: {
-    required: 'projectTitle  is required',
+    required: 'project title  is required',
     minLength: {
-      value: 3,
-      message: 'projectTitle must be at least 3 characters',
+      value: 2,
+      message: 'project title must be at least 2 characters',
     },
     maxLength: {
       value: 100,
-      message: 'projectTitle must not exceed 100 characters',
+      message: 'project title must not exceed 100 characters',
     },
   },
 
@@ -281,6 +281,17 @@ export const ValidationSchema = {
     maxLength: {
       value: 100,
       message: 'Purchase Order Number must not exceed 100 characters',
+    },
+  },
+
+  brief: {
+    minLength: {
+      value: 3,
+      message: 'brief must be at least 3 characters',
+    },
+    maxLength: {
+      value: 100,
+      message: 'brief must not exceed 100 characters',
     },
   },
 };
