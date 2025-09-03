@@ -64,6 +64,8 @@ export const setupInterceptors = (store) => {
       const errData = error?.response?.data;
       const code = errData?.code;
       const message = STATUS_MSG[code];
+       
+
 
       if (code === STATUS_CODES.VALIDATION_ERROR) {
         Toster(errData?.message, 'error');

@@ -96,6 +96,40 @@ export default function AdminClient() {
   };
 
   // function for regenrated link
+  // const fetchClientLinkCode = useCallback(
+  //   async (clientId) => {
+  //     try {
+  //       setIsLoading(true);
+  //       const response = await getClientLinkCode(clientId);
+
+  //       if (response?.code === STATUS_CODES.SUCCESS) {
+  //         const linkCode = response?.data?.clientLinkCode;
+
+  //         if (linkCode) {
+  //           const baseUrl = process.env.NEXT_PUBLIC_CLIENT_SERVER_LINK;
+
+  //           const url = `${baseUrl}${linkCode}`;
+
+  //           await navigator.clipboard.writeText(url);
+  //           setCopied(true);
+
+  //           setTimeout(() => setCopied(false), 2000);
+
+  //           Toster('Link regenerated & copied to clipboard', 'success');
+  //         }
+  //       } else {
+  //         response.code && toast.error(STATUS_MSG[response.code]);
+  //       }
+  //     } catch (error) {
+  //       console.error('Error fetching clients:', error);
+  //       Toster('Failed to regenerate link', 'error');
+  //     } finally {
+  //       setIsLoading(false);
+  //     }
+  //   },
+  //   [setIsLoading]
+  // );
+
   const fetchClientLinkCode = useCallback(
     async (clientId) => {
       try {
@@ -106,8 +140,16 @@ export default function AdminClient() {
           const linkCode = response?.data?.clientLinkCode;
 
           if (linkCode) {
-            const baseUrl = process.env.NEXT_PUBLIC_CLIENT_SERVER_LINK;
+            // ✅ Update clientsList with new clientLinkCode
+            setClientsList((prev) =>
+              prev.map((client) =>
+                client.clientId === clientId
+                  ? { ...client, clientLinkCode: linkCode }
+                  : client
+              )
+            );
 
+            const baseUrl = process.env.NEXT_PUBLIC_CLIENT_SERVER_LINK;
             const url = `${baseUrl}${linkCode}`;
 
             await navigator.clipboard.writeText(url);
@@ -129,8 +171,6 @@ export default function AdminClient() {
     },
     [setIsLoading]
   );
-
- 
 
   const getClientList = useCallback(async () => {
     try {

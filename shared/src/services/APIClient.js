@@ -76,12 +76,24 @@ export const adminLogout = async () => {
   } catch (error) {}
 };
 
-export const fetchSettings = async () => {
+// export const fetchSettings = async () => {
+//   try {
+//     const response = await getMethod(FETCH_SETTING);
+//     return response;
+//   } catch (error) {}
+// };
+
+// API utility
+export const fetchSettings = async (withDeletedData) => {
   try {
-    const response = await getMethod(FETCH_SETTING);
+    const response = await getMethod(`${FETCH_SETTING}?withDeletedData=${withDeletedData}`);
     return response;
-  } catch (error) {}
+  } catch (error) {
+    console.error("Error in fetchSettingsAPI:", error);
+    throw error;
+  }
 };
+
 
 export const addUpdateColor = async () => {
   try {

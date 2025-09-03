@@ -34,6 +34,7 @@ const AddTaskModal = ({
   onSuccess,
   selectedTask,
   isMember,
+  tasks,
 }) => {
   const { setIsLoading } = useContext(UserContext);
   const taskId = selectedTask?.taskId || null;
@@ -61,10 +62,14 @@ const AddTaskModal = ({
     },
   });
 
+ 
+
   const modalRef = useRef(null);
   const description = watch('description') || '';
   const [descriptionCount, setDescriptionCount] = useState(description.length);
   // const [descriptionCount, setDescriptionCount] = useState(0);
+
+
 
   useEffect(() => {
     setDescriptionCount(description.length);
@@ -163,7 +168,7 @@ const AddTaskModal = ({
   const fetchApprovalTypes = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await fetchSettingsAPI();
+      const response = await fetchSettingsAPI(false);
       const data = response?.data?.data;
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setApprovalTypesList(data.approvalTypes);
@@ -475,6 +480,12 @@ const AddTaskModal = ({
                 }}
                 className="w-full h-[38px] bg-[#F3F3F3] font-normal rounded px-3 pl-8 text-[13px] text-black font-figtree focus:outline-none focus:ring-0"
                 placeholder="00000"
+                readOnly={
+                  !selectedTask?.taskId ||
+                  (selectedTask?.taskId &&
+                    selectedTask?.taskStatus !== 'completed' &&
+                    selectedTask?.taskStatus !== 'closed')
+                }
               />
               <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[13px] font-bold text-black font-figtree">
                 IN

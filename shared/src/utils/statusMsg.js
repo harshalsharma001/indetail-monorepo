@@ -78,4 +78,5 @@ export const STATUS_MSG = {
   180: 'Wrong task status',
   181: 'You are unable to change status',
   182: 'Project title already exists',
+  184: `An invoice number cannot be added until the task is completed`,
 };
