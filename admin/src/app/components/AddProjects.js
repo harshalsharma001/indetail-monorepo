@@ -16,6 +16,7 @@ import {
   STATUS_CODES,
   UserContext,
   Toster,
+  ValidationSchema,
 } from '@in-detail/shared';
 
 export default function AddProjects() {
@@ -496,7 +497,7 @@ export default function AddProjects() {
                   className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-figtree"
                   placeholder="Input Project Title"
                   {...register('projectTitle', {
-                    required: 'Project title is required',
+                    ...ValidationSchema.projectTitle,
                   })}
                   onInput={cleanInputSpaces}
                 />
@@ -746,9 +747,18 @@ export default function AddProjects() {
                 <textarea
                   className="w-full h-[126px] bg-white rounded border-0 p-3 text-[13px] text-black font-figtree resize-none"
                   placeholder="Add a Project Brief"
-                  {...register('brief')}
+                  // {...register('brief')}
+
+                  {...register('brief', {
+                    ...ValidationSchema.brief,
+                  })}
                   onInput={cleanInputSpaces}
                 />
+                {errors.brief && (
+                  <span className="text-red-500 text-xs">
+                    {errors.brief.message}
+                  </span>
+                )}
               </div>
 
               {/* Default Hourly Rate and PO Number */}
@@ -804,7 +814,10 @@ export default function AddProjects() {
                     type="text"
                     className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 text-[13px] text-black font-helvetica"
                     placeholder="Input PO Number (alphanumeric)"
-                    {...register('poNumber')}
+                    // {...register('poNumber')}
+                    {...register('poNumber', {
+                      ...ValidationSchema.poNumber,
+                    })}
                     onInput={cleanInputSpaces}
                   />
                   {errors.poNumber && (
@@ -916,8 +929,8 @@ export default function AddProjects() {
                       onInput={(e) => {
                         e.target.value = e.target.value
                           .replace(/[^0-9]/g, '')
-                          .slice(0, 5); // Only digits, max 5
-                        cleanInputSpaces?.(e); // Optional: keep your existing cleaning function
+                          .slice(0, 5);
+                        cleanInputSpaces?.(e);
                       }}
                     />
                     <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[13px] font-bold text-black font-figtree">
@@ -959,7 +972,7 @@ export default function AddProjects() {
                             setValue('teamMembers', newValue, {
                               shouldValidate: true,
                             });
-                            clearErrors('teamMembers'); // Clear error when user interacts
+                            clearErrors('teamMembers');
                           }}
                         >
                           <input
