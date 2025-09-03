@@ -72,6 +72,8 @@ export default function ClientCard({
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
 
+
+
   const getRowColor = (status) => {
     switch (status) {
       case 'completed':
@@ -526,22 +528,23 @@ export default function ClientCard({
                   ]
                 : []),
 
-              {
-                label: 'Reopen Task',
-                icon: (
-                  <Image
-                    src={images.iconAddProject}
-                    alt="Complete"
-                    width={16}
-                    height={16}
-                  />
-                ),
-                onClick: () => {
-                  setSelectedTask(task);
-                  setIsShowAlert(true);
-                  setIsReOpenTask(true);
-                },
-              },
+              // {
+              //   label: 'Reopen Task',
+              //   icon: (
+              //     <Image
+              //       src={images.iconAddProject}
+              //       alt="Complete"
+              //       width={16}
+              //       height={16}
+              //     />
+              //   ),
+              //   onClick: () => {
+              //     setSelectedTask(task);
+              //     setIsShowAlert(true);
+              //     setIsReOpenTask(true);
+              //   },
+              // },
+
               ...(!isMember ||
               (isMember && userDetail?._id === task.taskCreatorId)
                 ? [
@@ -836,6 +839,7 @@ export default function ClientCard({
               onSuccess={refreshDashboard}
               selectedTask={selectedTask}
               isMember={isMember}
+              tasks={tasks}
             />
           )}
           {showLogModal && (
@@ -1044,10 +1048,12 @@ export default function ClientCard({
                 <tr
                   className={`bg-lightWhite text-black transition-all duration-200 border-b border-gray-300`}
                 >
-                  <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
+                  <td className="w-1/2 px-4 py-2 text-[12.5px] font-bold">
                     NA
                   </td>
-                  <td className="px-4 py-2 text-[12.5px] text-center">NA</td>
+                  <td className="px-4 py-2 text-[12.5px] text-center font-bold">
+                    NA
+                  </td>
                   <td className="text-center px-4 py-2 text-[12px] font-bold">
                     NA
                   </td>

@@ -82,7 +82,7 @@ export default function AdminSetting() {
   const fetchSettings = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await fetchSettingsAPI();
+      const response = await fetchSettingsAPI(true);
       const data = response?.data?.data;
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setRates(data?.hourlyRate);
