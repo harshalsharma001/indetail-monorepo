@@ -807,6 +807,11 @@ export default function AddProjects() {
                     {...register('poNumber')}
                     onInput={cleanInputSpaces}
                   />
+                  {errors.poNumber && (
+                    <span className="text-red-500 text-xs">
+                      {errors.poNumber.message}
+                    </span>
+                  )}
                 </div>
               </div>
 

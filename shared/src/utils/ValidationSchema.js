@@ -259,4 +259,28 @@ export const ValidationSchema = {
   MembersList: {
     required: 'Member is required',
   },
+
+  projectTitle: {
+    required: 'projectTitle  is required',
+    minLength: {
+      value: 3,
+      message: 'projectTitle must be at least 3 characters',
+    },
+    maxLength: {
+      value: 100,
+      message: 'projectTitle must not exceed 100 characters',
+    },
+  },
+
+  poNumber: {
+    // required: 'Purchase Order Number is required',
+    minLength: {
+      value: 3,
+      message: 'Purchase Order Number must be at least 3 characters',
+    },
+    maxLength: {
+      value: 100,
+      message: 'Purchase Order Number must not exceed 100 characters',
+    },
+  },
 };

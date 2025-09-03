@@ -195,6 +195,11 @@ export default function AddClient() {
                         ...ValidationSchema.clientName,
                         ...sanitizeHtmlTags(),
                       })}
+                      onKeyDown={(e) => {
+                        if (e.key === ' ' && e.currentTarget.value === '') {
+                          e.preventDefault();
+                        }
+                      }}
                       className="w-full border border-white rounded px-4 py-2 text-[13px] text-black bg-white font-normal font-Figtree focus:outline-none"
                       style={{
                         fontFamily:
