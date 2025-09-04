@@ -72,7 +72,6 @@ export default function ProjectList({
 
   const handleProjectClick = (id) => {
     // router.push(`${addProjectRoute}?id=${id}`);
-
     router.push(`${addProjectRoute}?id=${id}&type=${projectType}`);
   };
   const handleProjectClickForDetails = (id) => {
@@ -182,7 +181,7 @@ export default function ProjectList({
                     }
                   }}
                 >
-                  <h3 className="text-[24px] font-helvetica font-normal text-black ml-4 mb-3 uppercase ">
+                  <h3 className="text-[23px] font-helvetica font-normal text-black ml-4 mb-3 uppercase ">
                     {project?.clientName}
                   </h3>
                   <div
