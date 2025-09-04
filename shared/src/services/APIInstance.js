@@ -64,8 +64,6 @@ export const setupInterceptors = (store) => {
       const errData = error?.response?.data;
       const code = errData?.code;
       const message = STATUS_MSG[code];
-       
-
 
       if (code === STATUS_CODES.VALIDATION_ERROR) {
         Toster(errData?.message, 'error');
@@ -75,6 +73,9 @@ export const setupInterceptors = (store) => {
         code === STATUS_CODES.UNAUTHORIZED
       ) {
         Toster(TOSTER_MSG.SESSION_EXPIRED, 'error');
+        setTimeout(() => (window.location.href = '/'), 800);
+      } else if (code === STATUS_CODES.ACCOUNT_INACTIVE) {
+        Toster(TOSTER_MSG.ACCOUNT_INACTIVE, 'error');
         setTimeout(() => (window.location.href = '/'), 800);
       } else if (
         code === STATUS_CODES.EXCEED_LIMIT ||
