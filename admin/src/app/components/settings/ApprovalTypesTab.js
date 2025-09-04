@@ -66,7 +66,7 @@ const ApprovalTypesTab = ({ approvalTypes, formProps, onEdit, onDelete }) => {
             <div>
               <input
                 type="text"
-                maxLength={15}
+                maxLength={30}
                 onInput={cleanInputSpaces}
                 {...register('approvalType', {
                   required: 'Please enter approval type',
@@ -74,6 +74,10 @@ const ApprovalTypesTab = ({ approvalTypes, formProps, onEdit, onDelete }) => {
                     value: 2,
                     message: 'Approval type must be at least 2 characters',
                   },
+                  // maxLength: {
+                  //   value: 30,
+                  //   message: 'Approval type must not exceed 30 characters',
+                  // },
                 })}
                 placeholder="Input Type"
                 className="text-black text-[12.5px] font-Figtree font-normal outline-none px-3 py-2 rounded w-full bg-white placeholder:font-normal placeholder:text-gray-600"
