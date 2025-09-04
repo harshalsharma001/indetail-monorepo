@@ -120,7 +120,6 @@ const AddLogModal = ({
       formData.append('billableHours', data.billableHours);
       formData.append('note', data.description || '');
       if (!isMember) {
-       
         if (isShowMemberLog) {
           formData.append('memberId', data.MembersList);
         } else {

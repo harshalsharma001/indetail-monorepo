@@ -172,7 +172,6 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
               } Tasks`}
             />
           </div>
-
           <div className="px-3 sm:px-6 md:px-8">
             {dashboardMemberData?.projectsList?.length > 0 ? (
               dashboardMemberData?.projectsList.map((client, index) =>
