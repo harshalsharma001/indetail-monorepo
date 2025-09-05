@@ -73,10 +73,21 @@ export const setupInterceptors = (store) => {
         code === STATUS_CODES.UNAUTHORIZED
       ) {
         Toster(TOSTER_MSG.SESSION_EXPIRED, 'error');
-        setTimeout(() => (window.location.href = '/'), 800);
+
+        setTimeout(() => {
+          if (window.location.pathname !== '/') {
+            window.location.href = '/';
+          }
+        }, 800);
+        // setTimeout(() => (window.location.href = '/'), 800);
       } else if (code === STATUS_CODES.ACCOUNT_INACTIVE) {
         Toster(TOSTER_MSG.ACCOUNT_INACTIVE, 'error');
-        setTimeout(() => (window.location.href = '/'), 800);
+        setTimeout(() => {
+          if (window.location.pathname !== '/') {
+            window.location.href = '/';
+          }
+        }, 800);
+        // setTimeout(() => (window.location.href = '/'), 800);
       } else if (
         code === STATUS_CODES.EXCEED_LIMIT ||
         code === STATUS_CODES.NOT_SUBSCRIBED
