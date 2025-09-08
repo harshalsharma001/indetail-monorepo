@@ -43,18 +43,18 @@ const ApprovalTypesTab = ({ approvalTypes, formProps, onEdit, onDelete }) => {
                   ),
                   onClick: () => onEdit(approvalType),
                 },
-                {
-                  label: 'Delete',
-                  icon: (
-                    <Image
-                      src={images.iconDelete}
-                      alt="delete icon"
-                      width={14}
-                      height={14}
-                    />
-                  ),
-                  onClick: () => onDelete(approvalType._id, 'approval'),
-                },
+                // {
+                //   label: 'Delete',
+                //   icon: (
+                //     <Image
+                //       src={images.iconDelete}
+                //       alt="delete icon"
+                //       width={14}
+                //       height={14}
+                //     />
+                //   ),
+                //   onClick: () => onDelete(approvalType._id, 'approval'),
+                // },
               ]}
             />
           )}
