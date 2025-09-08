@@ -62,14 +62,10 @@ const AddTaskModal = ({
     },
   });
 
- 
-
   const modalRef = useRef(null);
   const description = watch('description') || '';
   const [descriptionCount, setDescriptionCount] = useState(description.length);
   // const [descriptionCount, setDescriptionCount] = useState(0);
-
-
 
   useEffect(() => {
     setDescriptionCount(description.length);
@@ -347,28 +343,41 @@ const AddTaskModal = ({
           </label>
           <div className="grid grid-cols-2 gap-3">
             {teamMembers && teamMembers.length > 0 ? (
-              teamMembers.map((member, i) => {
+              teamMembers.map((member) => {
+                if (!taskId && member.isDeleted) {
+                  return null;
+                }
+
+                let memberName = member.name;
+
+                if (taskId && member.isDeleted) {
+                  const assignedMembers = watch('teamMembers') || [];
+                  if (assignedMembers.includes(member.memberId)) {
+                    memberName = '--';
+                  } else {
+                    return null;
+                  }
+                }
+
                 const isChecked = watch('teamMembers')?.includes(
                   member.memberId
                 );
+
+                const toggleMember = () => {
+                  let current = watch('teamMembers') || [];
+                  let updated = isChecked
+                    ? current.filter((v) => v !== member.memberId)
+                    : [...current, member.memberId];
+
+                  setValue('teamMembers', updated, { shouldValidate: true });
+                  clearErrors('teamMembers');
+                };
+
                 return (
                   <div
                     key={member.memberId}
                     className="flex items-center space-x-3 bg-[#F3F3F3] rounded px-3 py-2 mb-2 cursor-pointer"
-                    onClick={() => {
-                      let newValue = watch('teamMembers') || [];
-                      if (isChecked) {
-                        newValue = newValue.filter(
-                          (v) => v !== member.memberId
-                        );
-                      } else {
-                        newValue = [...newValue, member.memberId];
-                      }
-                      setValue('teamMembers', newValue, {
-                        shouldValidate: true,
-                      });
-                      clearErrors('teamMembers'); // Clear error when user interacts
-                    }}
+                    onClick={toggleMember}
                   >
                     <input
                       type="checkbox"
@@ -383,8 +392,9 @@ const AddTaskModal = ({
                       readOnly
                       className="cursor-pointer"
                     />
+
                     <span className="text-[13px] text-black font-figtree">
-                      {member.name}
+                      {memberName}
                     </span>
                   </div>
                 );

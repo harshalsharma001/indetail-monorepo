@@ -985,7 +985,6 @@ export default function ClientCard({
                               {log?.variance ?? 'NA'}
                             </td>
 
-                           
                             <td className="text-center px-4 py-2 text-[12px] font-bold">
                               {log?.isMemberDeleted
                                 ? 'Deleted Member'
