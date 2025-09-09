@@ -4,6 +4,7 @@ import {
   CommonLayout,
   images,
   MatrixCard,
+  MonthDropdown,
   ProgressBar,
   STATUS_CODES,
   UserContext,
@@ -20,8 +21,8 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
 
   const [currentPage, setCurrentPage] = useState(1);
 
-  const [dashboarHeaderdData, setDashbaordHeaderData] = useState({});
-  const [dashboardMemberData, setDashbaordMemberData] = useState({});
+  const [dashboardHeaderData, setDashboardHeaderData] = useState({});
+  const [dashboardMemberData, setDashboardMemberData] = useState({});
 
   const handleMonthSelect = (value) => {
     setSelectedMonth(value);
@@ -37,7 +38,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
   };
 
   const getAdminDashboardDetails = async (params) => {
-    // sometimes we did'nt pass paramater in function so that's why we manage by it by condition
+    // sometimes we did'nt pass parameter in function so that's why we manage by it by condition
     const parameterToPass = params?.memberId
       ? params
       : { memberId, monthYear: selectedMonth, page };
@@ -46,12 +47,17 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
       setIsLoading(true);
 
       const response = await fetchAdminDashboardDetails(parameterToPass);
+
       if (response?.data?.code === STATUS_CODES.SUCCESS && response.data) {
         const memberData = response?.data?.data?.memberProjectsData;
-        setDashbaordHeaderData(memberData?.headerData);
-        setDashbaordMemberData(memberData?.timeSheetData);
+        setDashboardHeaderData(memberData?.headerData);
+        setDashboardMemberData(memberData?.timeSheetData);
       }
     } catch (error) {
+      if (error?.code === STATUS_CODES.MEMBER_DELETED_BY_ADMIN) {
+        router.push('/dashboard');
+        return;
+      }
       console.error('Error fetching admin dashboard details:', error);
     } finally {
       setIsLoading(false);
@@ -77,22 +83,22 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
   const matrixMetrics = [
     {
       title: 'TARGET HOURS',
-      value: dashboarHeaderdData?.totalTargetHours ?? 0,
+      value: dashboardHeaderData?.totalTargetHours ?? 0,
       themeColor: 'orange',
     },
     {
       title: 'LOGGED HOURS',
-      value: dashboarHeaderdData?.totalLoggedHours ?? 0,
+      value: dashboardHeaderData?.totalLoggedHours ?? 0,
       themeColor: 'blueShade',
     },
     {
       title: 'BILLABLE HOURS',
-      value: dashboarHeaderdData?.totalMemberBillableHours ?? 0,
+      value: dashboardHeaderData?.totalMemberBillableHours ?? 0,
       themeColor: 'blueShade',
     },
     {
       title: 'UNDER/OVER',
-      value: dashboarHeaderdData?.underOver ?? 0,
+      value: dashboardHeaderData?.underOver ?? 0,
       themeColor: 'blueShade',
     },
   ];
@@ -157,30 +163,40 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
             metrics={matrixMetrics}
             className="px-3 sm:px-6 md:px-8 mt-4"
           />
+
           <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
             <ProgressBar
-              totalTargetHours={dashboarHeaderdData?.totalTargetHours}
+              totalTargetHours={dashboardHeaderData?.totalTargetHours}
               totalMemberBillableHours={
-                dashboarHeaderdData?.totalMemberBillableHours
+                dashboardHeaderData?.totalMemberBillableHours
               }
               billableHoursPercentage={
-                dashboarHeaderdData?.billableHoursPercentage
+                dashboardHeaderData?.billableHoursPercentage
               }
-              loggedHoursPercentage={dashboarHeaderdData?.loggedHoursPercentage}
-              title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
-                dashboarHeaderdData?.tasksCount || 0
+              loggedHoursPercentage={dashboardHeaderData?.loggedHoursPercentage}
+              title={`${dashboardHeaderData?.projectsCount || 0} Projects - ${
+                dashboardHeaderData?.TasksCount || 0
               } Tasks`}
             />
           </div>
+
           <div className="px-3 sm:px-6 md:px-8">
+            {/* {clients.map((client, index) => (
+              <ClientCard
+                key={index}
+                clientName={client.clientName}
+                project={client.project}
+                tasks={client.tasks}
+              />
+            ))} */}
+
             {dashboardMemberData?.projectsList?.length > 0 ? (
-              dashboardMemberData?.projectsList.map((client, index) =>
-                client.projects.map((project, index) => (
+              dashboardMemberData?.projectsList.map((client, clientIndex) =>
+                client.projects.map((project, projectIndex) => (
                   <ClientCard
-                    key={index + 1}
+                    key={`${clientIndex}-${projectIndex}`}
                     clientName={client.clientName}
                     project={project.projectTitle}
-                    isProjectActive={project?.isActive}
                     tasks={project.tasks}
                     projectNumber={project.projectNumber}
                     estimate={project.estimate}
@@ -190,7 +206,6 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
                     teamMembers={project.teamMembers}
                     refreshDashboard={getAdminDashboardDetails}
                     memberId={memberId}
-                    baseProjectId={project?.baseProjectId}
                   />
                 ))
               )
