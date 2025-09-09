@@ -86,14 +86,15 @@ export const adminLogout = async () => {
 // API utility
 export const fetchSettings = async (withDeletedData) => {
   try {
-    const response = await getMethod(`${FETCH_SETTING}?withDeletedData=${withDeletedData}`);
+    const response = await getMethod(
+      `${FETCH_SETTING}?withDeletedData=${withDeletedData}`
+    );
     return response;
   } catch (error) {
-    console.error("Error in fetchSettingsAPI:", error);
+    console.error('Error in fetchSettingsAPI:', error);
     throw error;
   }
 };
-
 
 export const addUpdateColor = async () => {
   try {
@@ -270,7 +271,6 @@ export const fetchAdminDashboardList = async (params) => {
 export const fetchAdminDashboardDetails = async (params) => {
   try {
     const url = `/admin/profile/member/${params?.memberId}?monthYear=${params?.monthYear}&page=${params?.page}`;
-
     const response = await getMethod(url);
     return response;
   } catch (error) {

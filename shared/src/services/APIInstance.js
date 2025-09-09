@@ -97,6 +97,7 @@ export const setupInterceptors = (store) => {
         return error.response;
       } else {
         Toster(message || errData?.message || 'Something went wrong', 'error');
+         return error?.response;
       }
 
       return Promise.reject(errData || error);
