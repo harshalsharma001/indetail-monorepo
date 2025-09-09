@@ -173,7 +173,7 @@ function CommonBrief({ projectDetails }) {
                   <p className="font-medium text-[#2381A9] text-[12px] sm:text-[13px] mb-1">
                     Purchase Order
                   </p>
-                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
+                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium break-all">
                     {projectDetails?.purchaseOrderNumber
                       ? projectDetails?.purchaseOrderNumber
                       : 'NA'}
