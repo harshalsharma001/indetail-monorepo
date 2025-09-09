@@ -79,4 +79,5 @@ export const STATUS_MSG = {
   181: 'You are unable to change status',
   182: 'Project title already exists',
   184: `An invoice number cannot be added until the task is completed`,
+  185: 'Member has been deleted by admin',
 };
