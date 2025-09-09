@@ -118,14 +118,14 @@ export default function AddTeamMembers() {
         formData.append('isActive', isActive ? 1 : 0);
 
         const response = await addMember(formData);
-
+        console.log('check add response', response);
         if (response?.code === STATUS_CODES.SUCCESS) {
           toast.success('Team member added successfully!');
           // reset();
           // setProfileImage(null);
           router.push('/team-members/team-member-list');
         } else {
-          response?.code && toast.error(STATUS_MSG[response.code]);
+          // response?.code && toast.error(STATUS_MSG[response.code]);
         }
 
         setIsLoading(false);
