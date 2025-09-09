@@ -155,6 +155,7 @@ export default function AddTeamMembers() {
         setProfileImage(memberData.profileIcon);
       } else {
         response?.code && toast.error(STATUS_MSG[response.code]);
+        router.push('/dashboard');
       }
 
       setIsLoading(false);

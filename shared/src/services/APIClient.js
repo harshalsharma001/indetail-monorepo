@@ -272,12 +272,17 @@ export const fetchAdminDashboardDetails = async (params) => {
     const url = `/admin/profile/member/${params?.memberId}?monthYear=${params?.monthYear}&page=${params?.page}`;
 
     const response = await getMethod(url);
+    console.log("api client response" , response)
     return response;
   } catch (error) {
     console.error('Error fetching admin dashboard list:', error);
     throw error;
   }
 };
+
+
+
+
 
 export const updateProjectDetails = async (id, data) => {
   try {
