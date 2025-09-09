@@ -38,7 +38,6 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
   };
 
   const getAdminDashboardDetails = async (params) => {
-    // sometimes we did'nt pass parameter in function so that's why we manage by it by condition
     const parameterToPass = params?.memberId
       ? params
       : { memberId, monthYear: selectedMonth, page };
@@ -53,11 +52,11 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
         setDashboardHeaderData(memberData?.headerData);
         setDashboardMemberData(memberData?.timeSheetData);
       }
-    } catch (error) {
-      if (error?.code === STATUS_CODES.MEMBER_DELETED_BY_ADMIN) {
+      if (response?.data?.code === STATUS_CODES.MEMBER_DELETED_BY_ADMIN) {
         router.push('/dashboard');
         return;
       }
+    } catch (error) {
       console.error('Error fetching admin dashboard details:', error);
     } finally {
       setIsLoading(false);
@@ -181,15 +180,6 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
           </div>
 
           <div className="px-3 sm:px-6 md:px-8">
-            {/* {clients.map((client, index) => (
-              <ClientCard
-                key={index}
-                clientName={client.clientName}
-                project={client.project}
-                tasks={client.tasks}
-              />
-            ))} */}
-
             {dashboardMemberData?.projectsList?.length > 0 ? (
               dashboardMemberData?.projectsList.map((client, clientIndex) =>
                 client.projects.map((project, projectIndex) => (
