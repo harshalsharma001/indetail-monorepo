@@ -1,6 +1,6 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import { formatMonthYear } from '../../commonFunction/CommonFunction';
 
@@ -17,34 +17,6 @@ function CommonBrief({ projectDetails }) {
     }
   }, [pathname]);
 
-  const MoreIconWhite = () => (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M12 13.125C11.3787 13.125 10.875 12.6213 10.875 12C10.875 11.3787 11.3787 10.875 12 10.875C12.6213 10.875 13.125 11.3787 13.125 12C13.125 12.6213 12.6213 13.125 12 13.125Z"
-        fill="white"
-      />
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M18 13.125C17.3787 13.125 16.875 12.6213 16.875 12C16.875 11.3787 17.3787 10.875 18 10.875C18.6213 10.875 19.125 11.3787 19.125 12C19.125 12.6213 18.6213 13.125 18 13.125Z"
-        fill="white"
-      />
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M6 13.125C5.37868 13.125 4.875 12.6213 4.875 12C4.875 11.3787 5.37868 10.875 6 10.875C6.62132 10.875 7.125 11.3787 7.125 12C7.125 12.6213 6.62132 13.125 6 13.125Z"
-        fill="white"
-      />
-    </svg>
-  );
   return (
     <div className="w-full">
       <div className="bg-white">
@@ -81,9 +53,6 @@ function CommonBrief({ projectDetails }) {
                       </span>
                     )}
                   </span>
-                  {/* <div className="ml-auto">
-                    <MoreIconWhite />
-                  </div> */}
                 </div>
 
                 <div className="text-[14px] text-[#000000] font-normal space-y-3  p-3">
@@ -98,7 +67,7 @@ function CommonBrief({ projectDetails }) {
                   <p className="font-medium text-[#2381A9] text-[13px] sm:text-[13px] mb-1">
                     Client
                   </p>
-                  <p className="text-[#000000] text-[15px] sm:text-[15px] font-medium">
+                  <p className="text-[#000000] text-[15px] sm:text-[15px] font-medium break-all">
                     {projectDetails?.clientName
                       ? projectDetails?.clientName
                       : 'NA'}
@@ -123,10 +92,10 @@ function CommonBrief({ projectDetails }) {
                   <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
                     Email
                   </p>
-                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
+                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium break-all">
                     {projectDetails?.estimate ? projectDetails?.estimate : 'NA'}
                   </p>
-                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
+                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium break-all">
                     {projectDetails?.invoice ? projectDetails?.invoice : 'NA'}
                   </p>
                 </div>
@@ -155,7 +124,7 @@ function CommonBrief({ projectDetails }) {
                   <p className="font-medium text-[#2381A9] text-[12px] sm:text-[13px] mb-1">
                     Project Title
                   </p>
-                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
+                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium break-all">
                     {projectDetails?.projectTitle
                       ? projectDetails?.projectTitle
                       : 'NA'}
@@ -191,7 +160,7 @@ function CommonBrief({ projectDetails }) {
                   <p className="font-medium text-[#2381A9] text-[12px] sm:text-[13px] mb-1">
                     Project Type
                   </p>
-                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
+                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium ">
                     {projectDetails?.projectType}
                   </p>
                 </div>
@@ -199,7 +168,7 @@ function CommonBrief({ projectDetails }) {
                   <p className="font-medium text-[#2381A9] text-[12px] sm:text-[13px] mb-1">
                     Project Rate
                   </p>
-                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium">
+                  <p className="text-[#000000] text-[14px] sm:text-[15px] font-medium break-all">
                     {projectDetails?.defaultHourlyRate
                       ? projectDetails?.defaultHourlyRate
                       : 'NA'}
