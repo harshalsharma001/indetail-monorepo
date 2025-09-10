@@ -1,59 +1,49 @@
-"use client";
-import { useForm } from "react-hook-form";
-import { FiEdit } from "react-icons/fi";
-import { useCallback, useContext, useEffect, useState } from "react";
-import Image from "next/image";
-import { toast } from "react-toastify";
-import { useRouter } from "next/navigation";
-import { useDispatch } from "react-redux";
-import { BiHide } from "react-icons/bi";
-import { BiShow } from "react-icons/bi";
-import { TextInput } from "../commonComponents/CommonInput";
-import CommonLayout from "../layout/CommonLayout";
-import { STATUS_CODES } from "../utils/statusCode";
-import { STATUS_MSG } from "../utils/statusMsg";
-import { UserContext } from "../Context/UserContext";
-import { updateUserDetail } from "../redux/slices/userSlice";
-import { fetchMemberProfile ,updateMemberProfile} from "../services/APIClient";
+'use client';
+import { useForm } from 'react-hook-form';
+import { FiEdit } from 'react-icons/fi';
+import { useCallback, useContext, useEffect, useState } from 'react';
+import Image from 'next/image';
+import { toast } from 'react-toastify';
+import { useRouter } from 'next/navigation';
+import { useDispatch } from 'react-redux';
+import { BiHide } from 'react-icons/bi';
+import { BiShow } from 'react-icons/bi';
+import { TextInput } from '../commonComponents/CommonInput';
+import CommonLayout from '../layout/CommonLayout';
+import { STATUS_CODES } from '../utils/statusCode';
+import { STATUS_MSG } from '../utils/statusMsg';
+import { UserContext } from '../Context/UserContext';
+import { updateUserDetail } from '../redux/slices/userSlice';
+import { fetchMemberProfile, updateMemberProfile } from '../services/APIClient';
 
 export default function ProfilePage() {
   const { register, handleSubmit, formState, reset, setValue } = useForm({
     defaultValues: {
-      firstName: "",
-      surname: "",
-      emailaddress: "",
-      password: "",
+      firstName: '',
+      surname: '',
+      emailaddress: '',
+      password: '',
     },
   });
 
-  // const [profilePreview, setProfilePreview] = useState("");
-
-  // const handleImageChange = (e) => {
-  //   const file = e.target.files?.[0];
-  //   if (file) {
-  //     const previewURL = URL.createObjectURL(file);
-  //     setProfilePreview(previewURL);
-  //   }
-  // };
   const [profileImage, setProfileImage] = useState(null);
   const [profileImageFile, setProfileImageFile] = useState(null);
-  const [passwordType, setPasswordType] = useState("password");
-  // const [existingProfileIconUrl, setExistingProfileIconUrl] = useState(null);
+  const [passwordType, setPasswordType] = useState('password');
   const handleImageUpload = (event) => {
     const file = event.target.files[0];
 
     if (!file) return;
 
-    const validTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+    const validTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
     const maxSize = 5 * 1024 * 1024;
 
     if (!validTypes.includes(file.type)) {
-      toast.error("Only JPG, PNG, GIF, or WEBP images are allowed.");
+      toast.error('Only JPG, PNG, GIF, or WEBP images are allowed.');
       return;
     }
 
     if (file.size > maxSize) {
-      toast.error("Image size must be under 5MB.");
+      toast.error('Image size must be under 5MB.');
       return;
     }
 
@@ -72,7 +62,7 @@ export default function ProfilePage() {
   const { setIsLoading } = useContext(UserContext);
   const handleCancel = () => {
     reset();
-    router.push("/team-dashboard");
+    router.push('/team-dashboard');
     // setProfilePreview("");
   };
   const dispatch = useDispatch();
@@ -85,12 +75,11 @@ export default function ProfilePage() {
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         const memberData = response?.data?.data;
 
-        setValue("firstName", memberData.firstName || "");
-        setValue("surname", memberData.surname || "");
-        setValue("emailaddress", memberData.email || "");
-        setValue("password", memberData.password || "");
+        setValue('firstName', memberData.firstName || '');
+        setValue('surname', memberData.surname || '');
+        setValue('emailaddress', memberData.email || '');
+        setValue('password', memberData.password || '');
         setProfileImage(memberData.profileIcon);
-        // setExistingProfileIconUrl(memberData.profileIcon);
 
         dispatch(
           updateUserDetail({
@@ -103,7 +92,7 @@ export default function ProfilePage() {
         response?.data?.code && toast.error(STATUS_MSG[response?.data?.code]);
       }
     } catch (error) {
-      console.error("Error fetching team member", error);
+      console.error('Error fetching team member', error);
     } finally {
       setIsLoading(false);
     }
@@ -113,34 +102,26 @@ export default function ProfilePage() {
       try {
         setIsLoading(true);
         const formData = new FormData();
-        formData.append("firstName", values.firstName);
-        formData.append("surname", values.surname);
-        formData.append("email", values.emailaddress);
-        formData.append("password", values.password);
+        formData.append('firstName', values.firstName);
+        formData.append('surname', values.surname);
+        formData.append('email', values.emailaddress);
+        formData.append('password', values.password);
         if (profileImageFile) {
-          formData.append("profileIcon", profileImageFile);
+          formData.append('profileIcon', profileImageFile);
         }
 
         const response = await updateMemberProfile(formData);
 
         if (response?.code === STATUS_CODES.SUCCESS) {
           fetchTeamMemberDetails();
-          // dispatch(
-          //   updateUserDetail({
-          //     firstName: values.firstName,
-          //     surname: values.surname,
-          //     profileIcon: profileImageFile
-          //       ? URL.createObjectURL(profileImageFile)
-          //       : existingProfileIconUrl,
-          //   })
-          // );
-          toast.success("Profile updated successfully!");
-          router.push("/team-dashboard");
+
+          toast.success('Profile updated successfully!');
+          router.push('/team-dashboard');
         } else {
           response?.code && toast.error(STATUS_MSG[response.code]);
         }
       } catch (error) {
-        console.error("Error updating team member:", error);
+        console.error('Error updating team member:', error);
       } finally {
         setIsLoading(false);
       }
@@ -160,7 +141,7 @@ export default function ProfilePage() {
               className="text-[28px] font-normal text-black mb-[19px]"
               style={{
                 fontFamily:
-                  "HelveticaNeue, -apple-system, Roboto, Helvetica, sans-serif",
+                  'HelveticaNeue, -apple-system, Roboto, Helvetica, sans-serif',
               }}
             >
               Edit Profile
@@ -169,7 +150,7 @@ export default function ProfilePage() {
               className="text-[12px] font-medium text-black"
               style={{
                 fontFamily:
-                  "Figtree,  -apple-system, Roboto, Helvetica, sans-serif",
+                  'Figtree,  -apple-system, Roboto, Helvetica, sans-serif',
               }}
             >
               MANAGE PROFILE
@@ -183,7 +164,7 @@ export default function ProfilePage() {
                 className="text-[14px] font-bold text-[#217093]"
                 style={{
                   fontFamily:
-                    "Figtree, -apple-system, Roboto, Helvetica, sans-serif",
+                    'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
                 }}
               >
                 YOUR PROFILE
@@ -220,7 +201,7 @@ export default function ProfilePage() {
                 className="text-[14px] mb-[10px] font-bold text-[#217093]"
                 style={{
                   fontFamily:
-                    "Figtree, -apple-system, Roboto, Helvetica, sans-serif",
+                    'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
                 }}
               >
                 EMAIL AND PASSWORD
@@ -252,11 +233,11 @@ export default function ProfilePage() {
                 <div
                   onClick={() =>
                     setPasswordType((pre) =>
-                      pre == "text" ? "password" : "text"
+                      pre == 'text' ? 'password' : 'text'
                     )
                   }
                 >
-                  {passwordType == "password" ? (
+                  {passwordType == 'password' ? (
                     <BiHide
                       size={20}
                       className="text-gray-500 cursor-pointer absolute top-[34px] right-2"
@@ -275,7 +256,7 @@ export default function ProfilePage() {
                   className="block text-[13px] font-medium text-black mb-[7px]"
                   style={{
                     fontFamily:
-                      "Figtree, -apple-system, Roboto, Helvetica, sans-serif",
+                      'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
                   }}
                 >
                   Profile Icon
@@ -323,7 +304,7 @@ export default function ProfilePage() {
                   className="w-[109px] h-[39px] bg-[#E7E7E7] rounded-[4px] text-[14px] font-bold text-black hover:bg-gray-300 transition-colors flex items-center justify-center"
                   style={{
                     fontFamily:
-                      "Figtree, -apple-system, Roboto, Helvetica, sans-serif",
+                      'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
                   }}
                 >
                   CANCEL
@@ -335,7 +316,7 @@ export default function ProfilePage() {
                   className="w-[148px] h-[39px] bg-[#217093] rounded-[4px] text-[14px] font-bold text-white hover:bg-[#1a5a78] transition-colors flex items-center justify-center"
                   style={{
                     fontFamily:
-                      "Figtree, -apple-system, Roboto, Helvetica, sans-serif",
+                      'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
                   }}
                 >
                   SAVE PROFILE
@@ -344,7 +325,6 @@ export default function ProfilePage() {
             </form>
           </div>
         </div>
-        {/* <div className="h-5 bg-[#ffffff]" /> */}
       </div>
     </CommonLayout>
   );
