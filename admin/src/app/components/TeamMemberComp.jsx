@@ -108,10 +108,8 @@ export default function TeamMemberComp() {
   return (
     <CommonLayout>
       <div className="w-full max-w-[1400px] mx-auto">
-        {/* Main Content - Responsive */}
         <div className="w-full px-3 sm:px-8">
           <div className="bg-white flex flex-col  w-full">
-            {/* Header - Responsive */}
             <div className="flex mt-4 sm:mt-4 flex-col sm:flex-row justify-between items-start sm:items-center w-full mb-[18px] sm:mb-[18px] gap-3 sm:gap-0">
               <h1 className="text-lg sm:text-xl md:text-2xl lg:text-[28px] text-black font-helvetica font-normal leading-tight">
                 Team Members
@@ -134,7 +132,6 @@ export default function TeamMemberComp() {
               </button>
             </div>
 
-            {/* Tabs - Responsive */}
             <div className="flex items-center gap-2 text-[12px] font-figtree font-medium mb-4 sm:mb-6">
               <button
                 onClick={() => setActiveTab('ACTIVE')}
@@ -161,7 +158,6 @@ export default function TeamMemberComp() {
               </button>
             </div>
 
-            {/* Team Member List - Responsive */}
             <div className="flex flex-col gap-2 sm:gap-3">
               {teamMembers?.map((member, index) => (
                 <div
@@ -197,8 +193,6 @@ export default function TeamMemberComp() {
                             router.push(
                               `/team-members/team-member-profile?source=edit&id=${member.memberId}`
                             ),
-
-                          // onClick: () => handleEdit(member, index),
                         },
                         {
                           label: 'Delete',

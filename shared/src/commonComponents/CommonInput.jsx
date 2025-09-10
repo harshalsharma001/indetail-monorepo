@@ -15,25 +15,9 @@ export const TextInput = ({
   notRequired,
   validationRules = {},
   isIconShow,
-  theme = 'dark', // Add theme prop with default "dark"
+  theme = 'dark',
 }) => {
-  // Filter function to allow only digits
-  // const handleKeyDown = (e) => {
-
-  //   if (type === "password" && e.key === " ") {
-  //     e.preventDefault();
-  //   }
-
-  //   if (type === "number") {
-  //     const allowedKeys = ["Backspace", "ArrowLeft", "ArrowRight", "Tab"];
-  //     if (!/^[0-9]$/.test(e.key) && !allowedKeys.includes(e.key)) {
-  //       e.preventDefault();
-  //     }
-  //   }
-  // };
-
   const handleKeyDown = (e) => {
-    // Prevent leading space only (first character)
     if (
       type === 'text' &&
       e.key === ' ' &&
@@ -42,12 +26,10 @@ export const TextInput = ({
       e.preventDefault();
     }
 
-    // Block spaces for password fields completely
     if (type === 'password' && e.key === ' ') {
       e.preventDefault();
     }
 
-    // Allow only numbers for number input
     if (type === 'number') {
       const allowedKeys = ['Backspace', 'ArrowLeft', 'ArrowRight', 'Tab'];
       if (!/^[0-9]$/.test(e.key) && !allowedKeys.includes(e.key)) {

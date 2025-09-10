@@ -4,14 +4,13 @@ import {
   CommonLayout,
   images,
   MatrixCard,
-  MonthDropdown,
   ProgressBar,
   STATUS_CODES,
   UserContext,
 } from '@in-detail/shared';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useCallback, useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { fetchAdminDashboardDetails } from '../../../../shared/src/services/APIClient';
 
 const AdminTeamMember = ({ memberId, monthYear, page }) => {
@@ -72,11 +71,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
     getAdminDashboardDetails(params);
   }, []);
 
-  // useEffect(() => {
-  //   if (monthYear) {
-  //     setSelectedMonth(monthYear);
-  //   }
-  // }, [monthYear]);
+ 
 
   // dynamic matrix card data
   const matrixMetrics = [

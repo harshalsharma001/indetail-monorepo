@@ -118,7 +118,6 @@ export default function AddTeamMembers() {
         formData.append('isActive', isActive ? 1 : 0);
 
         const response = await addMember(formData);
-        console.log('check add response', response);
         if (response?.code === STATUS_CODES.SUCCESS) {
           toast.success('Team member added successfully!');
           // reset();
@@ -222,9 +221,7 @@ export default function AddTeamMembers() {
   return (
     <CommonLayout>
       <div className="w-full">
-        {/* Main Content */}
         <div className="flex">
-          {/* Main Form Area */}
           <div className="flex-1 px-3 sm:px-8 ">
             <div className="mb-[20px]">
               <h1
@@ -247,10 +244,8 @@ export default function AddTeamMembers() {
               </div>
             </div>
 
-            {/* Form Container */}
             <div className="bg-[#F5F5F5] rounded-[6px] p-4 sm:p-6 w-full max-w-[904px] relative mt-4">
               <form onSubmit={handleSubmit(onSubmit)}>
-                {/* Member Details Header */}
                 <div className="mb-6">
                   <h2
                     className="text-[14px] font-bold text-[#217093] mb-6"
@@ -288,7 +283,7 @@ export default function AddTeamMembers() {
                     theme="light"
                   />
                 </div>
-                {/* Timesheet initials */}
+
                 <div className="mb-[30px] w-full max-w-[600px]">
                   <TextInput
                     label="Timesheet Initials"
@@ -301,11 +296,9 @@ export default function AddTeamMembers() {
                   />
                 </div>
 
-                {/* {isFromAdmin && ( */}
                 <h1 className="mb-2 text-[14px] font-bold text-[#217093]">
                   EMAIL AND PASSWORD
                 </h1>
-                {/* )} */}
 
                 {/* Email */}
                 <div className="mb-[30px] w-full max-w-[600px]">
@@ -319,8 +312,7 @@ export default function AddTeamMembers() {
                     theme="light"
                   />
                 </div>
-                {/* {isFromAdmin && ( */}
-                {/* {isFromAdmin && ( */}
+
                 <div className="mb-[30px] w-full max-w-[600px] relative">
                   <TextInput
                     label="Password"
@@ -352,10 +344,7 @@ export default function AddTeamMembers() {
                     )}
                   </div>
                 </div>
-                {/* )} */}
-                {/* Password */}
 
-                {/* Profile Icon Section */}
                 <div className="mb-6">
                   <label
                     className="block text-[13px] font-medium text-black mb-2"
@@ -368,7 +357,6 @@ export default function AddTeamMembers() {
                   </label>
 
                   <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                    {/* Avatar + Edit Icon Overlay */}
                     <div className="relative w-[80px] h-[80px]">
                       <label
                         htmlFor="profile-upload"
@@ -387,15 +375,9 @@ export default function AddTeamMembers() {
                             <FiEdit className="text-white w-5 h-5" />
                           )}
                         </div>
-
-                        {/* Edit icon overlay (always visible) */}
-                        {/* <div className="absolute inset-0 flex items-center justify-center bg-black/60 rounded-full">
-                          <FiEdit className="text-white w-5 h-5" />
-                        </div> */}
                       </label>
                     </div>
 
-                    {/* Hidden File Input + Upload Button */}
                     <div>
                       <input
                         type="file"
@@ -418,9 +400,7 @@ export default function AddTeamMembers() {
                   </div>
                 </div>
 
-                {/* Hourly Rate and Target Hours */}
                 <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mb-6 w-full max-w-[600px]">
-                  {/* Hourly Rate Dropdown */}
                   <div className="w-full sm:w-[290px]">
                     <label
                       htmlFor="hourlyRate"
@@ -443,14 +423,7 @@ export default function AddTeamMembers() {
                         }}
                       >
                         <option value="">Select Hourly Rate</option>
-                        {/* {[
-                          15, 20, 25, 30, 35, 40, 45, 50, 60, 75, 100, 125, 150,
-                        ].map((rate) => (
-                          <option key={rate} value={rate}>
-                            {rate}/hour
-                          </option>
 
-                        ))} */}
                         {hourlyRate.map((val) => {
                           return (
                             <option key={val?._id} value={val?.value}>

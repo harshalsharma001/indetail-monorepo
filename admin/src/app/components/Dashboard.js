@@ -1,11 +1,9 @@
 'use client';
-import { useRouter } from 'next/navigation';
-import { useCallback, useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import {
   CommonLayout,
   images,
   MatrixCard,
-  MonthDropdown,
   Pagination,
   ProgressBar,
 } from '@in-detail/shared';
@@ -15,11 +13,10 @@ import { formatDate } from '../../../../shared/src/commonFunction/CommonFunction
 import Image from 'next/image';
 
 export default function Dashboard() {
-  const router = useRouter();
   const { setIsLoading } = useContext(UserContext);
   const [currentPage, setCurrentPage] = useState(1);
-  const [dashboarHeaderdData, setDashbaordHeaderData] = useState({});
-  const [dashboardMemberData, setDashbaordMemberHeaderData] = useState({
+  const [dashboardHeaderData, setDashboardHeaderData] = useState({});
+  const [dashboardMemberData, setDashboardMemberHeaderData] = useState({
     totalCounts: 0,
     memberList: [],
   });
@@ -33,7 +30,7 @@ export default function Dashboard() {
   useEffect(() => {
     const now = new Date();
     const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0'); // 01, 02 ... 12
+    const month = String(now.getMonth() + 1).padStart(2, '0');
     setSelectedMonth(`${year}-${month}`);
   }, []);
 
@@ -48,14 +45,14 @@ export default function Dashboard() {
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         const dashboardData = response.data?.data?.dashboardData;
 
-        setDashbaordHeaderData(dashboardData?.headerData || {});
-        setDashbaordMemberHeaderData(
+        setDashboardHeaderData(dashboardData?.headerData || {});
+        setDashboardMemberHeaderData(
           dashboardData?.memberdData || { totalCounts: 0, memberList: [] }
         );
         setTotalRecords(dashboardData?.memberdData?.totalCounts);
       } else {
-        setDashbaordHeaderData({});
-        setDashbaordMemberHeaderData({});
+        setDashboardHeaderData({});
+        setDashboardMemberHeaderData({});
       }
     } catch (error) {
       console.error('Error fetching dashboard list:', error);
@@ -78,22 +75,22 @@ export default function Dashboard() {
   const matrixMetrics = [
     {
       title: 'TARGET HOURS',
-      value: dashboarHeaderdData?.totalTargetHours ?? 0,
+      value: dashboardHeaderData?.totalTargetHours ?? 0,
       themeColor: 'orange',
     },
     {
       title: 'LOGGED HOURS',
-      value: dashboarHeaderdData?.totalLoggedHours ?? 0,
+      value: dashboardHeaderData?.totalLoggedHours ?? 0,
       themeColor: 'blueShade',
     },
     {
       title: 'BILLABLE HOURS',
-      value: dashboarHeaderdData?.totalMemberBillableHours ?? 0,
+      value: dashboardHeaderData?.totalMemberBillableHours ?? 0,
       themeColor: 'blueShade',
     },
     {
       title: 'UNDER/OVER',
-      value: dashboarHeaderdData?.underOver ?? 0,
+      value: dashboardHeaderData?.underOver ?? 0,
       themeColor: 'blueShade',
     },
   ];
@@ -166,16 +163,16 @@ export default function Dashboard() {
         {/* Progress Bar */}
         <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
           <ProgressBar
-            totalTargetHours={dashboarHeaderdData?.totalTargetHours}
+            totalTargetHours={dashboardHeaderData?.totalTargetHours}
             billableHoursPercentage={
-              dashboarHeaderdData?.billableHoursPercentage
+              dashboardHeaderData?.billableHoursPercentage
             }
             totalMemberBillableHours={
-              dashboarHeaderdData?.totalMemberBillableHours
+              dashboardHeaderData?.totalMemberBillableHours
             }
-            loggedHoursPercentage={dashboarHeaderdData?.loggedHoursPercentage}
-            title={`${dashboarHeaderdData?.projectsCount || 0} Projects - ${
-              dashboarHeaderdData?.tasksCount || 0
+            loggedHoursPercentage={dashboardHeaderData?.loggedHoursPercentage}
+            title={`${dashboardHeaderData?.projectsCount || 0} Projects - ${
+              dashboardHeaderData?.tasksCount || 0
             } Tasks`}
           />
         </div>
@@ -196,9 +193,7 @@ export default function Dashboard() {
                 surname,
                 memberTargetHours,
                 memberBillableHours,
-                memberLoggedHours,
                 profileIcon,
-                taskBillableHours,
                 billableHoursPercentage,
                 loggedHoursPercentage,
                 totalMemberBillableHours,
