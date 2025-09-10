@@ -63,7 +63,7 @@ export default function AddTeamMembers() {
 
   const getSettingsRate = useCallback(async () => {
     try {
-      const response = await fetchSettings();
+      const response = await fetchSettings(false);
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setHourlyRate(response?.data?.data?.hourlyRate || []);
       } else {

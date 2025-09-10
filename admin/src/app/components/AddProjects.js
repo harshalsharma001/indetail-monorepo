@@ -123,7 +123,7 @@ export default function AddProjects() {
 
   const getSettingsRate = useCallback(async () => {
     try {
-      const response = await fetchSettings();
+      const response = await fetchSettings(false);
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setHourlyRate(response?.data?.data?.hourlyRate || []);
         setApprovalType(response?.data?.data?.approvalTypes || []);

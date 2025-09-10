@@ -29,6 +29,8 @@ export default function AddClient() {
   const [teamMembers, setTeamMembers] = useState([]);
   const [selectedMembers, setSelectedMembers] = useState([]);
 
+  console.log('teamMembers', teamMembers);
+
   const {
     register,
     handleSubmit,
@@ -43,7 +45,7 @@ export default function AddClient() {
 
   const getSettingsRate = useCallback(async () => {
     try {
-      const response = await fetchSettings();
+      const response = await fetchSettings(false);
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setHourlyRate(response?.data?.data?.hourlyRate || []);
       } else {
@@ -61,7 +63,7 @@ export default function AddClient() {
       setIsLoading(true);
 
       const params = {
-        status: '1',
+        status: '2',
         page: 0,
       };
 
@@ -133,7 +135,6 @@ export default function AddClient() {
       let response;
 
       if (clientId) {
-        // ✅ Correct call: id as param, data as body
         response = await adminUpdateClient(clientId, formData);
         if (response?.code === STATUS_CODES.SUCCESS) {
           Toster('Client updated successfully', 'success');
@@ -338,30 +339,11 @@ export default function AddClient() {
                       </span>
                     </p>
 
-                    <div className=" grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {/* {Array(4)
-                      .fill(0)
-                      .map((_, i) => (
-                        <div
-                          key={i}
-                          className="flex items-center gap-2 bg-[var(--color-gray-soft)] rounded px-3 py-2"
-                        >
-                          <input type="checkbox" id={`person${i}`} />
-                          <label
-                            htmlFor={`person${i}`}
-                            className="font-Medium text-[13px] text-[#000000] font-Figtree "
-                          >
-                            Person Name
-                          </label>
-                        </div>
-                      ))} */}
-
-                      
-
+                    {/* <div className=" grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {teamMembers.map((member, i) => {
                         const isChecked = selectedMembers.includes(
                           member.memberId
-                        ); // use unique id
+                        );
 
                         return (
                           <div
@@ -378,8 +360,8 @@ export default function AddClient() {
                                     isChecked
                                       ? prev.filter(
                                           (id) => id !== member.memberId
-                                        ) // uncheck
-                                      : [...prev, member.memberId] // check
+                                        ) 
+                                      : [...prev, member.memberId]
                                 );
                               }}
                             />
@@ -388,6 +370,66 @@ export default function AddClient() {
                               className="font-Medium text-[13px] text-[#000000] font-Figtree cursor-pointer break-words"
                             >
                               {member.firstName} {member.surname}
+
+                              
+                            </label>
+                          </div>
+                        );
+                      })}
+
+                      {teamMembers.length === 0 && (
+                        <p className="text-[13px] text-gray-500">
+                          No team members available, please add some.
+                        </p>
+                      )}
+                    </div> */}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {teamMembers.map((member, i) => {
+                        // ✅ Agar clientId nahi hai aur member deleted hai → skip
+                        if (!clientId && member.isDeleted) {
+                          return null;
+                        }
+
+                        let memberName = `${member.firstName} ${member.surname}`;
+
+                        // ✅ Agar clientId hai aur member deleted hai
+                        if (clientId && member.isDeleted) {
+                          if (selectedMembers.includes(member.memberId)) {
+                            memberName = '--'; // Deleted but assigned
+                          } else {
+                            return null; // Deleted aur assign bhi nahi → skip
+                          }
+                        }
+
+                        const isChecked = selectedMembers.includes(
+                          member.memberId
+                        );
+
+                        return (
+                          <div
+                            key={member.memberId}
+                            className="flex items-center gap-2 bg-softGray rounded px-3 py-2 break-words"
+                          >
+                            <input
+                              type="checkbox"
+                              id={`person${i}`}
+                              checked={isChecked}
+                              onChange={() => {
+                                setSelectedMembers((prev) =>
+                                  isChecked
+                                    ? prev.filter(
+                                        (id) => id !== member.memberId
+                                      )
+                                    : [...prev, member.memberId]
+                                );
+                              }}
+                            />
+                            <label
+                              htmlFor={`person${i}`}
+                              className="font-Medium text-[13px] text-[#000000] font-Figtree cursor-pointer break-words"
+                            >
+                              {memberName}
                             </label>
                           </div>
                         );
