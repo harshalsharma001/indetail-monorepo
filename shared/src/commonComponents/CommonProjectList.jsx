@@ -1,8 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { FiMoreHorizontal } from 'react-icons/fi';
 import { ContextualPopup } from './contextualPopup';
 import sunImg from '../../../admin/public/images/sun.webp';
@@ -10,8 +9,6 @@ import clockImg from '../../../admin/public/images/clock.webp';
 import hashImg from '../../../admin/public/images/hash.webp';
 
 export default function CommonProjectList() {
-  const router = useRouter();
-
   const renderStatusContent = (status = '') => {
     const lowerStatus = status.toLowerCase();
 
@@ -365,58 +362,6 @@ export default function CommonProjectList() {
                             </p>
                           </div>
                         </div>
-
-                        {/* <div
-                          className={`${task.bg} w-[110px] px-2 py-3 flex flex-col items-center justify-center gap-1`}
-                        >
-                          {task.date && (
-                            <p className="text-[12px] text-[#000000] text-center font-normal">
-                              {task.date}
-                            </p>
-                          )}
-
-                      
-                          {task.bg !== 'bg-[#F6F2BB]' && (
-                            <div className="flex items-center justify-center gap-2">
-                              {idx === 0 && (
-                                <SunIcon className="w-[22px] h-[22px]" />
-                              )}
-
-                              {idx === 1 && (
-                                <SunIcon className="w-[22px] h-[22px]" />
-                              )}
-                              {idx === 2 && (
-                                <MdOutlineAccessTime
-                                  className="w-[30px] h-[30px] p-[6px] rounded-full text-black"
-                                  style={{ backgroundColor: '#E2E2E2' }}
-                                />
-                              )}
-                              {idx === 5 && (
-                                <FaRegCircleCheck
-                                  className="w-[30px] h-[30px] p-[6px] rounded-full text-black"
-                                  style={{ backgroundColor: '#E6EFB5' }}
-                                />
-                              )}
-
-                              {idx === 6 && (
-                                <CgHashtag
-                                  className="w-[30px] h-[30px] p-[6px] rounded-full text-black"
-                                  style={{
-                                    backgroundColor: 'rgba(207, 222, 229, 1)',
-                                  }}
-                                />
-                              )}
-
-                              {idx === 7 && (
-                                <FaRegCircleCheck
-                                  className="w-[30px] h-[30px] p-[6px] rounded-full text-black"
-                                  style={{ backgroundColor: '#E6EFB5' }}
-                                />
-                              )}
-                            </div>
-                          )}
-
-                        </div> */}
 
                         <div
                           className={`${task.bg} w-[110px] px-2 py-3 flex flex-col items-center justify-center gap-1`}

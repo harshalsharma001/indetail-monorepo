@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import {
@@ -12,12 +11,9 @@ import {
   addUpdateHourlyRate,
   deleteHourlyRate,
   Toster,
-  cleanInputSpaces,
   STATUS_CODES,
   CommonLayout,
-  ContextualPopup,
   DeleteConfirmationModal,
-  images,
   UserContext,
 } from '@in-detail/shared';
 import HourlyRateTab from './settings/HourlyRateTab';
@@ -26,7 +22,6 @@ import ApprovalTypesTab from './settings/ApprovalTypesTab';
 import AddEditApprovalTypes from './settings/AddEditApprovalTypes';
 
 export default function AdminSetting() {
-  // React Hook Form for hourly rate
   const {
     register,
     handleSubmit,
@@ -255,9 +250,8 @@ export default function AdminSetting() {
     const hasChanged =
       JSON.stringify(colors) !== JSON.stringify(originalColors);
     if (hasChanged) {
-      setColors(originalColors); 
+      setColors(originalColors);
     }
- 
   };
 
   return (
