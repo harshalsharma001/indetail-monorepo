@@ -32,8 +32,6 @@ export const validationFieldMsg = (msg, theme = 'dark') => {
   return <p className={`${textColor} font-sans text-[12px] mt-1`}>{msg}</p>;
 };
 
-// utils/dateUtils.js
-
 export const getCurrentMonthLabelAndIndex = () => {
   const date = new Date();
   const monthIndex = date.getMonth(); // 0 = Jan, 11 = Dec
@@ -58,13 +56,11 @@ export const getCurrentMonthLabelAndIndex = () => {
   return { label, index: monthIndex };
 };
 
-// for ex 2024-10 to october 2025
 export const formatDate = (date) => {
   if (!date) return '';
 
-  // Convert to Date object if it's a string
   if (typeof date === 'string') {
-    date = new Date(date + '-01'); // Add day to make valid date
+    date = new Date(date + '-01');
   }
 
   const month = date.toLocaleString('default', { month: 'long' });
@@ -72,30 +68,15 @@ export const formatDate = (date) => {
   return `${month} ${year}`;
 };
 
-// commonFunction.js
-// export const formatToDDMMYYYY = (dateString) => {
-//   if (!dateString) return '';
-
-//   const date = new Date(dateString);
-
-//   // Ensure it's a valid date
-//   if (isNaN(date.getTime())) return '';
-
-//   const day = String(date.getDate()).padStart(2, '0');
-//   const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
-//   const year = date.getFullYear();
-
-//   return `${day}-${month}-${year}`;
-// };
 export const formatToDDMMYYYY = (dateString) => {
   if (!dateString) return '';
 
-  const date = new Date(dateString); // Ensure it's a valid date
+  const date = new Date(dateString);
 
   if (isNaN(date.getTime())) return '';
 
   const day = String(date.getDate()).padStart(2, '0');
-  const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+  const month = String(date.getMonth() + 1).padStart(2, '0');
   const year = date.getFullYear();
 
   return `${day}/${month}/${year}`;
@@ -106,11 +87,10 @@ export const formatToYYYYMMDD = (dateString) => {
 
   const date = new Date(dateString);
 
-  // Ensure it's a valid date
   if (isNaN(date.getTime())) return '';
 
   const day = String(date.getDate()).padStart(2, '0');
-  const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+  const month = String(date.getMonth() + 1).padStart(2, '0');
   const year = date.getFullYear();
 
   return `${year}-${month}-${day}`;
@@ -187,11 +167,9 @@ export const formatMonthYear = (dateString) => {
 };
 
 export const hasHtmlContent = (htmlString) => {
-  if (!htmlString) return false; // null, undefined, empty string
+  if (!htmlString) return false;
 
-  // Remove HTML tags
   const text = htmlString?.replace(/<[^>]*>/g, '')?.trim();
 
-  // Check if there is any text left
   return text?.length > 0;
 };

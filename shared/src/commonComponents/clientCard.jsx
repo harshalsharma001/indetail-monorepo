@@ -54,25 +54,15 @@ export default function ClientCard({
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
   const userDetail = useSelector((state) => state.user.userDetail);
-
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showLogModal, setShowLogModal] = useState(false);
   const [logDefaultData, setLogDefaultData] = useState({});
-
-  const [showClientModal, setShowClientModal] = useState(false);
-
   const [selectedTask, setSelectedTask] = useState(null);
-
   const [isShowDel, setIsShowDel] = useState(false);
-
   const [isShowAlert, setIsShowAlert] = useState(false);
-
   const [isReOpenTask, setIsReOpenTask] = useState(false);
-
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
-
-
 
   const getRowColor = (status) => {
     switch (status) {
@@ -673,7 +663,7 @@ export default function ClientCard({
         <div className="flex flex-wrap overflow-x-auto sm:w-full justify-between bg-bluePrimary px-2 py-2 mt-2">
           <div className="flex flex-wrap gap-3 items-center text-white text-[14px] font-Figtree">
             <span
-              className="font-bold cursor-pointer"
+              className="font-bold cursor-pointer uppercase"
               onClick={() => handleProjectClick(projectId)}
             >
               {project}
@@ -776,18 +766,18 @@ export default function ClientCard({
                             },
                           ]),
 
-                      {
-                        label: 'Add Client',
-                        icon: (
-                          <Image
-                            src={images.iconDelete}
-                            alt="Add Client"
-                            width={16}
-                            height={16}
-                          />
-                        ),
-                        onClick: () => setShowClientModal(true),
-                      },
+                      // {
+                      //   label: 'Add Client',
+                      //   icon: (
+                      //     <Image
+                      //       src={images.iconDelete}
+                      //       alt="Add Client"
+                      //       width={16}
+                      //       height={16}
+                      //     />
+                      //   ),
+                      //   onClick: () => setShowClientModal(true),
+                      // },
 
                       ...(baseProjectId
                         ? []
