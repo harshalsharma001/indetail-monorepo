@@ -1,7 +1,6 @@
 export const STATUS_MSG = {
   200: 'Success',
   500: 'Internal server error',
-
   100: 'Header is missing',
   101: 'Invalid device type',
   102: 'Invalid Api Key',
@@ -53,6 +52,8 @@ export const STATUS_MSG = {
   154: 'Invalid approval type ID',
   155: 'Approval type is in use',
   156: 'Approval type already exists',
+  157: 'Invalid color id',
+  158: 'Color ids mismatch',
   159: 'Invalid hourly rate',
   160: 'Setting not available',
   161: 'Invalid client link code',
@@ -69,7 +70,6 @@ export const STATUS_MSG = {
   172: `Member can't delete the task`,
   173: `Member can't update the task`,
   174: `Member can't delete the log`,
-
   175: 'Error to create duplicate project due to member not exist in it.',
   176: 'Unable to add log due to task is closed',
   177: 'Not allow you to update/delete project note',
@@ -78,6 +78,9 @@ export const STATUS_MSG = {
   180: 'Wrong task status',
   181: 'You are unable to change status',
   182: 'Project title already exists',
+  183: 'Invalid month year format',
   184: `An invoice number cannot be added until the task is completed`,
   185: 'Member has been deleted by admin',
+  186: 'Client is inactive',
+  187: 'Client is deleted'
 };
