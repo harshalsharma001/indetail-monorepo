@@ -907,9 +907,18 @@ export default function ClientCard({
                       </td>
                       <td className="px-4 py-2 text-[12.5px] text-center">
                         <div className="flex justify-center items-center">
-                          {!isMember || (isMember && isProjectActive)
+                          {/* {!isMember || (isMember && isProjectActive)
                             ? renderStatusContent(task.taskStatus || 'NA', task)
-                            : 'Inactive'}
+                            : 'Inactive'} */}
+
+                          <div className="flex justify-center items-center">
+                            {isProjectActive
+                              ? renderStatusContent(
+                                  task.taskStatus || 'NA',
+                                  task
+                                )
+                              : 'Inactive'}
+                          </div>
 
                           {}
                         </div>
