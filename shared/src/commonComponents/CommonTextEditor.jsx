@@ -1,21 +1,25 @@
 'use client';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
-// import correct CSS path for react-quill-new
 import 'react-quill-new/dist/quill.snow.css';
 import { IoAttach, IoClose } from 'react-icons/io5';
 
 const ReactQuill = dynamic(() => import('react-quill-new'), { ssr: false });
 
-const CommonTextEditor = ({ onSave, onCancel, initialText = '', initialFiles = [], className = ''  }) => {
- const [value, setValue] = useState(initialText);
-const [files, setFiles] = useState(initialFiles);
-
+const CommonTextEditor = ({
+  onSave,
+  onCancel,
+  initialText = '',
+  initialFiles = [],
+  className = '',
+}) => {
+  const [value, setValue] = useState(initialText);
+  const [files, setFiles] = useState(initialFiles);
 
   const handleFileSelect = (event) => {
     const selected = Array.from(event.target.files);
     setFiles((prev) => [...prev, ...selected]);
-    event.target.value = ''; 
+    event.target.value = '';
   };
 
   const handleRemoveFile = (index) => {
@@ -34,7 +38,6 @@ const [files, setFiles] = useState(initialFiles);
     <div
       className={`bg-white border border-gray-300 rounded-lg p-3 flex flex-col gap-3 ${className}`}
     >
-      {/* Rich Text Editor */}
       <ReactQuill
         value={value}
         onChange={setValue}
@@ -43,7 +46,6 @@ const [files, setFiles] = useState(initialFiles);
         theme="snow"
       />
 
-      {/* Attached Files Preview */}
       {files.length > 0 && (
         <div className="flex flex-col gap-2">
           {files.map((file, index) => (
@@ -65,7 +67,6 @@ const [files, setFiles] = useState(initialFiles);
         </div>
       )}
 
-      {/* Action Buttons */}
       <div className="flex justify-between items-center gap-2">
         <div>
           <input
@@ -78,8 +79,6 @@ const [files, setFiles] = useState(initialFiles);
           <button
             onClick={() => document.getElementById('file-input').click()}
             className="bg-[#E0F2F9] rounded px-4 py-3 sm:py-2 flex items-center justify-center gap-2 h-[44px] sm:h-[39px] sm:w-[150px] hover:bg-[#D0E8F5] transition-colors"
-
-            // className="px-3 py-2 bg-[#E0F2F9] text-black rounded-md text-sm flex items-center gap-2 hover:bg-[#D0E8F5] transition-colors"
           >
             <IoAttach className="text-black text-[16px]" />
             Attach Files

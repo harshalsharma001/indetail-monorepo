@@ -21,7 +21,6 @@ const DeleteConfirmationModal = ({
       onClick={handleOverlayClick}
     >
       <div className="bg-white rounded-md shadow-lg w-[400px] max-w-[90vw] p-7 relative">
-        {/* Close button */}
         <button
           onClick={onClose}
           className="absolute top-1 right-2 curs text-mediumGray hover:text-black transition-colors cursor-pointer"
@@ -29,7 +28,6 @@ const DeleteConfirmationModal = ({
           <IoClose className="text-[20px]" />
         </button>
 
-        {/* Modal Content */}
         <div className="text-center mt-2">
           <p className="text-[19px] font-Figtree text-[#217093] mb-6 leading-5 font-medium">
             Delete <span className="font-semibold">{headingName}</span> – Are
@@ -37,7 +35,6 @@ const DeleteConfirmationModal = ({
             <span className="font-semibold"> SURE</span>?
           </p>
 
-          {/* Action Buttons */}
           <div className="flex gap-3 justify-center pt-5">
             <button
               onClick={onClose}

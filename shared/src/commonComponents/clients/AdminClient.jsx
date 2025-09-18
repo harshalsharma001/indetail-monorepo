@@ -96,39 +96,6 @@ export default function AdminClient() {
   };
 
   // function for regenrated link
-  // const fetchClientLinkCode = useCallback(
-  //   async (clientId) => {
-  //     try {
-  //       setIsLoading(true);
-  //       const response = await getClientLinkCode(clientId);
-
-  //       if (response?.code === STATUS_CODES.SUCCESS) {
-  //         const linkCode = response?.data?.clientLinkCode;
-
-  //         if (linkCode) {
-  //           const baseUrl = process.env.NEXT_PUBLIC_CLIENT_SERVER_LINK;
-
-  //           const url = `${baseUrl}${linkCode}`;
-
-  //           await navigator.clipboard.writeText(url);
-  //           setCopied(true);
-
-  //           setTimeout(() => setCopied(false), 2000);
-
-  //           Toster('Link regenerated & copied to clipboard', 'success');
-  //         }
-  //       } else {
-  //         response.code && toast.error(STATUS_MSG[response.code]);
-  //       }
-  //     } catch (error) {
-  //       console.error('Error fetching clients:', error);
-  //       Toster('Failed to regenerate link', 'error');
-  //     } finally {
-  //       setIsLoading(false);
-  //     }
-  //   },
-  //   [setIsLoading]
-  // );
 
   const fetchClientLinkCode = useCallback(
     async (clientId) => {
@@ -304,33 +271,35 @@ export default function AdminClient() {
 
                   {isAdmin && (
                     <div className="flex items-center justify-center cursor-pointer">
-                      <ContextualPopup
-                        triggerIcon={
-                          <Image
-                            src={images.iconLink}
-                            alt="Link"
-                            width={18}
-                            height={8}
-                            className="ml-1.5 cursor-pointer hover:opacity-80 transition-opacity"
-                          />
-                        }
-                        options={[
-                          {
-                            label: copied ? 'Copied!' : 'Copy Link',
-                            icon: (
-                              <MdAccessTime className="w-[14px] h-[14px]" />
-                            ),
-                            onClick: () => handleCopy(item),
-                          },
-                          {
-                            label: 'Regenerate Link',
-                            icon: (
-                              <MdOutlineEditOff className="w-[14px] h-[14px]" />
-                            ),
-                            onClick: () => fetchClientLinkCode(item.clientId),
-                          },
-                        ]}
-                      />
+                      {item.isActive && (
+                        <ContextualPopup
+                          triggerIcon={
+                            <Image
+                              src={images.iconLink}
+                              alt="Link"
+                              width={18}
+                              height={8}
+                              className="ml-1.5 cursor-pointer hover:opacity-80 transition-opacity"
+                            />
+                          }
+                          options={[
+                            {
+                              label: copied ? 'Copied!' : 'Copy Link',
+                              icon: (
+                                <MdAccessTime className="w-[14px] h-[14px]" />
+                              ),
+                              onClick: () => handleCopy(item),
+                            },
+                            {
+                              label: 'Regenerate Link',
+                              icon: (
+                                <MdOutlineEditOff className="w-[14px] h-[14px]" />
+                              ),
+                              onClick: () => fetchClientLinkCode(item.clientId),
+                            },
+                          ]}
+                        />
+                      )}
 
                       <ContextualPopup
                         triggerIcon={

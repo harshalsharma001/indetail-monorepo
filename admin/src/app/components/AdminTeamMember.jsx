@@ -71,8 +71,6 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
     getAdminDashboardDetails(params);
   }, []);
 
- 
-
   // dynamic matrix card data
   const matrixMetrics = [
     {
@@ -191,6 +189,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
                     teamMembers={project.teamMembers}
                     refreshDashboard={getAdminDashboardDetails}
                     memberId={memberId}
+                    isProjectActive={project?.isActive}
                   />
                 ))
               )
