@@ -24,13 +24,11 @@ const ProgressBar = ({
   };
 
   function convertToDecimal(value) {
-    // Check if value is in 'hh:mm' format (string)
     if (typeof value === 'string' && value?.includes(':')) {
-      const [hours, minutes] = value?.split(':')?.map(Number); // Split and convert to numbers
-      return hours + minutes / 60; // Convert to decimal hours
+      const [hours, minutes] = value?.split(':')?.map(Number);
+      return hours + minutes / 60;
     }
 
-    // If value is an integer or already in decimal form, return it as is
     return parseFloat(value);
   }
 
@@ -45,7 +43,6 @@ const ProgressBar = ({
           'linear-gradient(180deg, rgba(243, 243, 243, 1) 0%, rgba(226, 226, 226, 1) 100%)',
       }}
     >
-      {/* Top Row */}
       <div className="flex flex-col sm:flex-row sm:justify-between text-[12px] sm:text-[13px] text-black font-Figtree font-medium mb-3 gap-2 sm:gap-0">
         {showUser ? (
           <div className="flex items-center gap-2">
@@ -69,7 +66,6 @@ const ProgressBar = ({
         </span>
       </div>
 
-      {/* Progress Bar */}
       <div className="w-full bg-white h-3 sm:h-[13px] rounded-md overflow-hidden">
         <div
           className="h-full bg-[#2489B3] rounded-md transition-all duration-500 ease-out"
@@ -79,7 +75,6 @@ const ProgressBar = ({
         />
       </div>
 
-      {/* Bottom Text */}
       <div className="flex flex-col sm:flex-row sm:justify-between mt-3 text-[12px] sm:text-[13px] font-Figtree font-medium gap-1 sm:gap-0">
         <span className="text-blueShade">
           {convertToDecimal(totalTargetHours)} Hours -{' '}

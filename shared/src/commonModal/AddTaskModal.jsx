@@ -38,7 +38,6 @@ const AddTaskModal = ({
 }) => {
   const { setIsLoading } = useContext(UserContext);
   const taskId = selectedTask?.taskId || null;
-  // const [descriptionCount, setDescriptionCount] = useState(0);
   const [hours, setHours] = useState('');
   const [approvalId, setApprovalId] = useState('');
   const [approvalTypesList, setApprovalTypesList] = useState([]);
@@ -65,7 +64,6 @@ const AddTaskModal = ({
   const modalRef = useRef(null);
   const description = watch('description') || '';
   const [descriptionCount, setDescriptionCount] = useState(description.length);
-  // const [descriptionCount, setDescriptionCount] = useState(0);
 
   useEffect(() => {
     setDescriptionCount(description.length);
@@ -94,8 +92,6 @@ const AddTaskModal = ({
     try {
       setIsLoading(true);
       const formData = new FormData();
-
-      // formData.append("",selectedTask?.taskId)
       formData.append('projectId', projectId);
       formData.append('description', data.description);
       formData.append('billableHours', data.billableHours);
@@ -146,7 +142,6 @@ const AddTaskModal = ({
     }
   };
 
-  // const [selectedMembers, setSelectedMembers] = useState([]);
   const hourlyRateOptions = Array.from({ length: 150 }, (_, i) => ({
     _id: String(i + 1),
     value: String(i + 1),
@@ -179,15 +174,6 @@ const AddTaskModal = ({
   useEffect(() => {
     fetchApprovalTypes();
   }, [fetchApprovalTypes]);
-
-  // useEffect(() => {
-  //   if (estimate) {
-  //     setValue('estimate', estimate);
-  //   }
-  //   if (invoice) {
-  //     setValue('invoice', invoice);
-  //   }
-  // }, []);
 
   // add task details api
   const fetchAdminTaskDetails = useCallback(async () => {
@@ -291,11 +277,6 @@ const AddTaskModal = ({
             maxLength={1000}
             placeholder="Add description"
             {...descriptionRegister}
-            // onChange={(e) => {
-            //   setDescriptionCount(e.target.value.length);
-            //   setValue('description', e.target.value, { shouldValidate: true });
-            // }}
-
             onChange={(e) => {
               const value = e.target.value.replace(/^\s+/, ''); // Remove leading spaces
               setDescriptionCount(value.length);
@@ -414,7 +395,6 @@ const AddTaskModal = ({
         <div className="my-4 bg-[#217093] W-[400px] h-[4px] rounded" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          {/* APPROVAL */}
           <div className="w-full mt-[-8px]">
             <Controller
               name="approval"
@@ -434,12 +414,6 @@ const AddTaskModal = ({
                 />
               )}
             />
-
-            {/* {errors.approval && (
-              <p className="text-red-600 text-[12px] mt-1">
-                {errors.approval.message}
-              </p>
-            )} */}
           </div>
 
           {/* ESTIMATE */}
@@ -451,7 +425,6 @@ const AddTaskModal = ({
               <input
                 type="text"
                 maxLength={5}
-                // defaultValue="2450"
                 {...register('estimate', ValidationSchema.estimate)}
                 onChange={(e) => {
                   setValue('estimate', e.target.value, {
@@ -482,7 +455,6 @@ const AddTaskModal = ({
               <input
                 type="text"
                 maxLength={5}
-                // defaultValue="1800"
                 {...register('invoice', ValidationSchema.invoice)}
                 onChange={(e) => {
                   setValue('invoice', e.target.value, { shouldValidate: true });
@@ -509,7 +481,6 @@ const AddTaskModal = ({
           </div>
         </div>
 
-        {/* Actions */}
         <div className="flex justify-between items-center ">
           <button
             type="button"

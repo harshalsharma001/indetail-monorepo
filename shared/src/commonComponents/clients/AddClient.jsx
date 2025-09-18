@@ -43,7 +43,7 @@ export default function AddClient() {
 
   const getSettingsRate = useCallback(async () => {
     try {
-      const response = await fetchSettings();
+      const response = await fetchSettings(false);
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setHourlyRate(response?.data?.data?.hourlyRate || []);
       } else {
@@ -61,7 +61,7 @@ export default function AddClient() {
       setIsLoading(true);
 
       const params = {
-        status: '1',
+        status: '2',
         page: 0,
       };
 
@@ -133,7 +133,6 @@ export default function AddClient() {
       let response;
 
       if (clientId) {
-        // ✅ Correct call: id as param, data as body
         response = await adminUpdateClient(clientId, formData);
         if (response?.code === STATUS_CODES.SUCCESS) {
           Toster('Client updated successfully', 'success');
@@ -157,7 +156,6 @@ export default function AddClient() {
 
   return (
     <CommonLayout>
-      {/* <div className="w-full h-[10px] top-[4.4rem] fixed z-40  bg-[var(--color-gray-soft)]" /> */}
       <div className="mx-auto w-full  px-3 sm:px-8  bg-white ">
         <div>
           <div className="flex flex-col w-full ">
@@ -179,7 +177,6 @@ export default function AddClient() {
             <form onSubmit={handleSubmit(onSubmit)}>
               <div className="bg-nuteralGrey rounded-md p-4 mt-4 w-full mx-auto grid grid-cols-12">
                 <div className="col-span-12 md:col-span-8">
-                  {/* Client Name */}
                   <div className="">
                     <label
                       htmlFor="clientName"
@@ -242,9 +239,6 @@ export default function AddClient() {
                         }}
                       >
                         <option value="">Select Rate</option>
-                        {/* <option value="100">100</option>
-                      <option value="500">500</option>
-                      <option value="1000">1000</option> */}
 
                         {hourlyRate.map((val) => {
                           return (
@@ -296,7 +290,6 @@ export default function AddClient() {
                         ...ValidationSchema.notes,
                         ...sanitizeHtmlTags(),
                       })}
-                      // {...register('notes', sanitizeHtmlTags())}
                       className="w-full border border-white rounded px-4 py-2 text-[13px] text-black bg-white font-normal font-Figtree focus:outline-none"
                       style={{
                         fontFamily:
@@ -304,7 +297,6 @@ export default function AddClient() {
                         fontSize: '13px',
                         fontWeight: 400,
                       }}
-                      // className="w-full mt-1 p-2 rounded text-[13px] bg-[var(--color-white)] text-[var(--color-black)] focus:outline-none"
                     />
                     {errors.notes && (
                       <p className="text-red-600 text-[12px]">
@@ -338,30 +330,25 @@ export default function AddClient() {
                       </span>
                     </p>
 
-                    <div className=" grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {/* {Array(4)
-                      .fill(0)
-                      .map((_, i) => (
-                        <div
-                          key={i}
-                          className="flex items-center gap-2 bg-[var(--color-gray-soft)] rounded px-3 py-2"
-                        >
-                          <input type="checkbox" id={`person${i}`} />
-                          <label
-                            htmlFor={`person${i}`}
-                            className="font-Medium text-[13px] text-[#000000] font-Figtree "
-                          >
-                            Person Name
-                          </label>
-                        </div>
-                      ))} */}
-
-                      
-
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {teamMembers.map((member, i) => {
+                        if (!clientId && member.isDeleted) {
+                          return null;
+                        }
+
+                        let memberName = `${member.firstName} ${member.surname}`;
+
+                        if (clientId && member.isDeleted) {
+                          if (selectedMembers.includes(member.memberId)) {
+                            memberName = '--';
+                          } else {
+                            return null;
+                          }
+                        }
+
                         const isChecked = selectedMembers.includes(
                           member.memberId
-                        ); // use unique id
+                        );
 
                         return (
                           <div
@@ -373,13 +360,12 @@ export default function AddClient() {
                               id={`person${i}`}
                               checked={isChecked}
                               onChange={() => {
-                                setSelectedMembers(
-                                  (prev) =>
-                                    isChecked
-                                      ? prev.filter(
-                                          (id) => id !== member.memberId
-                                        ) // uncheck
-                                      : [...prev, member.memberId] // check
+                                setSelectedMembers((prev) =>
+                                  isChecked
+                                    ? prev.filter(
+                                        (id) => id !== member.memberId
+                                      )
+                                    : [...prev, member.memberId]
                                 );
                               }}
                             />
@@ -387,7 +373,7 @@ export default function AddClient() {
                               htmlFor={`person${i}`}
                               className="font-Medium text-[13px] text-[#000000] font-Figtree cursor-pointer break-words"
                             >
-                              {member.firstName} {member.surname}
+                              {memberName}
                             </label>
                           </div>
                         );

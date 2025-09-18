@@ -71,7 +71,6 @@ export default function ProjectList({
   }, [debouncedInput, activeTab]);
 
   const handleProjectClick = (id) => {
-    // router.push(`${addProjectRoute}?id=${id}`);
     router.push(`${addProjectRoute}?id=${id}&type=${projectType}`);
   };
   const handleProjectClickForDetails = (id) => {
@@ -132,7 +131,7 @@ export default function ProjectList({
                 )}
               </div>
             </div>
-            {/* Tabs Section */}
+
             <div className="flex items-center gap-2 text-[12px] font-figtree font-medium mt-4 ">
               <button
                 onClick={() => setActiveTab('ACTIVE')}
@@ -157,23 +156,18 @@ export default function ProjectList({
               </button>
             </div>
             <div className="h-6" />
-            {/* Project Cards */}
+
             <div className="space-y-4 mt-[8px]">
               {projectList?.map((project) => (
                 <div
                   key={project?.projectId}
                   className={`${cardBgClass} rounded-lg pr-4 pb-4 pt-4 pl-0 cursor-pointer`}
-                  // onClick={() => {
-                  //   if (!isMember) handleProjectClick(project?.projectId);
-                  // }}
-
                   onClick={() => {
                     if (
                       !isMember &&
                       (!project?.baseProjectId ||
                         project?.baseProjectId === null)
                     ) {
-                      // handleProjectClick(project?.projectId);
                       handleProjectClick(
                         project?.projectId,
                         project?.projectType
@@ -181,9 +175,6 @@ export default function ProjectList({
                     }
                   }}
                 >
-                  {/* <h3 className="text-[23px] font-helvetica font-normal text-black ml-4 mb-3 uppercase ">
-                    {project?.clientName}
-                  </h3> */}
                   <h3
                     className="text-[23px] font-helvetica font-normal text-black ml-4 mb-3 uppercase 
              break-words whitespace-normal max-w-full"

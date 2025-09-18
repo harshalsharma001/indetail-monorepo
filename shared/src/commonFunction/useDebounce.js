@@ -10,7 +10,7 @@ const useDebounce = (value, delay = 500) => {
       setDebouncedValue(value);
     }, delay);
 
-    return () => clearTimeout(timer); // Cleanup on value/delay change
+    return () => clearTimeout(timer); 
   }, [value, delay]);
 
   return debouncedValue;

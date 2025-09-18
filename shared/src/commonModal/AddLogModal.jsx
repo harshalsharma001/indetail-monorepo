@@ -22,7 +22,6 @@ import FormDropdown from './FormDropdown';
 
 const AddLogModal = ({
   onClose,
-  teamMembers,
   projectId,
   selectedTask,
   onSuccess,
@@ -37,7 +36,6 @@ const AddLogModal = ({
     handleSubmit,
     control,
     formState: { errors },
-    clearErrors,
     watch,
   } = useForm();
 
@@ -77,8 +75,6 @@ const AddLogModal = ({
     };
   }, []);
 
-  const [isBillableHours, setIsBillableHours] = useState('');
-  const [isLoggedHours, setIsLoggedHours] = useState('');
   const [taskMembersList, setTaskMembersList] = useState([]);
   const { setIsLoading } = useContext(UserContext);
 
@@ -163,7 +159,6 @@ const AddLogModal = ({
     const options = [];
     for (let h = 0; h < 40; h++) {
       for (let m of [0, 15, 30, 45]) {
-        // skip 00:00
         if (h === 0 && m === 0) continue;
 
         const hour = h.toString().padStart(2, '0');
@@ -224,11 +219,10 @@ const AddLogModal = ({
 
     const diff = toMinutes(time1) - toMinutes(time2);
 
-    // prevent negative values → return "00:00"
     return diff > 0 ? toHHMM(diff) : '00:00';
   };
 
-  const billHrsIntask = selectedTask?.taskBillable; //ex output 04:00
+  const billHrsIntask = selectedTask?.taskBillable;
 
   const totalBillHrsInLog = sumBillableHours(selectedTask?.timeLogs);
 
@@ -298,7 +292,6 @@ const AddLogModal = ({
         onSubmit={handleSubmit(onSubmit)}
         className="bg-white rounded-lg shadow-lg w-[400px] p-4 relative mx-2 sm:mx-4"
       >
-        {/* Header */}
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-[#217093] font-bold text-[16px] font-Figtree">
             LOG TIME
@@ -330,7 +323,6 @@ const AddLogModal = ({
           )}
         </div>
 
-        {/* Logged + Billable Hours */}
         <div className="flex gap-2">
           <div className="w-full">
             <Controller
@@ -342,7 +334,7 @@ const AddLogModal = ({
                   label="Logged Hours"
                   placeholder="Select Hours"
                   options={generateHoursOptionsForLog()}
-                  {...field} // safely passes value, onChange, name, ref
+                  {...field}
                 />
               )}
             />
@@ -445,7 +437,7 @@ const AddLogModal = ({
             CANCEL
           </button>
           <button
-            type="submit" // 🔧 Changed to submit so handleSubmit triggers
+            type="submit"
             className="w-[109px] h-[39px] bg-[#217093] rounded text-white text-[14px] font-semibold font-figtree"
           >
             LOG TIME
