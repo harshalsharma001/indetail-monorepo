@@ -29,7 +29,6 @@ export default function AddClient() {
   const [teamMembers, setTeamMembers] = useState([]);
   const [selectedMembers, setSelectedMembers] = useState([]);
 
-  console.log('teamMembers', teamMembers);
 
   const {
     register,

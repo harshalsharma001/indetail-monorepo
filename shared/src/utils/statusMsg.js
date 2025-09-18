@@ -82,5 +82,6 @@ export const STATUS_MSG = {
   184: `An invoice number cannot be added until the task is completed`,
   185: 'Member has been deleted by admin',
   186: 'Client is inactive',
-  187: 'Client is deleted'
+  187: 'Client is deleted',
+  188: 'Project is inactive',
 };

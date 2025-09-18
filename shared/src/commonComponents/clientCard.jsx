@@ -911,7 +911,6 @@ export default function ClientCard({
                             ? renderStatusContent(task.taskStatus || 'NA', task)
                             : 'Inactive'}
 
-                          {/* {renderStatusContent(task.taskStatus || 'NA', task)} */}
                           {}
                         </div>
                       </td>
