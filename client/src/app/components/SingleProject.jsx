@@ -89,7 +89,7 @@ export default function SingleProject({ id }) {
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
           setHeaderData(response?.data?.data?.headerData);
           setProjectDetails(response?.data?.data?.timesheetData);
-        } else if (response?.data?.code === 161) {
+        } else if (response?.data?.code === STATUS_CODES.INVALID_CLIENT_LINK) {
           router.push('/');
         } else {
           response.code && toast.error(STATUS_MSG[response.code]);
@@ -103,11 +103,7 @@ export default function SingleProject({ id }) {
     [selectedMonth, projectId]
   );
 
-  // useEffect(() => {
-  //   if (projectId) {
-  //     getClientProjectsDetails(projectId);
-  //   }
-  // }, [projectId, getClientProjectsDetails]);
+
 
   useEffect(() => {
     if (projectId && selectedMonth) {
