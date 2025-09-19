@@ -107,7 +107,7 @@ export default function AdminClient() {
           const linkCode = response?.data?.clientLinkCode;
 
           if (linkCode) {
-            // ✅ Update clientsList with new clientLinkCode
+       
             setClientsList((prev) =>
               prev.map((client) =>
                 client.clientId === clientId
@@ -128,6 +128,7 @@ export default function AdminClient() {
           }
         } else {
           response.code && toast.error(STATUS_MSG[response.code]);
+          // router.push('/')
         }
       } catch (error) {
         console.error('Error fetching clients:', error);
