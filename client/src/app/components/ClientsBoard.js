@@ -7,13 +7,15 @@ import { images } from '@in-detail/shared';
 import { STATUS_CODES } from '../../../../shared/src/utils/statusCode';
 import { fetchClientProjects } from '../../../../shared/src/services/APIClient';
 import { UserContext } from '../../../../shared/src/Context/UserContext';
+import { useDispatch } from 'react-redux';
+import { fetchSettings } from '../../../../shared/src/redux/slices/userSlice';
 
 export default function ClientBoard({ id }) {
   const clientId = id;
+  const dispatch = useDispatch();
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
   const path = usePathname();
-  const [clientCode, setClientCode] = useState('');
 
   const handleClick = (projectId) => {
     router.push(`/projects/${projectId}`);
@@ -24,8 +26,6 @@ export default function ClientBoard({ id }) {
     active: [],
     inactive: [],
   });
-
-
 
   const getClientProjects = useCallback(async (clientLinkCode) => {
     try {
@@ -46,6 +46,10 @@ export default function ClientBoard({ id }) {
       setIsLoading(false);
     }
   }, []);
+
+  // useEffect(() => {
+  //   dispatch(fetchSettings());
+  // }, [dispatch]);
 
   useEffect(() => {
     if (clientId) {

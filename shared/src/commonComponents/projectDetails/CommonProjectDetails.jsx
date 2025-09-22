@@ -144,17 +144,27 @@ export default function CommonProjectDetails({
             className="px-3 sm:px-6 md:px-8 mt-4"
           />
 
-          <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
-            <ProgressBar
-              totalTargetHours={headerData?.totalTargetHours}
-              billableHoursPercentage={headerData?.billableHoursPercentage}
-              totalMemberBillableHours={headerData?.totalMemberBillableHours}
-              loggedHoursPercentage={headerData?.loggedHoursPercentage}
-              title={`${projectDetails?.projectType} -  ${
-                projectDetails?.isActive ? 'Active' : 'Inactive'
-              }`}
-            />
-          </div>
+          {projectDetails && (
+            <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
+              <ProgressBar
+                totalTargetHours={headerData?.totalTargetHours}
+                billableHoursPercentage={headerData?.billableHoursPercentage}
+                totalMemberBillableHours={headerData?.totalMemberBillableHours}
+                loggedHoursPercentage={headerData?.loggedHoursPercentage}
+                // title={`${projectDetails?.projectType} -  ${
+                //   projectDetails?.isActive ? 'Active' : 'Inactive'
+                // }`}
+
+                title={`${projectDetails.projectType || ''} - ${
+                  projectDetails.isActive === true
+                    ? 'Active'
+                    : projectDetails.isActive === false
+                    ? 'Inactive'
+                    : ''
+                }`}
+              />
+            </div>
+          )}
 
           <ProjectTabs
             activeTab={activeTab}

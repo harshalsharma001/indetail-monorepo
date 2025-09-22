@@ -135,6 +135,32 @@ export default function SingleProject({ id }) {
     },
   ];
 
+  //  const getRowColor = (status) => {
+  //   if (!status) return '#ffffff';
+
+  //   const lowerStatus = status.toLowerCase();
+
+  //   const statusKeyMap = {
+  //     pending: 'pending',
+  //     reopen: 'pending',
+  //     'in-progress': 'inProgress',
+  //     completed: 'completed',
+  //     invoiced: 'invoiced',
+  //     closed: 'closed',
+  //   };
+
+  //   const key = statusKeyMap[lowerStatus];
+
+  
+  //   if (key && colors?.[key]) {
+  //     return colors[key];
+  //   }
+
+  //   return '#ffffff'; 
+  // };
+
+
+
   const getRowColor = (status) => {
     switch (status) {
       case 'completed':
@@ -145,6 +171,7 @@ export default function SingleProject({ id }) {
         return 'bg-lightWhite';
     }
   };
+
 
   const renderStatusContent = (status) => {
     switch (status?.toLowerCase()) {
