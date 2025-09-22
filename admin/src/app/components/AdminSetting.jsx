@@ -22,6 +22,7 @@ import ApprovalTypesTab from './settings/ApprovalTypesTab';
 import AddEditApprovalTypes from './settings/AddEditApprovalTypes';
 
 export default function AdminSetting() {
+  
   const {
     register,
     handleSubmit,
@@ -65,6 +66,7 @@ export default function AdminSetting() {
   const tabOptions = ['HOURLY RATE', 'COLOURS', 'APPROVAL TYPES'];
 
   const { setIsLoading } = useContext(UserContext);
+  
 
   /** Returns the heading for the delete confirmation modal based on type. */
   const getDeleteMessage = () => {

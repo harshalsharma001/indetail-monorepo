@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import React from 'react';
+import { useSelector } from 'react-redux';
+import { STATUS_COLORS } from '../utils/ColorConstant';
 
 const ProgressBar = ({
   billableHoursPercentage = 0,
@@ -16,6 +18,9 @@ const ProgressBar = ({
   title = '',
 }) => {
   const router = useRouter();
+  const colors = useSelector((state) => state.user.colors);
+
+  console.log('ProgressBar colors+++', colors);
 
   const handleClick = () => {
     if (redirectTo) {
@@ -67,10 +72,18 @@ const ProgressBar = ({
       </div>
 
       <div className="w-full bg-white h-3 sm:h-[13px] rounded-md overflow-hidden">
-        <div
+        {/* <div
           className="h-full bg-[#2489B3] rounded-md transition-all duration-500 ease-out"
           style={{
             width: `${convertToDecimal(billableHoursPercentage)?.toFixed(0)}%`,
+          }}
+        /> */}
+
+        <div
+          className="h-full rounded-md transition-all duration-500 ease-out"
+          style={{
+            width: `${convertToDecimal(billableHoursPercentage)?.toFixed(0)}%`,
+            backgroundColor: colors?.progressBar || STATUS_COLORS.PROGRESS_BAR,
           }}
         />
       </div>

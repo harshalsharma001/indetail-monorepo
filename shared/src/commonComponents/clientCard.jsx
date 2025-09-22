@@ -54,6 +54,8 @@ export default function ClientCard({
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
   const userDetail = useSelector((state) => state.user.userDetail);
+  const colors = useSelector((state) => state.user.colors);
+
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showLogModal, setShowLogModal] = useState(false);
   const [logDefaultData, setLogDefaultData] = useState({});
@@ -64,21 +66,47 @@ export default function ClientCard({
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
 
+  console.log('colors+++', colors);
+
+  // const getRowColor = (status) => {
+  //   switch (status) {
+  //     case 'completed':
+  //       return 'bg-[#e6efb5]';
+  //     case 'pending':
+  //       return 'bg-[#E0F2F9]';
+  //     case 'reopen':
+  //       return 'bg-[#E0F2F9]';
+  //     case 'closed':
+  //       return 'bg-[#cfdee5]';
+  //     case 'in-progress':
+  //       return 'bg-[#eaeaea]';
+  //     default:
+  //       return 'bg-lightWhite';
+  //   }
+  // };
+
   const getRowColor = (status) => {
-    switch (status) {
-      case 'completed':
-        return 'bg-[#e6efb5]';
-      case 'pending':
-        return 'bg-[#E0F2F9]';
-      case 'reopen':
-        return 'bg-[#E0F2F9]';
-      case 'closed':
-        return 'bg-[#cfdee5]';
-      case 'in-progress':
-        return 'bg-[#eaeaea]';
-      default:
-        return 'bg-lightWhite';
+    if (!status) return '#ffffff'; // fallback white
+
+    const lowerStatus = status.toLowerCase();
+
+    const statusKeyMap = {
+      pending: 'pending',
+      reopen: 'pending',
+      'in-progress': 'inProgress',
+      completed: 'completed',
+      invoiced: 'invoiced',
+      closed: 'closed',
+    };
+
+    const key = statusKeyMap[lowerStatus];
+
+    // Return the actual color value from Redux object
+    if (key && colors?.[key]) {
+      return colors[key];
     }
+
+    return '#ffffff'; // fallback
   };
 
   const renderStatusContent = (status, task) => {
@@ -898,9 +926,8 @@ export default function ClientCard({
                 tasks?.map((task, index) => (
                   <React.Fragment key={index}>
                     <tr
-                      className={`${getRowColor(
-                        task.taskStatus
-                      )} text-black transition-all duration-200 border-b border-gray-300`}
+                      style={{ backgroundColor: getRowColor(task.taskStatus) }}
+                      className="text-black transition-all duration-200 border-b border-gray-300"
                     >
                       <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
                         {task.description || 'NA'}

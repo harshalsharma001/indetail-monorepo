@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState, useEffect, useRef, useCallback, useContext } from 'react';
 import { images } from '../utils/Images';
-import { clearUserData } from '../redux/slices/userSlice';
+import { clearUserData, fetchSettings } from '../redux/slices/userSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { STATUS_MSG } from '../utils/statusMsg';
 import { STATUS_CODES } from '../utils/statusCode';
@@ -15,12 +15,27 @@ import Toster from '../utils/Toaster';
 
 export default function CommonHeader({ setIsSidebarOpen }) {
   const router = useRouter();
+
   const dispatch = useDispatch();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
   const { setIsLoading } = useContext(UserContext);
   const userDetail = useSelector((state) => state.user.userDetail);
   const userType = useSelector((state) => state.user.userDetail?.type);
+
+  useEffect(() => {
+    console.log('check api');
+    // Fetch settings on mount
+    dispatch(fetchSettings());
+
+    // Set interval to refresh settings every 2 minutes
+    const intervalId = setInterval(() => {
+      dispatch(fetchSettings());
+    }, 2 * 60 * 1000); // 2 minutes
+
+    // Cleanup interval on unmount
+    return () => clearInterval(intervalId);
+  }, [dispatch]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {

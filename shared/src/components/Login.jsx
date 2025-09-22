@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { images } from '../utils/Images';
 import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
-import { handleAdminLogin, handleMemberLogin } from '../redux/slices/userSlice';
+import { fetchSettings, handleAdminLogin, handleMemberLogin } from '../redux/slices/userSlice';
 import { STATUS_CODES } from '../utils/statusCode';
 import { useDispatch } from 'react-redux';
 import Toster from '../utils/Toaster';
@@ -14,8 +14,8 @@ import { UserContext } from '../Context/UserContext';
 
 const Login = ({ projectType }) => {
 
-   const { setIsLoading } = useContext(UserContext);
- 
+  const { setIsLoading } = useContext(UserContext);
+
   const dispatch = useDispatch();
   const router = useRouter();
   const {
@@ -24,34 +24,35 @@ const Login = ({ projectType }) => {
     formState: { errors },
   } = useForm();
 
- 
+
   const onSubmit = async (formDataValues) => {
-      setIsLoading(true);
+    setIsLoading(true);
 
-  const formData = new FormData();
-  formData.append('email', formDataValues.emailaddress);
-  formData.append('password', formDataValues.password);
-  try {
-    let response;
-    if (projectType === PROJECT_TYPES.ADMIN) {
-      response = await dispatch(handleAdminLogin(formData)).unwrap();
-    } else {
+    const formData = new FormData();
+    formData.append('email', formDataValues.emailaddress);
+    formData.append('password', formDataValues.password);
+    try {
+      let response;
+      if (projectType === PROJECT_TYPES.ADMIN) {
+        response = await dispatch(handleAdminLogin(formData)).unwrap();
+      } else {
 
-   
-      response = await dispatch(handleMemberLogin(formData)).unwrap();
-    }
 
-    if (response?.code === STATUS_CODES.SUCCESS) {
-      Toster('Login successful', 'success');
-      router.push(projectType === PROJECT_TYPES.ADMIN ? '/dashboard' : '/team-dashboard');
-    }
+        response = await dispatch(handleMemberLogin(formData)).unwrap();
+      }
+
+      if (response?.code === STATUS_CODES.SUCCESS) {
+          await dispatch(fetchSettings());
+        Toster('Login successful', 'success');
+        router.push(projectType === PROJECT_TYPES.ADMIN ? '/dashboard' : '/team-dashboard');
+      }
       setIsLoading(false);
 
-  } catch (error) {
-    console.error('Login failed', error);
-    // Toster(error?.message || 'Login failed', 'error');
-  }
-};
+    } catch (error) {
+      console.error('Login failed', error);
+      // Toster(error?.message || 'Login failed', 'error');
+    }
+  };
 
 
   return (
