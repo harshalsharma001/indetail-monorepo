@@ -20,8 +20,12 @@ import iconhourdropdown from '../../../admin/public/images/icon-hours-dropdown.p
 import iconClientLink from '../../../admin/public/images/icon-client-link.webp';
 import iconCancel from '../../../admin/public/images/icon-cancel-popup.webp';
 import duplicateImage from '../../../admin/public/images/duplicateImg.webp';
-
 import notFound from '../../../admin/public/images/image.png';
+import DashboardImg from '../../../admin/public/images/dashboard.webp';
+import ProjectImg from '../../../admin/public/images/project.webp';
+import ClientImg from '../../../admin/public/images/client.webp';
+import TeamMemberImg from '../../../admin/public/images/teamMember.webp';
+import SettingImg from '../../../admin/public/images/setting.webp';
 
 // import { MdOutlineEditOff } from "react-icons/md";
 export const images = {
@@ -47,6 +51,12 @@ export const images = {
   iconClientLink,
   iconCancel,
   duplicateImage,
-  notFound
+  notFound,
+  DashboardImg,
+  ProjectImg,
+  SettingImg,
+  TeamMemberImg,
+  ClientImg,
+
   // MdOutlineEditOff
 };

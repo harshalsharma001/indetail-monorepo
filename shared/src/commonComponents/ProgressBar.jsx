@@ -20,7 +20,6 @@ const ProgressBar = ({
   const router = useRouter();
   const colors = useSelector((state) => state.user.colors);
 
-  console.log('ProgressBar colors+++', colors);
 
   const handleClick = () => {
     if (redirectTo) {

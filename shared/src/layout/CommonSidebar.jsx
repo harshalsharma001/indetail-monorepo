@@ -4,6 +4,8 @@ import NavLink from '../commonComponents/NavLink';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useSelector } from 'react-redux';
 import { PROJECT_TYPES } from '../utils/Constant';
+import { images } from '../utils/Images';
+import Image from 'next/image';
 
 export default function CommonSidebar({ setIsOpen, isOpen }) {
   const pathname =
@@ -67,28 +69,53 @@ export default function CommonSidebar({ setIsOpen, isOpen }) {
             <NavLink
               href="/dashboard"
               matchPath="/dashboard"
-              icon={<MdDashboard />}
+              // icon={<MdDashboard />}
+              icon={
+                <Image
+                  src={images.DashboardImg}
+                  alt="Dashboard"
+                  className="w-5 h-5"
+                />
+              }
               label="Dashboard"
               setIsOpen={setIsOpen}
             />
             <NavLink
               href="/clients/clients-admin"
               matchPath="/clients"
-              icon={<MdDashboard />}
+              icon={
+                <Image
+                  src={images.ClientImg}
+                  alt="Dashboard"
+                  className="w-5 h-5"
+                />
+              }
               label="Clients"
               setIsOpen={setIsOpen}
             />
             <NavLink
               href="/projects/single-projects-admin"
               matchPath={singleMatch}
-              icon={<MdDashboard />}
+              icon={
+                <Image
+                  src={images.ProjectImg}
+                  alt="Dashboard"
+                  className="w-5 h-5"
+                />
+              }
               label="Single Projects"
               setIsOpen={setIsOpen}
             />
             <NavLink
               href="/projects/repeating-projects-admin"
               matchPath={repeatingMatch}
-              icon={<MdDashboard />}
+              icon={
+                <Image
+                  src={images.ProjectImg}
+                  alt="Dashboard"
+                  className="w-5 h-5"
+                />
+              }
               label="Repeating Projects"
               setIsOpen={setIsOpen}
             />
@@ -96,14 +123,26 @@ export default function CommonSidebar({ setIsOpen, isOpen }) {
             <NavLink
               href="/team-members/team-member-list"
               matchPath="/team-member"
-              icon={<MdDashboard />}
+              icon={
+                <Image
+                  src={images.TeamMemberImg}
+                  alt="Dashboard"
+                  className="w-5 h-5"
+                />
+              }
               label="Team Members"
               setIsOpen={setIsOpen}
             />
             <NavLink
               href="/settings/settings-admin"
               matchPath="/settings"
-              icon={<MdDashboard />}
+              icon={
+                <Image
+                  src={images.SettingImg}
+                  alt="Dashboard"
+                  className="w-5 h-5"
+                />
+              }
               label="Settings"
               setIsOpen={setIsOpen}
             />
@@ -117,22 +156,40 @@ export default function CommonSidebar({ setIsOpen, isOpen }) {
             <NavLink
               href="/team-dashboard"
               matchPath="/team-dashboard"
-              icon={<MdDashboard />}
+              // icon={<MdDashboard />}
+              icon={
+                <Image
+                  src={images.DashboardImg}
+                  alt="Dashboard"
+                  className="w-5 h-5"
+                />
+              }
               label="Dashboard"
               setIsOpen={setIsOpen}
             />
             <NavLink
               href="/projects"
-              // href=""
               matchPath="/projects"
-              icon={<MdDashboard />}
+              icon={
+                <Image
+                  src={images.ProjectImg}
+                  alt="Dashboard"
+                  className="w-5 h-5"
+                />
+              }
               label="Projects"
               setIsOpen={setIsOpen}
             />
             <NavLink
               href="/clients/clients-admin"
               matchPath="/clients"
-              icon={<MdDashboard />}
+              icon={
+                <Image
+                  src={images.ClientImg}
+                  alt="Dashboard"
+                  className="w-5 h-5"
+                />
+              }
               label="Clients"
               setIsOpen={setIsOpen}
             />

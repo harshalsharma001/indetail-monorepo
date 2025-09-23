@@ -22,20 +22,19 @@ export default function CommonHeader({ setIsSidebarOpen }) {
   const { setIsLoading } = useContext(UserContext);
   const userDetail = useSelector((state) => state.user.userDetail);
   const userType = useSelector((state) => state.user.userDetail?.type);
+  const colors = useSelector((state) => state.user.colors);
 
   useEffect(() => {
-    console.log('check api');
-    // Fetch settings on mount
-    dispatch(fetchSettings());
+    if (!colors || Object.keys(colors).length === 0) {
+      dispatch(fetchSettings());
+    }
 
-    // Set interval to refresh settings every 2 minutes
     const intervalId = setInterval(() => {
       dispatch(fetchSettings());
-    }, 2 * 60 * 1000); // 2 minutes
+    }, 15 * 60 * 1000);
 
-    // Cleanup interval on unmount
     return () => clearInterval(intervalId);
-  }, [dispatch]);
+  }, [dispatch, colors]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -59,11 +58,7 @@ export default function CommonHeader({ setIsSidebarOpen }) {
     setIsDropdownOpen(false);
   };
 
-  // const handleLogoutClicks = () => {
-  //   router.push('/');
-  //   setIsDropdownOpen(false);
-  //   dispatch(clearUserData());
-  // };
+
 
   const handleLogoutClick = useCallback(async () => {
     try {
