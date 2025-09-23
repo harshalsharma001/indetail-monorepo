@@ -73,3 +73,7 @@ export const MEMBER_PROJECTS_LIST = `${MEMBER_BASE}/project`;
 const CLIENT_BASE = '/client';
 export const CLIENT_PROJECTS = `${CLIENT_BASE}`;
 export const CLIENT_PROJECTS_DETAILS = `${CLIENT_BASE}/project`;
+export const FETCH_CLIENT_SETTING = `${CLIENT_BASE}`;
+
+
+

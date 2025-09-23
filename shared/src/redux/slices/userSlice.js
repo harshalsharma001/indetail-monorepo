@@ -60,6 +60,8 @@ const userSlice = createSlice({
   reducers: {
     clearUserData: (state) => {
       state.userDetail = {};
+      state.colors = {};
+      state.userDetail = {}
     },
 
     updateUserDetail: (state, action) => {
