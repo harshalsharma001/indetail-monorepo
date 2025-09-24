@@ -47,6 +47,13 @@ const TeamMember = () => {
   }, []);
 
   const handleMonthSelect = (value) => {
+    // If cleared (value is empty), use current month
+    if (!value) {
+      const today = new Date();
+      const month = today.getMonth() + 1; // 0-based
+      const year = today.getFullYear();
+      value = `${year}-${month.toString().padStart(2, '0')}`;
+    }
     setSelectedMonth(value);
 
     setCurrentPage(1);
@@ -164,7 +171,15 @@ const TeamMember = () => {
                     className="flex-shrink-0"
                   />
                 </div>
-                {selectedMonth ? (
+
+                <input
+                  id="month-input"
+                  type="month"
+                  value={selectedMonth || ''}
+                  onChange={(e) => handleMonthSelect(e.target.value)}
+                  className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
+                />
+                {/* {selectedMonth ? (
                   <input
                     id="month-input"
                     type="month"
@@ -176,7 +191,8 @@ const TeamMember = () => {
                   />
                 ) : (
                   ''
-                )}
+
+                )} */}
               </div>
             </div>
           </div>
