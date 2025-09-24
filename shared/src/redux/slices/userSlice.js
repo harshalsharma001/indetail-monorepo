@@ -62,6 +62,7 @@ const userSlice = createSlice({
       state.userDetail = {};
       state.colors = {};
       state.userDetail = {};
+      
     },
 
     updateUserDetail: (state, action) => {

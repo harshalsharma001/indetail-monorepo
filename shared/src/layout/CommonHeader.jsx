@@ -24,17 +24,28 @@ export default function CommonHeader({ setIsSidebarOpen }) {
   const userType = useSelector((state) => state.user.userDetail?.type);
   const colors = useSelector((state) => state.user.colors);
 
-  useEffect(() => {
-    if (!colors || Object.keys(colors).length === 0) {
-      dispatch(fetchSettings());
-    }
+  // useEffect(() => {
+  //   if (!colors || Object.keys(colors).length === 0) {
+  //     dispatch(fetchSettings());
+  //   }
 
+  //   const intervalId = setInterval(() => {
+  //     dispatch(fetchSettings());
+  //   }, 5 * 60 * 1000);
+
+  //   return () => clearInterval(intervalId);
+  // }, [dispatch]);
+
+  useEffect(() => {
+    dispatch(fetchSettings());
+
+    // Keep refreshing every 5 minutes
     const intervalId = setInterval(() => {
       dispatch(fetchSettings());
-    }, 15 * 60 * 1000);
+    }, 5 * 60 * 1000);
 
     return () => clearInterval(intervalId);
-  }, [dispatch, colors]);
+  }, [dispatch]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -57,8 +68,6 @@ export default function CommonHeader({ setIsSidebarOpen }) {
     router.push('/profile');
     setIsDropdownOpen(false);
   };
-
-
 
   const handleLogoutClick = useCallback(async () => {
     try {
