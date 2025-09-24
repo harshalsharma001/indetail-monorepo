@@ -51,6 +51,7 @@ import {
   MEMBER_PROJECTS_LIST,
   ADMIN_DUPLICATE_PROJECT,
   ADMIN_FETCH_TASK_MEMBERS,
+  FETCH_CLIENT_SETTING,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -594,6 +595,16 @@ export const fetchTaskMembers = async (id) => {
     const response = await getMethod(
       `${ADMIN_FETCH_TASK_MEMBERS}/${id}/members`
     );
+    return response?.data || [];
+  } catch (error) {
+    console.error('Error fetching task members list:', error);
+    throw error;
+  }
+};
+
+export const fetchClientSettings = async (id) => {
+  try {
+    const response = await getMethod(`${FETCH_CLIENT_SETTING}/${id}/setting`);
     return response?.data || [];
   } catch (error) {
     console.error('Error fetching task members list:', error);

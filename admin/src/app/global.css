@@ -12,3 +12,14 @@ body {
   font-size: 14px;  
   line-height: 1.6; 
 }
+
+
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+
+/* Hide scrollbar but keep scrolling */
+::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}

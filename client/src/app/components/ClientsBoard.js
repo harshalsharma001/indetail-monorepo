@@ -13,7 +13,6 @@ export default function ClientBoard({ id }) {
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
   const path = usePathname();
-  const [clientCode, setClientCode] = useState('');
 
   const handleClick = (projectId) => {
     router.push(`/projects/${projectId}`);
@@ -24,8 +23,6 @@ export default function ClientBoard({ id }) {
     active: [],
     inactive: [],
   });
-
-
 
   const getClientProjects = useCallback(async (clientLinkCode) => {
     try {
@@ -56,7 +53,6 @@ export default function ClientBoard({ id }) {
   return (
     <div className="min-h-screen bg-white p-4 sm:p-6">
       <div className="flex flex-col md:flex-row gap-8 md:items-start">
-        {/* Left: Logo */}
         <div className="flex justify-center md:justify-start">
           <Image
             src={images.clientLogo}
@@ -67,14 +63,12 @@ export default function ClientBoard({ id }) {
           />
         </div>
 
-        {/* Right: Content */}
         <div className="flex-1">
           <div className="mt-6 md:mt-12 text-[24px] sm:text-[31px] font-Figtree font-normal text-[#000000] mb-4 sm:mb-6 text-center md:text-left">
             {projectData.clientName}
           </div>
 
           <div className="space-y-6">
-            {/* Active Projects */}
             <div>
               <div className="text-[18px] sm:text-[19px] font-Figtree font-semibold text-[#F39200] mb-3">
                 ACTIVE
@@ -109,15 +103,6 @@ export default function ClientBoard({ id }) {
                           )}
                         </div>
                       </div>
-
-                      {/* <div className="flex justify-end">
-                        <Image
-                          src={images.iconMenuWhite}
-                          alt="menu_Icon"
-                          width={24}
-                          height={24}
-                        />
-                      </div> */}
                     </div>
                   ))
                 ) : (
@@ -161,15 +146,6 @@ export default function ClientBoard({ id }) {
                           )}
                         </div>
                       </div>
-
-                      {/* <div className="flex justify-end">
-                        <Image
-                          src={images.iconMenuWhite}
-                          alt="menu_Icon"
-                          width={24}
-                          height={24}
-                        />
-                      </div> */}
                     </div>
                   ))
                 ) : (
