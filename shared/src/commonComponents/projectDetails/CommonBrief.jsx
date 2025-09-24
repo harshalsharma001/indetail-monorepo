@@ -28,10 +28,10 @@ function CommonBrief({ projectDetails }) {
             </h2>
 
             <div className="">
-              <div className="bg-[#f7f7f7] ">
+              <div className="bg-[#f7f7f7]">
                 <div className="bg-[#2489B3]  px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between text-white text-sm font-medium mb-2">
                   <span className="text-white text-sm">
-                    <span className="font-bold text-[16px] text-[#ffffff]">
+                    <span className="font-bold text-[16px] text-[#ffffff] uppercase">
                       {projectDetails?.projectTitle}
                     </span>
 

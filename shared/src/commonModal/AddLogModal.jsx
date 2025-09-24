@@ -19,6 +19,8 @@ import Toster from '../utils/Toaster';
 import { formatToYYYYMMDD } from '../commonFunction/CommonFunction';
 import { Controller } from 'react-hook-form';
 import FormDropdown from './FormDropdown';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 
 const AddLogModal = ({
   onClose,
@@ -37,7 +39,11 @@ const AddLogModal = ({
     control,
     formState: { errors },
     watch,
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      date: new Date(),
+    },
+  });
 
   const modalRef = useRef(null);
   const descriptionRegister = register(
@@ -49,6 +55,13 @@ const AddLogModal = ({
   const [descriptionCount, setDescriptionCount] = useState(0);
 
   const description = watch('description') || '';
+
+  const [selectedDate, setSelectedDate] = useState(new Date());
+
+  const handleChange = (date) => {
+    setSelectedDate(date);
+    setValue('date', date); // store in react-hook-form
+  };
 
   useEffect(() => {
     setDescriptionCount(description?.length);
@@ -111,7 +124,14 @@ const AddLogModal = ({
       }
       formData.append('projectId', projectId);
       formData.append('taskId', taskId);
-      formData.append('date', data.date);
+
+       const formattedDate = data.date
+      ? new Date(data.date).toISOString().split('T')[0]
+      : new Date().toISOString().split('T')[0]; 
+
+      formData.append('date', formattedDate);
+
+      // formData.append('date', data.date);
       formData.append('actualHours', data.loggedHours);
       formData.append('billableHours', data.billableHours);
       formData.append('note', data.description || '');
@@ -149,7 +169,14 @@ const AddLogModal = ({
     setValue('loggedHours', logDefaultData?.actualHours?.toString());
     setValue('billableHours', logDefaultData?.billableHours?.toString());
     setValue('description', logDefaultData?.note);
-    setValue('date', formatToYYYYMMDD(logDefaultData?.date));
+
+    if (logDefaultData?.date) {
+      const savedDate = new Date(logDefaultData.date);
+      setSelectedDate(savedDate);
+      setValue('date', savedDate);
+    }
+
+    // setValue('date', formatToYYYYMMDD(logDefaultData?.date));
     if (isShowMemberLog) {
       setValue('MembersList', logDefaultData?.creatorId);
     }
@@ -306,7 +333,7 @@ const AddLogModal = ({
           />
         </div>
 
-        <div>
+        {/* <div>
           <label className="block text-[12px] text-black mb-2 font-figtree">
             Date
           </label>
@@ -318,6 +345,26 @@ const AddLogModal = ({
             onClick={(e) => e.target.showPicker && e.target.showPicker()}
             className="w-full h-[38px] bg-[#F3F3F3] rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
           />
+          {errors.date && (
+            <p className="text-red-500 text-xs mt-1">{errors.date.message}</p>
+          )}
+
+
+        </div> */}
+
+        <div>
+          <label className="block text-[12px] text-black mb-2 font-figtree">
+            Date
+          </label>
+          <div className="w-full">
+            <DatePicker
+              selected={selectedDate}
+              onChange={handleChange}
+              dateFormat="dd MMM yyyy"
+              className="w-full h-[38px] bg-[#F3F3F3] rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
+            />
+          </div>
+
           {errors.date && (
             <p className="text-red-500 text-xs mt-1">{errors.date.message}</p>
           )}

@@ -12,7 +12,10 @@ import {
   STATUS_MSG,
   UserContext,
 } from '@in-detail/shared';
-import { fetchClientProjectDetails } from '../../../../shared/src/services/APIClient';
+import {
+  fetchClientProjectDetails,
+  fetchClientSettings,
+} from '../../../../shared/src/services/APIClient';
 
 export default function SingleProject({ id }) {
   const projectId = id;
@@ -24,6 +27,8 @@ export default function SingleProject({ id }) {
   const [projectDetails, setProjectDetails] = useState({});
 
   const [selectedMonth, setSelectedMonth] = useState();
+
+  const [clientSettingColor, setClientSettingColor] = useState([]);
 
   const formatToDDMMYYYY = (dateString) => {
     if (!dateString) return '';
@@ -73,8 +78,23 @@ export default function SingleProject({ id }) {
   }, [pathname]);
 
   const handleClick = () => {
-    router.push('/');
+    router.back();
   };
+
+  const getClientSetting = useCallback(async (clientId) => {
+    try {
+      setIsLoading(true);
+      const response = await fetchClientSettings(clientId);
+
+      if (response?.code === STATUS_CODES.SUCCESS) {
+        setClientSettingColor(response?.data?.colors);
+      }
+    } catch (error) {
+      console.error('Error fetching client settings:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
   const getClientProjectsDetails = useCallback(
     async (projectId) => {
@@ -87,8 +107,18 @@ export default function SingleProject({ id }) {
         const response = await fetchClientProjectDetails(projectId, params);
 
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
+          const projectData = response?.data?.data?.timesheetData;
+
           setHeaderData(response?.data?.data?.headerData);
-          setProjectDetails(response?.data?.data?.timesheetData);
+          setProjectDetails(projectData);
+
+          // Fetch settings with clientId from project details
+          if (projectData?.clientId) {
+            getClientSetting(projectData.clientId);
+          }
+
+          // setHeaderData(response?.data?.data?.headerData);
+          // setProjectDetails(response?.data?.data?.timesheetData);
         } else if (response?.data?.code === STATUS_CODES.INVALID_CLIENT_LINK) {
           router.push('/');
         } else {
@@ -102,8 +132,6 @@ export default function SingleProject({ id }) {
     },
     [selectedMonth, projectId]
   );
-
-
 
   useEffect(() => {
     if (projectId && selectedMonth) {
@@ -136,15 +164,21 @@ export default function SingleProject({ id }) {
   ];
 
   const getRowColor = (status) => {
-    switch (status) {
-      case 'completed':
-        return 'bg-[#e6efb5]';
-      case 'pending':
-        return 'bg-[#E0F2F9]';
-      default:
-        return 'bg-lightWhite';
-    }
+    const colorObj = clientSettingColor.find((c) => c.key === status);
+
+    return colorObj?.color || '';
   };
+
+  // const getRowColor = (status) => {
+  //   switch (status) {
+  //     case 'completed':
+  //       return 'bg-[#e6efb5]';
+  //     case 'pending':
+  //       return 'bg-[#E0F2F9]';
+  //     default:
+  //       return 'bg-lightWhite';
+  //   }
+  // };
 
   const renderStatusContent = (status) => {
     switch (status?.toLowerCase()) {
@@ -322,7 +356,7 @@ export default function SingleProject({ id }) {
                     {/* Task Section */}
                     <div className="mt-3">
                       <div className="px-1 py-2">
-                        <h2 className="text-[#000000] text-[21px] font-normal">
+                        <h2 className="text-[#000000] text-[21px] font-normal capitalize">
                           {projectDetails?.clientName}
                         </h2>
                       </div>
@@ -378,9 +412,12 @@ export default function SingleProject({ id }) {
                                   return (
                                     <React.Fragment key={index}>
                                       <tr
-                                        className={`${getRowColor(
-                                          task.taskStatus
-                                        )} text-black transition-all duration-200 border-b border-gray-300`}
+                                        className="text-black transition-all duration-200 border-b border-gray-300"
+                                        style={{
+                                          backgroundColor: getRowColor(
+                                            task.taskStatus
+                                          ),
+                                        }}
                                       >
                                         <td className="w-1/2 px-4 py-2 text-[12.5px] font-normal">
                                           {task.description || 'NA'}
