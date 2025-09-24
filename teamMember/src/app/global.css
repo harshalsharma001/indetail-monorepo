@@ -6,3 +6,8 @@
 body {
   font-family: "Figtree", "Helvetica Neue", sans-serif;
 }
+
+/* Hide scrollbar but keep scrolling */
+::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}

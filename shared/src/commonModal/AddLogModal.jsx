@@ -39,7 +39,11 @@ const AddLogModal = ({
     control,
     formState: { errors },
     watch,
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      date: new Date(),
+    },
+  });
 
   const modalRef = useRef(null);
   const descriptionRegister = register(
@@ -121,9 +125,9 @@ const AddLogModal = ({
       formData.append('projectId', projectId);
       formData.append('taskId', taskId);
 
-      const formattedDate = data.date
-        ? new Date(data.date).toISOString().split('T')[0]
-        : '';
+       const formattedDate = data.date
+      ? new Date(data.date).toISOString().split('T')[0]
+      : new Date().toISOString().split('T')[0]; 
 
       formData.append('date', formattedDate);
 
@@ -167,11 +171,10 @@ const AddLogModal = ({
     setValue('description', logDefaultData?.note);
 
     if (logDefaultData?.date) {
-    const savedDate = new Date(logDefaultData.date); // ✅ Convert to Date object
-    setSelectedDate(savedDate);                      // show in DatePicker
-    setValue('date', savedDate);                     // keep Date object in form
-  }
-
+      const savedDate = new Date(logDefaultData.date);
+      setSelectedDate(savedDate);
+      setValue('date', savedDate);
+    }
 
     // setValue('date', formatToYYYYMMDD(logDefaultData?.date));
     if (isShowMemberLog) {
@@ -357,7 +360,7 @@ const AddLogModal = ({
             <DatePicker
               selected={selectedDate}
               onChange={handleChange}
-              dateFormat="dd MMMM yyyy"
+              dateFormat="dd MMM yyyy"
               className="w-full h-[38px] bg-[#F3F3F3] rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
             />
           </div>

@@ -60,7 +60,7 @@ const ProgressBar = ({
             <span className="truncate">{userName}</span>
           </div>
         ) : (
-          <span className="text-[13px] font-normal text-[#000000]">
+          <span className="text-[13px] font-normal text-[#000000] capitalize">
             {title}
           </span>
         )}

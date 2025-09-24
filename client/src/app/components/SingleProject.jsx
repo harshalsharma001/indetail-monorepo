@@ -30,7 +30,6 @@ export default function SingleProject({ id }) {
 
   const [clientSettingColor, setClientSettingColor] = useState([]);
 
-  console.log('clientSettingColorclientSettingColor', clientSettingColor);
   const formatToDDMMYYYY = (dateString) => {
     if (!dateString) return '';
 
@@ -79,15 +78,13 @@ export default function SingleProject({ id }) {
   }, [pathname]);
 
   const handleClick = () => {
-    router.push('/');
+    router.back();
   };
 
   const getClientSetting = useCallback(async (clientId) => {
     try {
       setIsLoading(true);
       const response = await fetchClientSettings(clientId);
-
-      console.log('checksetting response', response);
 
       if (response?.code === STATUS_CODES.SUCCESS) {
         setClientSettingColor(response?.data?.colors);
@@ -167,10 +164,8 @@ export default function SingleProject({ id }) {
   ];
 
   const getRowColor = (status) => {
-    // Find the color object that matches the task status
     const colorObj = clientSettingColor.find((c) => c.key === status);
 
-    // Return the color if found, otherwise fallback to white
     return colorObj?.color || '';
   };
 
@@ -361,7 +356,7 @@ export default function SingleProject({ id }) {
                     {/* Task Section */}
                     <div className="mt-3">
                       <div className="px-1 py-2">
-                        <h2 className="text-[#000000] text-[21px] font-normal">
+                        <h2 className="text-[#000000] text-[21px] font-normal capitalize">
                           {projectDetails?.clientName}
                         </h2>
                       </div>
