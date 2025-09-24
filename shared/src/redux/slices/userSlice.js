@@ -61,7 +61,7 @@ const userSlice = createSlice({
     clearUserData: (state) => {
       state.userDetail = {};
       state.colors = {};
-      state.userDetail = {}
+      state.userDetail = {};
     },
 
     updateUserDetail: (state, action) => {
@@ -74,8 +74,6 @@ const userSlice = createSlice({
     updateColors: (state, action) => {
       state.colors = action.payload;
     },
-
-    
   },
   extraReducers: (builder) => {
     // Admin
@@ -118,7 +116,6 @@ const userSlice = createSlice({
       .addCase(fetchSettings.fulfilled, (state, { payload }) => {
         state.isLoading = false;
 
-        // ✅ Convert array -> object: { pending: "#b26924", inProgress: "#EA0600", ... }
         state.colors = Array.isArray(payload?.colors)
           ? payload.colors.reduce((acc, item) => {
               if (item.key && item.color) {
@@ -127,9 +124,6 @@ const userSlice = createSlice({
               return acc;
             }, {})
           : {};
-
-        // state.approvalTypes = payload?.approvalTypes || [];
-        // state.hourlyRate = payload?.hourlyRate || null;
       })
 
       .addCase(fetchSettings.rejected, (state) => {
