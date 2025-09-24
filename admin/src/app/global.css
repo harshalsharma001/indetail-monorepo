@@ -17,3 +17,9 @@ body {
 .react-datepicker-wrapper {
   width: 100%;
 }
+
+
+/* Hide scrollbar but keep scrolling */
+::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}

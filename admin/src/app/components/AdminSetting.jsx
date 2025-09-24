@@ -20,8 +20,11 @@ import HourlyRateTab from './settings/HourlyRateTab';
 import ColoursTab from './settings/ColoursTab';
 import ApprovalTypesTab from './settings/ApprovalTypesTab';
 import AddEditApprovalTypes from './settings/AddEditApprovalTypes';
+import { updateColors } from '../../../../shared/src/redux/slices/userSlice';
+import { useDispatch } from 'react-redux';
 
 export default function AdminSetting() {
+  const dispatch = useDispatch()
   
   const {
     register,
@@ -234,6 +237,17 @@ export default function AdminSetting() {
       const response = await saveColors(postData);
       if (response.code === STATUS_CODES.SUCCESS) {
         fetchSettings();
+
+         // ✅ Update Redux colors dynamically
+      const colorsObject = colors.reduce((acc, item) => {
+        if (item.key && item.color) {
+          acc[item.key] = item.color;
+        }
+        return acc;
+      }, {});
+      dispatch(updateColors(colorsObject));
+
+
         Toster('Colours saved successfully.', 'success');
         handleCloseModal();
       }
