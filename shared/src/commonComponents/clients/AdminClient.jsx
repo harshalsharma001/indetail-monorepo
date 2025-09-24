@@ -329,18 +329,18 @@ export default function AdminClient() {
                               ),
                           },
 
-                          {
-                            label: 'Add Client',
-                            icon: (
-                              <Image
-                                src={images.iconAddProject}
-                                alt="Add icon"
-                                width={14}
-                                height={14}
-                              />
-                            ),
-                            onClick: () => router.push(`/clients/add-client`),
-                          },
+                          // {
+                          //   label: 'Add Client',
+                          //   icon: (
+                          //     <Image
+                          //       src={images.iconAddProject}
+                          //       alt="Add icon"
+                          //       width={14}
+                          //       height={14}
+                          //     />
+                          //   ),
+                          //   onClick: () => router.push(`/clients/add-client`),
+                          // },
                           {
                             label: 'Delete',
                             icon: (
