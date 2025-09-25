@@ -1,12 +1,16 @@
 'use client';
 import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { fetchSettings } from '../redux/slices/userSlice';
 
 export default function SettingsInitializer() {
   const dispatch = useDispatch();
 
+  const userDetail = useSelector((state) => state.user.userDetail);
+
   useEffect(() => {
+    if (!userDetail || !userDetail?.type) return;
+
     dispatch(fetchSettings());
 
     const intervalId = setInterval(() => {
@@ -14,7 +18,8 @@ export default function SettingsInitializer() {
     }, 5 * 60 * 1000);
 
     return () => clearInterval(intervalId);
-  }, [dispatch]);
+  }, [dispatch, userDetail]);
 
   return null;
 }
+

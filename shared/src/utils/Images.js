@@ -26,6 +26,10 @@ import ProjectImg from '../../../admin/public/images/project.webp';
 import ClientImg from '../../../admin/public/images/client.webp';
 import TeamMemberImg from '../../../admin/public/images/teamMember.webp';
 import SettingImg from '../../../admin/public/images/setting.webp';
+import HoursImg from '../../../admin/public/images/hours.webp';
+
+
+
 
 // import { MdOutlineEditOff } from "react-icons/md";
 export const images = {
@@ -57,6 +61,7 @@ export const images = {
   SettingImg,
   TeamMemberImg,
   ClientImg,
+  HoursImg
 
   // MdOutlineEditOff
 };
