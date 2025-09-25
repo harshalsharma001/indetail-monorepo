@@ -1,4 +1,9 @@
-import { ContextProvider, Loader, ReduxProvider } from '@in-detail/shared';
+import {
+  ContextProvider,
+  Loader,
+  ReduxProvider,
+  SettingsInitializer,
+} from '@in-detail/shared';
 import './global.css';
 import { ToastContainer } from 'react-toastify';
 export const metadata = {
@@ -11,6 +16,7 @@ export default function RootLayout({ children }) {
       <body>
         <ReduxProvider>
           <ContextProvider>
+            <SettingsInitializer />
             <ToastContainer />
             <Loader />
             {children}

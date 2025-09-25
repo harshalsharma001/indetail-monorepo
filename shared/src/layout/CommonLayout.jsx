@@ -1,10 +1,8 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import ScrollToTop from '../commonComponents/scrollToTop';
 import CommonSidebar from './CommonSidebar';
 import CommonHeader from './CommonHeader';
-import { useDispatch } from 'react-redux';
-import { fetchSettings } from '../redux/slices/userSlice';
 
 function CommonLayout({ children }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);

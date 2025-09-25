@@ -1,10 +1,9 @@
 'use client';
-// import { deleteCookie } from "cookies-next";
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useState, useEffect, useRef, useCallback, useContext } from 'react';
 import { images } from '../utils/Images';
-import { clearUserData, fetchSettings } from '../redux/slices/userSlice';
+import { clearUserData } from '../redux/slices/userSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import { STATUS_MSG } from '../utils/statusMsg';
 import { STATUS_CODES } from '../utils/statusCode';
@@ -15,37 +14,12 @@ import Toster from '../utils/Toaster';
 
 export default function CommonHeader({ setIsSidebarOpen }) {
   const router = useRouter();
-
   const dispatch = useDispatch();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
   const { setIsLoading } = useContext(UserContext);
   const userDetail = useSelector((state) => state.user.userDetail);
   const userType = useSelector((state) => state.user.userDetail?.type);
-  const colors = useSelector((state) => state.user.colors);
-
-  // useEffect(() => {
-  //   if (!colors || Object.keys(colors).length === 0) {
-  //     dispatch(fetchSettings());
-  //   }
-
-  //   const intervalId = setInterval(() => {
-  //     dispatch(fetchSettings());
-  //   }, 5 * 60 * 1000);
-
-  //   return () => clearInterval(intervalId);
-  // }, [dispatch]);
-
-  useEffect(() => {
-    dispatch(fetchSettings());
-
-    // Keep refreshing every 5 minutes
-    const intervalId = setInterval(() => {
-      dispatch(fetchSettings());
-    }, 5 * 60 * 1000);
-
-    return () => clearInterval(intervalId);
-  }, [dispatch]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
