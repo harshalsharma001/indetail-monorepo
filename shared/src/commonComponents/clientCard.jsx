@@ -115,7 +115,7 @@ export default function ClientCard({
     //  Use fallback constant color
     if (key && statusFallbackMap[key]) return statusFallbackMap[key];
 
-    return '#ffffff'; 
+    return '#ffffff';
   };
 
   const renderStatusContent = (status, task) => {
@@ -1073,14 +1073,20 @@ export default function ClientCard({
                           ? task?.tm?.slice(0, 2)
                           : ''}
                       </td>
+
                       {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
-                      {task.invoice ?? 'NA'}
-                    </td> */}
-                      <td className="text-center px-4 py-2 text-[12px] font-medium">
                         {task.invoice
                           ? task.invoice
                           : task.estimate
                           ? task.estimate
+                          : task.taskApprovalTypeName}
+                      </td> */}
+
+                      <td className="text-center px-4 py-2 text-[12px] font-medium">
+                        {task.invoice
+                          ? `IN${task.invoice}`
+                          : task.estimate
+                          ? `CE${task.estimate}`
                           : task.taskApprovalTypeName}
                       </td>
                     </tr>

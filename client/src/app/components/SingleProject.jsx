@@ -452,8 +452,16 @@ export default function SingleProject({ id }) {
                                             : ''}
                                         </td>
 
-                                        <td className="text-center px-4 py-2 text-[12px] font-medium">
+                                        {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
                                           {task.invoice ?? 'NA'}
+                                        </td> */}
+
+                                        <td className="text-center px-4 py-2 text-[12px] font-medium">
+                                          {task.invoice
+                                            ? `IN${task.invoice}`
+                                            : task.estimate
+                                            ? `CE${task.estimate}`
+                                            : task.taskApprovalTypeName}
                                         </td>
                                       </tr>
 

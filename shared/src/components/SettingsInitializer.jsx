@@ -22,4 +22,3 @@ export default function SettingsInitializer() {
 
   return null;
 }
-

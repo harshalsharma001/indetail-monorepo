@@ -77,6 +77,7 @@ export { default as AddLogModal } from './commonModal/AddLogModal.jsx';
 
 export { default as SettingsInitializer } from './components/SettingsInitializer.jsx';
 
+export { default as HoursPage } from './commonComponents/HoursPage.jsx';
 
 export { default as NotFound } from './NotFound.jsx';
 
