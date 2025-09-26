@@ -13,7 +13,7 @@ import { useRouter } from 'next/navigation';
 import { useContext, useEffect, useState } from 'react';
 import { fetchAdminDashboardDetails } from '../../../../shared/src/services/APIClient';
 
-const AdminTeamMember = ({ memberId, monthYear, page }) => {
+const AdminTeamMember = ({ memberId, monthYear, page ,isShowMemberLog }) => {
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
   const [selectedMonth, setSelectedMonth] = useState(monthYear || '');
@@ -206,6 +206,7 @@ const AdminTeamMember = ({ memberId, monthYear, page }) => {
                     refreshDashboard={getAdminDashboardDetails}
                     memberId={memberId}
                     isProjectActive={project?.isActive}
+                      isShowMemberLog={isShowMemberLog}
                   />
                 ))
               )
