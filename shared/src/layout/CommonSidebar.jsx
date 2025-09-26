@@ -190,6 +190,16 @@ export default function CommonSidebar({ setIsOpen, isOpen }) {
               label="Projects"
               setIsOpen={setIsOpen}
             />
+
+            <NavLink
+              href="/hours"
+              matchPath="/hours"
+              icon={
+                <Image src={images.HoursImg} alt="Hours" className="w-5 h-5" />
+              }
+              label="Hours"
+              setIsOpen={setIsOpen}
+            />
             <NavLink
               href="/clients/clients-admin"
               matchPath="/clients"
@@ -201,16 +211,6 @@ export default function CommonSidebar({ setIsOpen, isOpen }) {
                 />
               }
               label="Clients"
-              setIsOpen={setIsOpen}
-            />
-
-            <NavLink
-              href="/hours"
-              matchPath="/hours"
-              icon={
-                <Image src={images.HoursImg} alt="Hours" className="w-5 h-5" />
-              }
-              label="Hours"
               setIsOpen={setIsOpen}
             />
           </>
