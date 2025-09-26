@@ -17,6 +17,6 @@ export default function Page() {
   const page = searchParams.get('page') || '1';
 
   return (
-    <AdminTeamMember memberId={memberId} monthYear={monthYear} page={page} />
+    <AdminTeamMember memberId={memberId} monthYear={monthYear} page={page} isShowMemberLog={true}  />
   );
 }

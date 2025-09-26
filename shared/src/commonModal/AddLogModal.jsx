@@ -32,6 +32,8 @@ const AddLogModal = ({
   isMember,
   isShowMemberLog,
 }) => {
+  const [taskMembersList, setTaskMembersList] = useState([]);
+
   const {
     register,
     setValue,
@@ -42,8 +44,16 @@ const AddLogModal = ({
   } = useForm({
     defaultValues: {
       date: new Date(),
+      MembersList: '',
     },
   });
+
+  // ⬇️ when members are loaded, set default
+  useEffect(() => {
+    if (taskMembersList?.length > 0) {
+      setValue('MembersList', taskMembersList[0]._id); // prefill with first member
+    }
+  }, [taskMembersList, setValue]);
 
   const modalRef = useRef(null);
   const descriptionRegister = register(
@@ -88,8 +98,8 @@ const AddLogModal = ({
     };
   }, []);
 
-  const [taskMembersList, setTaskMembersList] = useState([]);
   const { setIsLoading } = useContext(UserContext);
+
 
   const callFetchTaskMembers = useCallback(
     async (taskId) => {
@@ -125,9 +135,9 @@ const AddLogModal = ({
       formData.append('projectId', projectId);
       formData.append('taskId', taskId);
 
-       const formattedDate = data.date
-      ? new Date(data.date).toISOString().split('T')[0]
-      : new Date().toISOString().split('T')[0]; 
+      const formattedDate = data.date
+        ? new Date(data.date).toISOString().split('T')[0]
+        : new Date().toISOString().split('T')[0];
 
       formData.append('date', formattedDate);
 
@@ -456,11 +466,18 @@ const AddLogModal = ({
               render={({ field }) => (
                 <FormDropdown
                   label="Logged By"
-                  placeholder="Select Member"
+                  // placeholder="Select Member"
+                  // options={taskMembersList.map((val) => ({
+                  //   value: val._id,
+                  //   label: `${val.firstName} ${val.surname}`,
+                  // }))}
+
                   options={taskMembersList.map((val) => ({
                     value: val._id,
                     label: `${val.firstName} ${val.surname}`,
                   }))}
+                  value={field.value} 
+                  onChange={field.onChange} 
                   {...field}
                 />
               )}
