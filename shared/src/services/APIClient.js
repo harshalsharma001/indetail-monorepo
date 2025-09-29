@@ -52,6 +52,7 @@ import {
   ADMIN_DUPLICATE_PROJECT,
   ADMIN_FETCH_TASK_MEMBERS,
   FETCH_CLIENT_SETTING,
+  ADMIN_DASHBOARD_TASK_HOURS,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -608,6 +609,17 @@ export const fetchClientSettings = async (id) => {
     return response?.data || [];
   } catch (error) {
     console.error('Error fetching task members list:', error);
+    throw error;
+  }
+};
+
+
+export const fetchAdminTaskHours = async (params) => {
+  try {
+    const response = await getMethod(ADMIN_DASHBOARD_TASK_HOURS, params);
+    return response;
+  } catch (error) {
+    console.error('Error fetching admin dashboard list:', error);
     throw error;
   }
 };
