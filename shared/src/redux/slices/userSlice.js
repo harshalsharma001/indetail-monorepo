@@ -44,7 +44,7 @@ export const fetchSettings = createAsyncThunk(
     try {
       const response = await fetchSettingsAPI(true);
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
-        return response.data.data;
+        return response?.data?.data;
       }
       return rejectWithValue(response?.data);
     } catch (error) {
