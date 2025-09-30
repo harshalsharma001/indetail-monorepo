@@ -26,17 +26,14 @@ import {
   FETCH_MEMBER_CLIENT_LIST,
   CLIENT_PROJECTS,
   ADMIN_DASHBOARD_LIST,
-  ADMIN_DASHBOARD_MEMBER_DETAILS,
   ADMIN_ADD_NEW_TASK,
   ADMIN_SAVE_LOG_TIME,
   ADMIN_TASK_DETAILS,
   ADMIN_UPDATE_TASK,
   FETCH_MEMBER_DASHBOARD_LIST,
-  ADMIN_DELETE_TASK,
   MEMBER_ADD_NEW_TASK,
   MEMBER_UPDATE_TASK,
   MEMBER_TASK_DETAILS,
-  ADMIN_MEMBER_PROJECT_LIST,
   ADMIN_PROJECT_NOTES,
   MEMBER_FETCH_TASK,
   MEMBER_DELETE_TASK,
@@ -52,6 +49,8 @@ import {
   ADMIN_DUPLICATE_PROJECT,
   ADMIN_FETCH_TASK_MEMBERS,
   FETCH_CLIENT_SETTING,
+  MEMBER_TASK_HOURS,
+  ADMIN_TASK_HOURS,
 } from './APIEndPoints';
 import {
   deleteMethod,
@@ -608,6 +607,26 @@ export const fetchClientSettings = async (id) => {
     return response?.data || [];
   } catch (error) {
     console.error('Error fetching task members list:', error);
+    throw error;
+  }
+};
+
+export const fetchAdminTaskHours = async (params) => {
+  try {
+    const response = await getMethod(ADMIN_TASK_HOURS, params);
+    return response;
+  } catch (error) {
+    console.error('Error fetching admin dashboard list:', error);
+    throw error;
+  }
+};
+
+export const fetchMemberTaskHours = async (params) => {
+  try {
+    const response = await getMethod(MEMBER_TASK_HOURS, params);
+    return response;
+  } catch (error) {
+    console.error('Error fetching admin dashboard list:', error);
     throw error;
   }
 };

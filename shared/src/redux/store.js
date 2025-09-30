@@ -10,6 +10,8 @@ const rootReducer = combineReducers({
   user: userSlice,
 });
 
+
+
 const persistConfig = {
   key: "root",
   storage,

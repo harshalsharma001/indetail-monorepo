@@ -173,3 +173,13 @@ export const hasHtmlContent = (htmlString) => {
 
   return text?.length > 0;
 };
+
+export const formatDateLong = (dateStr) => {
+  if (!dateStr) return '';
+  const date = new Date(dateStr);
+  const weekday = date.toLocaleDateString('en-GB', { weekday: 'long' });
+  const day = date.getDate();
+  const month = date.toLocaleDateString('en-GB', { month: 'long' });
+  const year = date.getFullYear();
+  return `${weekday}, ${day} ${month} ${year}`;
+};

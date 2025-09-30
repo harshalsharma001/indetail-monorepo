@@ -47,6 +47,8 @@ export const ADMIN_DELETE_PROJECT_NOTE_FILES = `${ADMIN_BASE}/project/notes`;
 export const ADMIN_DUPLICATE_PROJECT = `${ADMIN_BASE}/project`;
 
 export const ADMIN_FETCH_TASK_MEMBERS = `${ADMIN_BASE}/task`;
+export const ADMIN_TASK_HOURS = `${ADMIN_BASE}/task/hours`;
+
 //==========member side apis==========
 const MEMBER_BASE = 'member';
 export const MEMBER_TASK_DETAILS = `${MEMBER_BASE}/task`;
@@ -69,11 +71,11 @@ export const MEMBER_PROJECTS_NOTES = `${MEMBER_BASE}/project`;
 export const MEMBER_PROJECTS_DETAILS = `${MEMBER_BASE}/project`;
 export const MEMBER_PROJECTS_LIST = `${MEMBER_BASE}/project`;
 
+export const MEMBER_TASK_HOURS = `${MEMBER_BASE}/task/hours`;
+
+
 //client side api======
 const CLIENT_BASE = '/client';
 export const CLIENT_PROJECTS = `${CLIENT_BASE}`;
 export const CLIENT_PROJECTS_DETAILS = `${CLIENT_BASE}/project`;
 export const FETCH_CLIENT_SETTING = `${CLIENT_BASE}`;
-
-
-
