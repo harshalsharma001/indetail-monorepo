@@ -13,7 +13,7 @@ import { useRouter } from 'next/navigation';
 import { useContext, useEffect, useState } from 'react';
 import { fetchAdminDashboardDetails } from '../../../../shared/src/services/APIClient';
 
-const AdminTeamMember = ({ memberId, monthYear, page ,isShowMemberLog }) => {
+const AdminTeamMember = ({ memberId, monthYear, page, isShowMemberLog }) => {
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
   const [selectedMonth, setSelectedMonth] = useState(monthYear || '');
@@ -24,14 +24,13 @@ const AdminTeamMember = ({ memberId, monthYear, page ,isShowMemberLog }) => {
   const [dashboardMemberData, setDashboardMemberData] = useState({});
 
   const handleMonthSelect = (value) => {
-
-     // If cleared (value is empty), use current month
-  if (!value) {
-    const today = new Date();
-    const month = today.getMonth() + 1; // 0-based
-    const year = today.getFullYear();
-    value = `${year}-${month.toString().padStart(2, '0')}`;
-  }
+    // If cleared (value is empty), use current month
+    if (!value) {
+      const today = new Date();
+      const month = today.getMonth() + 1; // 0-based
+      const year = today.getFullYear();
+      value = `${year}-${month.toString().padStart(2, '0')}`;
+    }
     setSelectedMonth(value);
 
     setCurrentPage(1);
@@ -206,7 +205,7 @@ const AdminTeamMember = ({ memberId, monthYear, page ,isShowMemberLog }) => {
                     refreshDashboard={getAdminDashboardDetails}
                     memberId={memberId}
                     isProjectActive={project?.isActive}
-                      isShowMemberLog={isShowMemberLog}
+                    isShowMemberLog={isShowMemberLog}
                   />
                 ))
               )
