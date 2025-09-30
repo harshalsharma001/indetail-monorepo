@@ -39,7 +39,8 @@ module.exports = {
         softRed:"#fa626b",
         navLinkColor:"#0A0A0A",
         navyBlue:"#0b5878",
-        lightWhite:"#F9F9F9"
+        lightWhite:"#F9F9F9",
+        lightGreyText:"#64748b"
 
       },
     },
