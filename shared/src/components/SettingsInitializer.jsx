@@ -7,9 +7,12 @@ export default function SettingsInitializer() {
   const dispatch = useDispatch();
 
   const userDetail = useSelector((state) => state.user.userDetail);
+  const userToken = useSelector((state) => state.user.userToken);
 
   useEffect(() => {
-    if (!userDetail || !userDetail?.type) return;
+    // if (!userDetail || !userDetail?.type) return;
+    if (!userToken || !userDetail || userDetail?.type !== PROJECT_TYPES.ADMIN)
+      return;
 
     dispatch(fetchSettings());
 

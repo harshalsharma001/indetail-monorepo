@@ -40,7 +40,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 const API_PROXY_URL = process.env.NEXT_PUBLIC_API_PROXY_URL;
 // Axios instance
 export const apiInstance = axios.create({
-  baseURL: API_PROXY_URL,
+  baseURL: API_BASE_URL,
   headers: {
     'api-key': process.env.NEXT_PUBLIC_API_KEY,
     'device-id': getDeviceId(),
