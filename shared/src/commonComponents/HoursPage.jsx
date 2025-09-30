@@ -4,14 +4,21 @@ import {
   CommonLayout,
   fetchMembersList,
   images,
+  PROJECT_TYPES,
   STATUS_CODES,
   UserContext,
 } from '@in-detail/shared';
 import Image from 'next/image';
 import { useCallback, useContext, useEffect, useState } from 'react';
 import HoursChart from './HoursChart';
-import Select from 'react-select';
-import { fetchAdminTaskHours } from '../services/APIClient';
+import Select, { components } from 'react-select';
+import {
+  fetchAdminTaskHours,
+  fetchMemberTaskHours,
+} from '../services/APIClient';
+import { FiUsers } from 'react-icons/fi';
+import { RiUser3Line } from 'react-icons/ri';
+import { useSelector } from 'react-redux';
 
 export default function HoursPage() {
   const today = new Date();
@@ -22,16 +29,15 @@ export default function HoursPage() {
   const [selectedMonth, setSelectedMonth] = useState(currentMonth);
   const [teamMembers, setTeamMembers] = useState([]);
   const { setIsLoading } = useContext(UserContext);
-
-  const [selectedMember, setSelectedMember] = useState('combined');
+  const [selectedMember, setSelectedMember] = useState('Combined Team Hours');
   const [days, setDays] = useState([]);
   const [dailyBilable, setDailyBilable] = useState(null);
   const [totalBilable, setTotalBilable] = useState(null);
   const [totalLogged, setTotalLogged] = useState(null);
   const [totalVariance, setTotalVariance] = useState(null);
 
-
-
+  const userType = useSelector((state) => state.user.userDetail?.type);
+  const isAdmin = userType === PROJECT_TYPES.ADMIN;
 
   const handleMonthSelect = (value) => {
     if (!value) {
@@ -41,17 +47,9 @@ export default function HoursPage() {
     }
   };
 
-  const data = Array.from({ length: 15 }, (_, i) => {
-    const day = i + 1;
-    return {
-      date: `2025-08-${day.toString().padStart(2, '0')}`,
-      logged: Math.floor(Math.random() * 10) + 1, // random 1-10 hrs
-      billable: Math.floor(Math.random() * 10) + 1, // random 1-10 hrs
-    };
-  });
-
   // fetch members list
   const getMembersList = useCallback(async () => {
+    if (!isAdmin) return;
     try {
       setIsLoading(true);
 
@@ -77,24 +75,33 @@ export default function HoursPage() {
   }, [getMembersList]);
 
   const memberOptions = [
-    { value: 'all', label: 'Combined Team Hours' }, // custom option first
-    ...teamMembers.map((member) => ({
-      value: member.memberId, // change key name as per your API
-      label: `${member.firstName} ${member.surname}`, // full name
+    { value: '', label: 'Combined Team Hours' },
+    ...teamMembers?.map((member) => ({
+      value: member.memberId,
+      label: `${member.firstName} ${member.surname}`,
     })),
   ];
 
   const getAdminTaskHours = async () => {
     try {
       setIsLoading(true);
+
       const params = {
         monthYear: selectedMonth,
-        // memberId: "",
+        ...(selectedMember?.value !== 'combined' && selectedMember?.value
+          ? { memberId: selectedMember.value }
+          : {}),
       };
-      const response = await fetchAdminTaskHours(params);
-      if (response?.data?.code === STATUS_CODES.SUCCESS) {
-        console.log('check response', response?.data?.data);
 
+      let response;
+
+      if (userType === PROJECT_TYPES.ADMIN) {
+        response = await fetchAdminTaskHours(params);
+      } else {
+        response = await fetchMemberTaskHours(params);
+      }
+
+      if (response?.data?.code === STATUS_CODES.SUCCESS) {
         setDays(response?.data?.data?.days);
         setDailyBilable(response?.data?.data?.dailyBillableAverage);
         setTotalBilable(response?.data?.data?.totalBillable);
@@ -113,17 +120,43 @@ export default function HoursPage() {
     if (selectedMonth) {
       getAdminTaskHours();
     }
-  }, [selectedMonth]);
+  }, [selectedMonth, selectedMember]);
+
+  // Custom option with icon
+  const CustomOption = (props) => {
+    const Icon = props.label === 'Combined Team Hours' ? FiUsers : RiUser3Line;
+
+    return (
+      <components.Option {...props}>
+        <div className="flex items-center gap-2">
+          <Icon />
+          <span>{props.label}</span>
+        </div>
+      </components.Option>
+    );
+  };
+
+  // Custom selected value with icon
+  const CustomSingleValue = (props) => {
+    const Icon =
+      props.data.label === 'Combined Team Hours' ? FiUsers : RiUser3Line;
+
+    return (
+      <components.SingleValue {...props}>
+        <div className="flex items-center gap-2">
+          <Icon />
+          <span>{props.data.label}</span>
+        </div>
+      </components.SingleValue>
+    );
+  };
 
   return (
     <CommonLayout>
       <div className="mx-auto w-full">
         <div className="flex w-full px-3 sm:px-8">
           <div className="mt-3 w-full  flex justify-between items-center">
-            <div
-              className="sm:text-[28px] text-[20px] text-black !font-helvetica"
-              style={{ fontWeight: 400 }}
-            >
+            <div className="sm:text-[28px] text-[30px] text-black font-bold">
               Team Hours Overview
             </div>
 
@@ -153,16 +186,21 @@ export default function HoursPage() {
                 />
               </div>
 
-              <div className="w-64 ml-3">
-                <Select
-                  options={memberOptions}
-                  value={selectedMember}
-                  onChange={setSelectedMember}
-                  // isLoading={isLoading}
-                  placeholder="Combined Team Hours"
-                  isClearable
-                />
-              </div>
+              {isAdmin && (
+                <div className="w-64 ml-3">
+                  <Select
+                    options={memberOptions}
+                    value={selectedMember}
+                    onChange={setSelectedMember}
+                    placeholder="Combined Team Hours"
+                    isClearable={false}
+                    components={{
+                      Option: CustomOption,
+                      SingleValue: CustomSingleValue,
+                    }}
+                  />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -174,6 +212,8 @@ export default function HoursPage() {
             totalBilable={totalBilable}
             totalLogged={totalLogged}
             totalVariance={totalVariance}
+            selectedMonth={selectedMonth}
+            selectedMember={selectedMember}
           />
         </div>
       </div>
