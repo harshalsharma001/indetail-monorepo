@@ -3,7 +3,7 @@ import React from 'react';
 const ColoursTab = ({ colors, onColorChange, onSave, onCancel }) => {
   return (
     <div className="bg-nuteralGrey rounded-md mt-3 grid grid-cols-12">
-      <div className="col-span-12 md:col-span-5">
+      <div className="col-span-12 lg:col-span-5 md:col-span-12">
         {colors?.map((colours, idx) => (
           <div
             key={idx}
