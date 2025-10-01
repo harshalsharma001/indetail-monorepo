@@ -1,5 +1,12 @@
-import React from 'react';
-import { BarChart, Bar, XAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import React, { useState } from 'react';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  Tooltip,
+  ResponsiveContainer,
+  Cell,
+} from 'recharts';
 import {
   formatDate,
   formatDateLong,
@@ -18,6 +25,8 @@ const HoursChart = ({
   selectedMonth,
   selectedMember,
 }) => {
+  const [hoveredIndex, setHoveredIndex] = useState(null);
+
   const userType = useSelector((state) => state.user.userDetail?.type);
   const isAdmin = userType === PROJECT_TYPES.ADMIN;
 
@@ -27,7 +36,8 @@ const HoursChart = ({
     return h + m / 60;
   };
 
-  const chartData = days.map((d) => ({
+  const chartData = days.map((d, index) => ({
+    index,
     day: new Date(d.date).getDate(),
     logged: timeToHours(d.logged),
     billable: timeToHours(d.billable),
@@ -38,6 +48,7 @@ const HoursChart = ({
       className="p-6 bg-white rounded shadow border mt-6"
       style={{ borderColor: '#e2e8f0' }}
     >
+      {/* Header */}
       <div className="mb-4">
         <h2 className="font-semibold text-[24px] mb-1 text-[#020817] flex items-center gap-2">
           <Image src={images.HoursImg} alt="Hours" className="w-5 h-5" />
@@ -54,24 +65,30 @@ const HoursChart = ({
           Daily Average - {totalBilable} Hours {isAdmin && '(All Team Members)'}
         </p>
 
+        {/* Chart */}
         <div style={{ width: '100%', height: 300 }}>
           <ResponsiveContainer>
             <BarChart
               data={chartData}
               margin={{ top: 20, right: 10, left: 0, bottom: 5 }}
+              onMouseLeave={() => setHoveredIndex(null)}
+              onMouseMove={(state) => {
+                if (state && typeof state.activeTooltipIndex === 'number') {
+                  setHoveredIndex(state.activeTooltipIndex);
+                }
+              }}
+              cursor={{ fill: 'rgba(34, 122, 54, 0.2)' }}
             >
               <XAxis dataKey="day" tick={{ fontSize: 12, fill: '#64748b' }} />
 
               <Tooltip
-                cursor={{ fill: 'transparent' }}
+                cursor={{ fill: '#f0f0f0' }}
                 content={({ active, payload, label }) => {
                   if (!active || !payload || !payload.length) return null;
-
                   const billableData = payload.find(
                     (p) => p.dataKey === 'billable'
                   );
                   if (!billableData) return null;
-
                   return (
                     <div
                       style={{
@@ -93,9 +110,23 @@ const HoursChart = ({
 
               <Bar
                 dataKey="billable"
-                fill="#217093"
-                activeBar={{ fill: '#3182a3' }}
-              />
+                onMouseOver={(data, index) => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
+                {chartData.map((entry, index) => {
+                  const date = new Date(days[index].date);
+                  const dayOfWeek = date.getDay();
+                  const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+
+                  return (
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={isWeekend ? '#F97316' : '#217093'}
+                      cursor={hoveredIndex === index ? 'pointer' : 'default'}
+                    />
+                  );
+                })}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -103,7 +134,7 @@ const HoursChart = ({
 
       {/* Table */}
       <div className="overflow-x-auto">
-        <table className="min-w-full ">
+        <table className="min-w-full">
           <thead className="bg-bluePrimary text-white font-medium text-[12px]">
             <tr>
               <th className="py-2 px-4 text-left rounded-tl-md">Date</th>
@@ -112,23 +143,25 @@ const HoursChart = ({
               <th className="py-2 px-4 text-right rounded-tr-md">Variance</th>
             </tr>
           </thead>
-          <tbody className="border border-gray-200 rounded-bl-md  rounded-br-md">
+          <tbody className="border border-gray-200 rounded-bl-md rounded-br-md">
             {days?.map((d, index) => (
               <tr
                 key={index}
-                className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}
+                className={`cursor-pointer transition-colors ${
+                  hoveredIndex === index ? 'bg-[#f0f0f0]' : ''
+                }`}
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
               >
                 <td className="py-2 px-4 text-[12px] font-medium">
                   {formatDateLong(d.date)}
                 </td>
-
                 <td className="py-2 px-4 text-right text-[12px] font-medium">
                   {d.logged}
                 </td>
                 <td className="py-2 px-4 text-right text-[12px] font-medium">
                   {d.billable}
                 </td>
-
                 <td
                   className={`px-4 py-2 text-right text-[12px] font-medium ${
                     index === days.length - 1 ? 'rounded-br-lg' : ''
@@ -151,7 +184,6 @@ const HoursChart = ({
               Total Logged Hours
             </span>
           </div>
-
           <div className="flex flex-col items-center p-4 w-1/3">
             <span className="text-xl font-bold text-[#16A34A]">
               {totalBilable}
@@ -160,12 +192,10 @@ const HoursChart = ({
               Total Billable Hours
             </span>
           </div>
-
           <div className="flex flex-col items-center bg-white p-4 w-1/3">
             <span className={`text-xl font-bold ${returnColor(totalVariance)}`}>
               {totalVariance || '00:00'}
             </span>
-
             <span className="text-[12px] text-lightGreyText">
               Total Variance
             </span>
