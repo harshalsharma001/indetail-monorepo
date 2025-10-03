@@ -11,3 +11,38 @@ body {
 ::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
+
+.react-datepicker {
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.react-datepicker__month-container {
+  padding: 0.5rem;
+}
+
+.react-datepicker__day--selected {
+  background-color: #2563eb;
+  color: white;
+}
+
+.react-datepicker__day:hover {
+  background-color: #e0e7ff;
+  border-radius: 0.25rem;
+}
+
+.react-datepicker__input-container input {
+  cursor: pointer !important;
+  user-select: none;
+}
+
+.react-datepicker__navigation--previous {
+  left: 2px;
+  top: 7px !important;
+}
+
+.react-datepicker__navigation-icon--next {
+  left: -2px;
+  top: 7px !important;
+}
