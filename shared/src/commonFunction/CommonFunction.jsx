@@ -183,3 +183,17 @@ export const formatDateLong = (dateStr) => {
   const year = date.getFullYear();
   return `${weekday}, ${day} ${month} ${year}`;
 };
+
+  // Convert "YYYY-MM" → Date
+ export const parseToDate = (val) => {
+    if (!val) return null;
+    const [year, month] = val.split('-');
+    return new Date(Number(year), Number(month) - 1);
+  };
+
+  // Convert Date → "YYYY-MM"
+ export const formatToValue = (date) => {
+    if (!date) return '';
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    return `${date.getFullYear()}-${month}`;
+  };

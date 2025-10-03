@@ -9,7 +9,7 @@ import {
   UserContext,
 } from '@in-detail/shared';
 import Image from 'next/image';
-import { useCallback, useContext, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import HoursChart from './HoursChart';
 import Select, { components } from 'react-select';
 import {
@@ -19,12 +19,15 @@ import {
 import { FiUsers } from 'react-icons/fi';
 import { RiUser3Line } from 'react-icons/ri';
 import { useSelector } from 'react-redux';
+import DatePicker from 'react-datepicker';
+import { formatToValue, parseToDate } from '../commonFunction/CommonFunction';
 
 export default function HoursPage() {
   const today = new Date();
   const currentMonth = `${today.getFullYear()}-${(today.getMonth() + 1)
     .toString()
     .padStart(2, '0')}`;
+  const datePickerRef = useRef(null);
 
   const [selectedMonth, setSelectedMonth] = useState(currentMonth);
   const [teamMembers, setTeamMembers] = useState([]);
@@ -161,7 +164,7 @@ export default function HoursPage() {
             </div>
 
             <div className="flex">
-              <div
+              {/* <div
                 className="flex flex-col relative"
                 onClick={() =>
                   document.getElementById('month-input')?.showPicker?.()
@@ -184,7 +187,34 @@ export default function HoursPage() {
                   onChange={(e) => handleMonthSelect(e.target.value)}
                   className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
                 />
+              </div> */}
+
+                     <div className="relative flex flex-col">
+              <DatePicker
+                ref={datePickerRef}
+                selected={parseToDate(selectedMonth)}
+                onChange={(date) => handleMonthSelect(formatToValue(date))}
+                dateFormat="MMMM yyyy"
+                showMonthYearPicker
+                placeholderText="Select Month"
+                onKeyDown={(e) => e.preventDefault()}
+                todayButton="This Month"
+                className="w-full h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150"
+              />
+
+              <div
+                className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
+                onClick={() => datePickerRef.current.setOpen(true)}
+              >
+                <Image
+                  src={images.iconDropdownCalendar}
+                  alt="dropdown icon"
+                  width={11}
+                  height={9}
+                  className="flex-shrink-0"
+                />
               </div>
+            </div>
 
               {isAdmin && (
                 <div className="w-64 ml-3">
