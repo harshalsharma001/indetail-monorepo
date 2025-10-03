@@ -10,12 +10,16 @@ import {
 } from '@in-detail/shared';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { fetchAdminDashboardDetails } from '../../../../shared/src/services/APIClient';
+import DatePicker from 'react-datepicker';
+import { formatToValue, parseToDate } from '../../../../shared/src/commonFunction/CommonFunction';
 
 const AdminTeamMember = ({ memberId, monthYear, page, isShowMemberLog }) => {
   const { setIsLoading } = useContext(UserContext);
   const router = useRouter();
+    const datePickerRef = useRef(null);
+  
   const [selectedMonth, setSelectedMonth] = useState(monthYear || '');
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -113,7 +117,7 @@ const AdminTeamMember = ({ memberId, monthYear, page, isShowMemberLog }) => {
               </h1>
 
               <div className="flex justify-between items-center">
-                <div
+                {/* <div
                   className="flex flex-col relative"
                   onClick={() =>
                     document.getElementById('month-input')?.showPicker?.()
@@ -136,19 +140,34 @@ const AdminTeamMember = ({ memberId, monthYear, page, isShowMemberLog }) => {
                     onChange={(e) => handleMonthSelect(e.target.value)}
                     className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
                   />
-                  {/* {selectedMonth ? (
-                    <input
-                      id="month-input"
-                      type="month"
-                      value={selectedMonth}
-                      onChange={(e) => {
-                        handleMonthSelect(e.target.value);
-                      }}
-                      className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal  border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
+                
+                </div> */}
+
+                <div className="relative flex flex-col">
+                  <DatePicker
+                    ref={datePickerRef}
+                    selected={parseToDate(selectedMonth)}
+                    onChange={(date) => handleMonthSelect(formatToValue(date))}
+                    dateFormat="MMMM yyyy"
+                    showMonthYearPicker
+                    placeholderText="Select Month"
+                    onKeyDown={(e) => e.preventDefault()}
+                    todayButton="This Month"
+                    className="w-full h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150"
+                  />
+
+                  <div
+                    className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
+                    onClick={() => datePickerRef.current.setOpen(true)}
+                  >
+                    <Image
+                      src={images.iconDropdownCalendar}
+                      alt="dropdown icon"
+                      width={11}
+                      height={9}
+                      className="flex-shrink-0"
                     />
-                  ) : (
-                    ''
-                  )} */}
+                  </div>
                 </div>
 
                 <div

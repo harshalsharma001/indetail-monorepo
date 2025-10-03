@@ -1,5 +1,5 @@
 'use client';
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import {
   CommonLayout,
   images,
@@ -9,8 +9,15 @@ import {
 } from '@in-detail/shared';
 import { UserContext, STATUS_CODES } from '@in-detail/shared';
 import { fetchAdminDashboardList } from '../../../../shared/src/services/APIClient';
-import { formatDate } from '../../../../shared/src/commonFunction/CommonFunction';
+import {
+  formatDate,
+  formatToValue,
+  parseToDate,
+} from '../../../../shared/src/commonFunction/CommonFunction';
 import Image from 'next/image';
+
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 
 export default function Dashboard() {
   const { setIsLoading } = useContext(UserContext);
@@ -21,6 +28,7 @@ export default function Dashboard() {
     memberList: [],
   });
 
+  const datePickerRef = useRef(null);
   const [selectedMonth, setSelectedMonth] = useState();
 
   const [limit] = useState(50);
@@ -96,10 +104,9 @@ export default function Dashboard() {
   ];
 
   const handleMonthSelect = (value) => {
-    // If cleared (value is empty), use current month
     if (!value) {
       const today = new Date();
-      const month = today.getMonth() + 1; 
+      const month = today.getMonth() + 1;
       const year = today.getFullYear();
       value = `${year}-${month.toString().padStart(2, '0')}`;
     }
@@ -119,13 +126,23 @@ export default function Dashboard() {
               {selectedMonth && formatDate(selectedMonth)} Team Timesheet
             </div>
 
-            <div
-              className="flex flex-col relative"
-              onClick={() =>
-                document.getElementById('month-input')?.showPicker?.()
-              }
-            >
-              <div className="pointer-events-none absolute bg-[#F0F0F0] h-[20px] w-[20px] top-[10px] right-[12px] flex justify-center items-center">
+            <div className="relative flex flex-col">
+              <DatePicker
+                ref={datePickerRef}
+                selected={parseToDate(selectedMonth)}
+                onChange={(date) => handleMonthSelect(formatToValue(date))}
+                dateFormat="MMMM yyyy"
+                showMonthYearPicker
+                placeholderText="Select Month"
+                onKeyDown={(e) => e.preventDefault()}
+                todayButton="This Month"
+                className="w-full h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150"
+              />
+
+              <div
+                className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
+                onClick={() => datePickerRef.current.setOpen(true)}
+              >
                 <Image
                   src={images.iconDropdownCalendar}
                   alt="dropdown icon"
@@ -134,14 +151,6 @@ export default function Dashboard() {
                   className="flex-shrink-0"
                 />
               </div>
-
-              <input
-                id="month-input"
-                type="month"
-                value={selectedMonth || ''}
-                onChange={(e) => handleMonthSelect(e.target.value)}
-                className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
-              />
             </div>
           </div>
         </div>

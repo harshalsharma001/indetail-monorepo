@@ -30,6 +30,8 @@ const HoursChart = ({
   const userType = useSelector((state) => state.user.userDetail?.type);
   const isAdmin = userType === PROJECT_TYPES.ADMIN;
 
+  const colors = useSelector((state) => state.user.colors);
+
   const timeToHours = (time) => {
     if (!time) return 0;
     const [h, m] = time.split(':').map(Number);
@@ -108,6 +110,31 @@ const HoursChart = ({
                 }}
               />
 
+              {/* <Bar
+                dataKey="billable"
+                onMouseOver={(data, index) => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
+                {chartData.map((entry, index) => {
+                  const date = new Date(days[index].date);
+                  const dayOfWeek = date.getDay();
+                  const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+
+                  // Use latest colors from Redux
+                  const fillColor = isWeekend
+                    ? colors.weekendBar
+                    : colors.weekdaysBar;
+                  return (
+                    <Cell
+                      key={`cell-${index}-${fillColor}`}
+                      fill={fillColor}
+                      // fill={isWeekend ? '#F97316' : '#217093'}
+                      cursor={hoveredIndex === index ? 'pointer' : 'default'}
+                    />
+                  );
+                })}
+              </Bar> */}
+
               <Bar
                 dataKey="billable"
                 onMouseOver={(data, index) => setHoveredIndex(index)}
@@ -118,11 +145,21 @@ const HoursChart = ({
                   const dayOfWeek = date.getDay();
                   const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
 
+                  const fillColor = isWeekend
+                    ? colors.weekendBar
+                    : colors.weekdaysBar;
+
                   return (
                     <Cell
-                      key={`cell-${index}`}
-                      fill={isWeekend ? '#F97316' : '#217093'}
-                      cursor={hoveredIndex === index ? 'pointer' : 'default'}
+                      key={`cell-${index}-${fillColor}`}
+                      fill={fillColor}
+                      cursor="pointer"
+                      stroke={
+                        hoveredIndex === index
+                          ? 'rgba(128,128,128,0.2)'
+                          : 'none'
+                      }
+                      strokeWidth={hoveredIndex === index ? 10 : 0}
                     />
                   );
                 })}
@@ -147,11 +184,16 @@ const HoursChart = ({
             {days?.map((d, index) => (
               <tr
                 key={index}
+                onMouseEnter={() => setHoveredIndex(index)} // <-- update hoveredIndex
+                onMouseLeave={() => setHoveredIndex(null)}
                 className={`cursor-pointer transition-colors ${
                   hoveredIndex === index ? 'bg-[#f0f0f0]' : ''
                 }`}
-                onMouseEnter={() => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
+                // className={`cursor-pointer transition-colors ${
+                //   hoveredIndex === index ? 'bg-[#f0f0f0]' : ''
+                // }`}
+                // onMouseEnter={() => setHoveredIndex(index)}
+                // onMouseLeave={() => setHoveredIndex(null)}
               >
                 <td className="py-2 px-4 text-[12px] font-medium">
                   {formatDateLong(d.date)}
