@@ -16,8 +16,11 @@ import {
 } from '../../../../shared/src/commonFunction/CommonFunction';
 import Image from 'next/image';
 
-import DatePicker from 'react-datepicker';
-import 'react-datepicker/dist/react-datepicker.css';
+// import DatePicker from 'react-datepicker';
+// import 'react-datepicker/dist/react-datepicker.css';
+import { DatePicker } from 'antd';
+import dayjs from 'dayjs';
+import 'antd/dist/reset.css';
 
 export default function Dashboard() {
   const { setIsLoading } = useContext(UserContext);
@@ -28,6 +31,7 @@ export default function Dashboard() {
     memberList: [],
   });
 
+  const { MonthPicker } = DatePicker;
   const datePickerRef = useRef(null);
   const [selectedMonth, setSelectedMonth] = useState();
 
@@ -103,15 +107,19 @@ export default function Dashboard() {
     },
   ];
 
-  const handleMonthSelect = (value) => {
-    if (!value) {
+ 
+  const handleMonthSelect = (date) => {
+    if (!date) {
       const today = new Date();
       const month = today.getMonth() + 1;
       const year = today.getFullYear();
-      value = `${year}-${month.toString().padStart(2, '0')}`;
+      date = `${year}-${month.toString().padStart(2, '0')}`;
+    } else {
+      date = dayjs(date).format('YYYY-MM');
     }
-    setSelectedMonth(value);
-    setCurrentPage(1);
+
+    setSelectedMonth(date);
+    // setCurrentPage(1);
   };
 
   return (
@@ -126,7 +134,7 @@ export default function Dashboard() {
               {selectedMonth && formatDate(selectedMonth)} Team Timesheet
             </div>
 
-            <div className="relative flex flex-col">
+            {/* <div className="relative flex flex-col">
               <DatePicker
                 ref={datePickerRef}
                 selected={parseToDate(selectedMonth)}
@@ -142,6 +150,34 @@ export default function Dashboard() {
               <div
                 className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
                 onClick={() => datePickerRef.current.setOpen(true)}
+              >
+                <Image
+                  src={images.iconDropdownCalendar}
+                  alt="dropdown icon"
+                  width={11}
+                  height={9}
+                  className="flex-shrink-0"
+                />
+              </div>
+            </div> */}
+
+            <div className="relative flex flex-col">
+              <DatePicker
+                ref={datePickerRef}
+                picker="month"
+                onChange={handleMonthSelect}
+                placeholder="Select Month"
+                format="MMMM YYYY"
+                value={selectedMonth ? dayjs(selectedMonth, 'YYYY-MM') : null}
+                suffixIcon={null}
+                className="w-[200px] sm:w-[220px] h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] 
+      text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 
+      hover:bg-gray-100 transition-colors duration-150"
+              />
+
+              <div
+                className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
+                onClick={() => datePickerRef.current.focus()}
               >
                 <Image
                   src={images.iconDropdownCalendar}

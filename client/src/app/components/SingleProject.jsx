@@ -2,7 +2,13 @@
 
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import React, { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { images } from '../../../../shared/src/utils/Images';
 import {
   CommonBrief,
@@ -16,8 +22,10 @@ import {
   fetchClientProjectDetails,
   fetchClientSettings,
 } from '../../../../shared/src/services/APIClient';
-import DatePicker from 'react-datepicker';
-import { formatToValue, parseToDate } from '../../../../shared/src/commonFunction/CommonFunction';
+
+import { DatePicker } from 'antd';
+import dayjs from 'dayjs';
+import 'antd/dist/reset.css';
 
 export default function SingleProject({ id }) {
   const projectId = id;
@@ -36,17 +44,10 @@ export default function SingleProject({ id }) {
   const formatToDDMMYYYY = (dateString) => {
     if (!dateString) return '';
 
-    const date = new Date(dateString);
+    const date = dayjs(dateString);
+    if (!date.isValid()) return '';
 
-    // Ensure it's a valid date
-    if (isNaN(date.getTime())) return '';
-
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = date.getFullYear();
-
-    // return `${day}-${month}-${year}`;
-    return `${day}/${month}/${year}`;
+    return date.format('YYYY-MM');
   };
 
   const returnColor = (value) => {
@@ -65,17 +66,6 @@ export default function SingleProject({ id }) {
     const month = String(now.getMonth() + 1).padStart(2, '0');
     setSelectedMonth(`${year}-${month}`);
   }, []);
-
-  const handleMonthSelect = (value) => {
-    // If cleared (value is empty), use current month
-    if (!value) {
-      const today = new Date();
-      const month = today.getMonth() + 1;
-      const year = today.getFullYear();
-      value = `${year}-${month.toString().padStart(2, '0')}`;
-    }
-    setSelectedMonth(value);
-  };
 
   const pathname = usePathname();
 
@@ -122,13 +112,9 @@ export default function SingleProject({ id }) {
           setHeaderData(response?.data?.data?.headerData);
           setProjectDetails(projectData);
 
-          // Fetch settings with clientId from project details
           if (projectData?.clientId) {
             getClientSetting(projectData.clientId);
           }
-
-          // setHeaderData(response?.data?.data?.headerData);
-          // setProjectDetails(response?.data?.data?.timesheetData);
         } else if (response?.data?.code === STATUS_CODES.INVALID_CLIENT_LINK) {
           router.push('/');
         } else {
@@ -178,17 +164,6 @@ export default function SingleProject({ id }) {
 
     return colorObj?.color || '';
   };
-
-  // const getRowColor = (status) => {
-  //   switch (status) {
-  //     case 'completed':
-  //       return 'bg-[#e6efb5]';
-  //     case 'pending':
-  //       return 'bg-[#E0F2F9]';
-  //     default:
-  //       return 'bg-lightWhite';
-  //   }
-  // };
 
   const renderStatusContent = (status) => {
     switch (status?.toLowerCase()) {
@@ -278,57 +253,37 @@ export default function SingleProject({ id }) {
                   </div>
 
                   {projectDetails?.projectType == 'repeating' && (
-                    // <div
-                    //   className="flex flex-col relative"
-                    //   onClick={() =>
-                    //     document.getElementById('month-input')?.showPicker?.()
-                    //   }
-                    // >
-                    //   <div className="pointer-events-none absolute bg-[#F0F0F0] h-[20px] w-[20px] top-[10px] right-[12px] flex justify-center items-center">
-                    //     <Image
-                    //       src={images.iconDropdownCalendar}
-                    //       alt="dropdown icon"
-                    //       width={11}
-                    //       height={9}
-                    //       className="flex-shrink-0"
-                    //     />
-                    //   </div>
+                    <div className="relative flex flex-col">
+                      <DatePicker
+                        ref={datePickerRef}
+                        picker="month"
+                        onChange={(date) => {
+                          setSelectedMonth(date ? date.format('YYYY-MM') : '');
+                        }}
+                        placeholder="Select Month"
+                        format="MMMM YYYY"
+                        value={
+                          selectedMonth ? dayjs(selectedMonth, 'YYYY-MM') : null
+                        }
+                        suffixIcon={null}
+                        className="w-[200px] sm:w-[220px] h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] 
+                          text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 
+                        hover:bg-gray-100 transition-colors duration-150"
+                      />
 
-                    //   <input
-                    //     id="month-input"
-                    //     type="month"
-                    //     value={selectedMonth || ''}
-                    //     onChange={(e) => handleMonthSelect(e.target.value)}
-                    //     className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
-                    //   />
-                    // </div>
-
-                      <div className="relative flex flex-col">
-              <DatePicker
-                ref={datePickerRef}
-                selected={parseToDate(selectedMonth)}
-                onChange={(date) => handleMonthSelect(formatToValue(date))}
-                dateFormat="MMMM yyyy"
-                showMonthYearPicker
-                placeholderText="Select Month"
-                onKeyDown={(e) => e.preventDefault()}
-                todayButton="This Month"
-                className="w-full h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150"
-              />
-
-              <div
-                className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
-                onClick={() => datePickerRef.current.setOpen(true)}
-              >
-                <Image
-                  src={images.iconDropdownCalendar}
-                  alt="dropdown icon"
-                  width={11}
-                  height={9}
-                  className="flex-shrink-0"
-                />
-              </div>
-            </div>
+                      <div
+                        className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
+                        onClick={() => datePickerRef.current.setOpen(true)}
+                      >
+                        <Image
+                          src={images.iconDropdownCalendar}
+                          alt="dropdown icon"
+                          width={11}
+                          height={9}
+                          className="flex-shrink-0"
+                        />
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>

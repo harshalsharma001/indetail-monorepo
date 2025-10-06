@@ -19,8 +19,11 @@ import {
 import { FiUsers } from 'react-icons/fi';
 import { RiUser3Line } from 'react-icons/ri';
 import { useSelector } from 'react-redux';
-import DatePicker from 'react-datepicker';
+// import DatePicker from 'react-datepicker';
 import { formatToValue, parseToDate } from '../commonFunction/CommonFunction';
+import { DatePicker } from 'antd';
+import dayjs from 'dayjs';
+import 'antd/dist/reset.css';
 
 export default function HoursPage() {
   const today = new Date();
@@ -42,11 +45,20 @@ export default function HoursPage() {
   const userType = useSelector((state) => state.user.userDetail?.type);
   const isAdmin = userType === PROJECT_TYPES.ADMIN;
 
-  const handleMonthSelect = (value) => {
-    if (!value) {
+  // const handleMonthSelect = (value) => {
+  //   if (!value) {
+  //     setSelectedMonth(currentMonth);
+  //   } else {
+  //     setSelectedMonth(value);
+  //   }
+  // };
+
+  const handleMonthSelect = (date) => {
+    if (!date) {
       setSelectedMonth(currentMonth);
     } else {
-      setSelectedMonth(value);
+      const formattedMonth = dayjs(date).format('YYYY-MM');
+      setSelectedMonth(formattedMonth);
     }
   };
 
@@ -189,8 +201,8 @@ export default function HoursPage() {
                 />
               </div> */}
 
-                     <div className="relative flex flex-col">
-              <DatePicker
+              <div className="relative flex flex-col">
+                {/* <DatePicker
                 ref={datePickerRef}
                 selected={parseToDate(selectedMonth)}
                 onChange={(date) => handleMonthSelect(formatToValue(date))}
@@ -200,21 +212,33 @@ export default function HoursPage() {
                 onKeyDown={(e) => e.preventDefault()}
                 todayButton="This Month"
                 className="w-full h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150"
-              />
+              /> */}
 
-              <div
-                className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
-                onClick={() => datePickerRef.current.setOpen(true)}
-              >
-                <Image
-                  src={images.iconDropdownCalendar}
-                  alt="dropdown icon"
-                  width={11}
-                  height={9}
-                  className="flex-shrink-0"
+                <DatePicker
+                  ref={datePickerRef}
+                  picker="month"
+                  onChange={handleMonthSelect}
+                  placeholder="Select Month"
+                  format="MMMM YYYY"
+                  value={selectedMonth ? dayjs(selectedMonth, 'YYYY-MM') : null}
+                  suffixIcon={null}
+                  className="w-[200px] sm:w-[220px] h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] 
+    text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 
+    hover:bg-gray-100 transition-colors duration-150"
                 />
+                <div
+                  className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
+                  onClick={() => datePickerRef.current.setOpen(true)}
+                >
+                  <Image
+                    src={images.iconDropdownCalendar}
+                    alt="dropdown icon"
+                    width={11}
+                    height={9}
+                    className="flex-shrink-0"
+                  />
+                </div>
               </div>
-            </div>
 
               {isAdmin && (
                 <div className="w-64 ml-3">
