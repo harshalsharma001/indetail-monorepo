@@ -1,9 +1,9 @@
 'use client';
 
 import {
+  AntDatePicker,
   ClientCard,
   CommonLayout,
-  images,
   MatrixCard,
   Pagination,
   ProgressBar,
@@ -12,17 +12,7 @@ import {
 } from '@in-detail/shared';
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { fetchMemberDashboardList } from '../../../../shared/src/services/APIClient';
-
-import {
-  formatDate,
-  formatToValue,
-  getCurrentMonthLabelAndIndex,
-  parseToDate,
-} from '../../../../shared/src/commonFunction/CommonFunction';
-import Image from 'next/image';
-// import DatePicker from 'react-datepicker';
-
-import { DatePicker } from 'antd';
+import { formatDate } from '../../../../shared/src/commonFunction/CommonFunction';
 import dayjs from 'dayjs';
 import 'antd/dist/reset.css';
 
@@ -31,20 +21,10 @@ const TeamMember = () => {
 
   const [currentPage, setCurrentPage] = useState(1);
   const [dashboarHeaderdData, setDashbaordHeaderData] = useState({});
-  const datePickerRef = useRef(null);
-
-  const { label: currentMonthLabel, index: currentMonthIndex } =
-    getCurrentMonthLabelAndIndex();
-
   const [selectedMonth, setSelectedMonth] = useState('');
-
   const [dashboardMemberData, setDashbaordMemberData] = useState({});
-
   const [limit] = useState(50);
-
   const [totalRecords, setTotalRecords] = useState(0);
-
-  // at top with other state
   const [taskStatus, setTaskStatus] = useState('');
 
   useEffect(() => {
@@ -58,7 +38,6 @@ const TeamMember = () => {
     let formattedValue;
 
     if (!date) {
-      // when user clears the picker
       const today = new Date();
       const month = today.getMonth() + 1;
       const year = today.getFullYear();
@@ -149,45 +128,11 @@ const TeamMember = () => {
                 {selectedMonth && formatDate(selectedMonth)} Team Timesheet
               </div>
 
-              <div className="relative flex flex-col">
-                {/* <DatePicker
-                ref={datePickerRef}
-                selected={parseToDate(selectedMonth)}
-                onChange={(date) => handleMonthSelect(formatToValue(date))}
-                dateFormat="MMMM yyyy"
-                showMonthYearPicker
-                placeholderText="Select Month"
-                onKeyDown={(e) => e.preventDefault()}
-                todayButton="This Month"
-                className="w-full h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150"
-              /> */}
-
-                <DatePicker
-                  ref={datePickerRef}
-                  picker="month"
-                  onChange={handleMonthSelect}
-                  placeholder="Select Month"
-                  format="MMMM YYYY"
-                  value={selectedMonth ? dayjs(selectedMonth, 'YYYY-MM') : null}
-                  suffixIcon={null}
-                  className="w-[200px] sm:w-[220px] h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] 
-    text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 
-    hover:bg-gray-100 transition-colors duration-150"
-                />
-
-                <div
-                  className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
-                  onClick={() => datePickerRef.current.setOpen(true)}
-                >
-                  <Image
-                    src={images.iconDropdownCalendar}
-                    alt="dropdown icon"
-                    width={11}
-                    height={9}
-                    className="flex-shrink-0"
-                  />
-                </div>
-              </div>
+              <AntDatePicker
+                picker="month"
+                value={selectedMonth}
+                onChange={handleMonthSelect}
+              />
             </div>
           </div>
 

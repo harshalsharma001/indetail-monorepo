@@ -50,7 +50,6 @@ const HoursChart = ({
       className="p-6 bg-white rounded shadow border mt-6"
       style={{ borderColor: '#e2e8f0' }}
     >
-      {/* Header */}
       <div className="mb-4">
         <h2 className="font-semibold text-[24px] mb-1 text-[#020817] flex items-center gap-2">
           <Image src={images.HoursImg} alt="Hours" className="w-5 h-5" />
@@ -110,31 +109,6 @@ const HoursChart = ({
                 }}
               />
 
-              {/* <Bar
-                dataKey="billable"
-                onMouseOver={(data, index) => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
-              >
-                {chartData.map((entry, index) => {
-                  const date = new Date(days[index].date);
-                  const dayOfWeek = date.getDay();
-                  const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-
-                  // Use latest colors from Redux
-                  const fillColor = isWeekend
-                    ? colors.weekendBar
-                    : colors.weekdaysBar;
-                  return (
-                    <Cell
-                      key={`cell-${index}-${fillColor}`}
-                      fill={fillColor}
-                      // fill={isWeekend ? '#F97316' : '#217093'}
-                      cursor={hoveredIndex === index ? 'pointer' : 'default'}
-                    />
-                  );
-                })}
-              </Bar> */}
-
               <Bar
                 dataKey="billable"
                 onMouseOver={(data, index) => setHoveredIndex(index)}
@@ -189,11 +163,6 @@ const HoursChart = ({
                 className={`cursor-pointer transition-colors ${
                   hoveredIndex === index ? 'bg-[#f0f0f0]' : ''
                 }`}
-                // className={`cursor-pointer transition-colors ${
-                //   hoveredIndex === index ? 'bg-[#f0f0f0]' : ''
-                // }`}
-                // onMouseEnter={() => setHoveredIndex(index)}
-                // onMouseLeave={() => setHoveredIndex(null)}
               >
                 <td className="py-2 px-4 text-[12px] font-medium">
                   {formatDateLong(d.date)}

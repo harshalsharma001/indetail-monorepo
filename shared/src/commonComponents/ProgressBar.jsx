@@ -39,9 +39,8 @@ const ProgressBar = ({
   return (
     <div
       onClick={handleClick}
-      className={`w-full p-3 sm:p-4 rounded-md border border-[#DEDEDE] ${
-        redirectTo ? 'cursor-pointer hover:shadow-md' : ''
-      } transition-all duration-200`}
+      className={`w-full p-3 sm:p-4 rounded-md border border-[#DEDEDE] ${redirectTo ? 'cursor-pointer hover:shadow-md' : ''
+        } transition-all duration-200`}
       style={{
         background:
           'linear-gradient(180deg, rgba(243, 243, 243, 1) 0%, rgba(226, 226, 226, 1) 100%)',
@@ -71,12 +70,7 @@ const ProgressBar = ({
       </div>
 
       <div className="w-full bg-white h-3 sm:h-[13px] rounded-md overflow-hidden">
-        {/* <div
-          className="h-full bg-[#2489B3] rounded-md transition-all duration-500 ease-out"
-          style={{
-            width: `${convertToDecimal(billableHoursPercentage)?.toFixed(0)}%`,
-          }}
-        /> */}
+
 
         <div
           className="h-full rounded-md transition-all duration-500 ease-out"

@@ -3,7 +3,11 @@ import Image from 'next/image';
 import { images } from '../utils/Images';
 import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
-import { fetchSettings, handleAdminLogin, handleMemberLogin } from '../redux/slices/userSlice';
+import {
+  fetchSettings,
+  handleAdminLogin,
+  handleMemberLogin,
+} from '../redux/slices/userSlice';
 import { STATUS_CODES } from '../utils/statusCode';
 import { useDispatch } from 'react-redux';
 import Toster from '../utils/Toaster';
@@ -11,9 +15,9 @@ import { ValidationSchema } from '../utils/ValidationSchema';
 import { PROJECT_TYPES } from '../utils/Constant';
 import { useContext } from 'react';
 import { UserContext } from '../Context/UserContext';
+import CommonButton from '../commonComponents/CommonButton';
 
 const Login = ({ projectType }) => {
-
   const { setIsLoading } = useContext(UserContext);
 
   const dispatch = useDispatch();
@@ -23,7 +27,6 @@ const Login = ({ projectType }) => {
     handleSubmit,
     formState: { errors },
   } = useForm();
-
 
   const onSubmit = async (formDataValues) => {
     setIsLoading(true);
@@ -36,24 +39,22 @@ const Login = ({ projectType }) => {
       if (projectType === PROJECT_TYPES.ADMIN) {
         response = await dispatch(handleAdminLogin(formData)).unwrap();
       } else {
-
-
         response = await dispatch(handleMemberLogin(formData)).unwrap();
       }
 
       if (response?.code === STATUS_CODES.SUCCESS) {
-          await dispatch(fetchSettings());
+        await dispatch(fetchSettings());
         Toster('Login successful', 'success');
-        router.push(projectType === PROJECT_TYPES.ADMIN ? '/dashboard' : '/team-dashboard');
+        router.push(
+          projectType === PROJECT_TYPES.ADMIN ? '/dashboard' : '/team-dashboard'
+        );
       }
       setIsLoading(false);
-
     } catch (error) {
       console.error('Login failed', error);
       // Toster(error?.message || 'Login failed', 'error');
     }
   };
-
 
   return (
     <>

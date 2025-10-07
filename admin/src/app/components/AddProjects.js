@@ -17,20 +17,17 @@ import {
   UserContext,
   Toster,
   ValidationSchema,
+  CommonButton,
 } from '@in-detail/shared';
 
 export default function AddProjects() {
   const router = useRouter();
   const pathname = usePathname();
   const { setIsLoading } = useContext(UserContext);
-
   const searchParams = useSearchParams();
   const projectId = searchParams.get('id');
-
   const [projectType, setProjectType] = useState('single');
-
   const currentYear = new Date().getFullYear();
-  // generate the next 6 years dynamically starting from the current year
   const years = Array.from({ length: 6 }, (_, i) => currentYear + i);
 
   const months = [
@@ -48,7 +45,6 @@ export default function AddProjects() {
     { title: 'Dec', value: 12 },
   ];
 
-  // const [selectedData, setSelectedData] = useState([]);
   const [selectedData, setSelectedData] = useState(
     years.map((year) => ({
       year,
@@ -70,7 +66,6 @@ export default function AddProjects() {
     isOpen: false,
   });
 
-  // useForm setup
   const {
     register,
     handleSubmit,
@@ -177,13 +172,6 @@ export default function AddProjects() {
     }
   }, [pathname, searchParams]);
 
-  function convertToMonthInputFormat(monthStr) {
-    const date = new Date(monthStr); // Parses "Jul 2025"
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
-    return `${year}-${month}`; // Returns "2025-07"
-  }
-
   const getProjectDetails = useCallback(async () => {
     try {
       setIsLoading(true);
@@ -202,10 +190,6 @@ export default function AddProjects() {
           setValue('startDate', data.startDate);
           setValue('endDate', data.deadlineDate);
         } else {
-          // setStartDate(convertToMonthInputFormat(data.startMonth));
-          // setEndDate(convertToMonthInputFormat(data.endMonth));
-          // setValue("startDate", convertToMonthInputFormat(data.startMonth));
-          // setValue("endDate", convertToMonthInputFormat(data.endMonth));
           setSelectedData(
             data?.repeatingMonths?.map((val) => {
               return {
@@ -240,27 +224,6 @@ export default function AddProjects() {
     }
   }, [projectId]);
 
-  // Add this helper function near the top of the component
-  function formatMonthYear(ym) {
-    if (!ym) return '';
-    const [year, month] = ym.split('-');
-    const monthNames = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    return `${monthNames[parseInt(month, 10) - 1]} ${year}`;
-  }
-
   // Handle form submit
   const onSubmit = async (data) => {
     try {
@@ -275,9 +238,6 @@ export default function AddProjects() {
         formData.append('startDate', data.startDate);
         formData.append('deadlineDate', data.endDate);
       } else {
-        // formData.append("startMonth", formatMonthYear(data.startDate));
-        // formData.append("endMonth", formatMonthYear(data.endDate));
-
         const hasAtLeastOneMonth = selectedData.some(
           (item) => item.months.length > 0
         );
@@ -394,7 +354,7 @@ export default function AddProjects() {
         return [...prev, { year: selectedYear, months: [monthValue] }];
       }
     });
-    clearErrors('repeatingMonths'); // Clear error when user interacts
+    clearErrors('repeatingMonths');
   };
 
   useEffect(() => {
@@ -457,7 +417,7 @@ export default function AddProjects() {
                     onChange={(e) => {
                       setClient(e.target.value);
                       setValue('client', e.target.value);
-                      clearErrors('client'); // Clear error when user interacts
+                      clearErrors('client');
                     }}
                   >
                     <option value="">Select Client</option>
@@ -608,13 +568,8 @@ export default function AddProjects() {
                         onChange={(e) => {
                           setStartDate(e.target.value);
                           setValue('startDate', e.target.value);
-                          clearErrors('startDate'); // Clear error when user interacts
+                          clearErrors('startDate');
                         }}
-                        // min={
-                        //   projectType === "single"
-                        //     ? new Date().toISOString().split("T")[0]
-                        //     : new Date().toISOString().slice(0, 7)
-                        // }
                       />
                     </div>
                     {errors.startDate && (
@@ -654,7 +609,7 @@ export default function AddProjects() {
                       onChange={(e) => {
                         setEndDate(e.target.value);
                         setValue('endDate', e.target.value);
-                        clearErrors('endDate'); // Clear error when user interacts
+                        clearErrors('endDate');
                       }}
                       min={
                         getValues('startDate')
@@ -747,8 +702,6 @@ export default function AddProjects() {
                 <textarea
                   className="w-full h-[126px] bg-white rounded border-0 p-3 text-[13px] text-black font-figtree resize-none"
                   placeholder="Add a Project Brief"
-                  // {...register('brief')}
-
                   {...register('brief', {
                     ...ValidationSchema.brief,
                   })}
@@ -777,7 +730,7 @@ export default function AddProjects() {
                       onChange={(e) => {
                         setRate(e.target.value);
                         setValue('hourlyRate', e.target.value);
-                        clearErrors('hourlyRate'); // Clear error when user interacts
+                        clearErrors('hourlyRate');
                       }}
                     >
                       <option value="">Select Rate</option>
@@ -814,7 +767,6 @@ export default function AddProjects() {
                     type="text"
                     className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 text-[13px] text-black font-helvetica"
                     placeholder="Input PO Number (alphanumeric)"
-                    // {...register('poNumber')}
                     {...register('poNumber', {
                       ...ValidationSchema.poNumber,
                     })}
@@ -828,7 +780,6 @@ export default function AddProjects() {
                 </div>
               </div>
 
-              {/* Approval, Estimate, Invoice */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                 <div>
                   <label className="block text-[13px] text-black mb-2 font-figtree">
@@ -844,7 +795,7 @@ export default function AddProjects() {
                       onChange={(e) => {
                         setSetApprovalId(e.target.value);
                         setValue('approval', e.target.value);
-                        clearErrors('approval'); // Clear error when user interacts
+                        clearErrors('approval');
                       }}
                     >
                       <option value="">Select Option</option>
@@ -856,9 +807,6 @@ export default function AddProjects() {
                           </option>
                         );
                       })}
-                      {/* <option value="Approved">Approved</option>
-                      <option value="Pending">Pending</option>
-                      <option value="Rejected">Rejected</option> */}
                     </select>
                     <svg
                       className="absolute right-3 top-1/2 transform -translate-y-1/2 w-3 h-2 fill-[#A7A7A7] pointer-events-none"
@@ -894,9 +842,9 @@ export default function AddProjects() {
                       })}
                       onInput={(e) => {
                         e.target.value = e.target.value
-                          .replace(/[^0-9]/g, '') // Only allow digits
-                          .slice(0, 5); // Limit input to 5 digits
-                        cleanInputSpaces?.(e); // Optional: clean any spaces if needed
+                          .replace(/[^0-9]/g, '')
+                          .slice(0, 5);
+                        cleanInputSpaces?.(e);
                       }}
                     />
                     <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[13px] font-bold text-black font-figtree">
@@ -920,7 +868,6 @@ export default function AddProjects() {
                       className="w-full h-[38px] bg-[#E7E7E7] rounded border-0 px-3 pl-8 text-[13px] text-black font-figtree"
                       placeholder="00000"
                       {...register('invoice', {
-                        // required: 'Invoice is required',
                         minLength: {
                           value: 5,
                           message: 'Invoice must be a 5-digit number',
@@ -1078,29 +1025,35 @@ export default function AddProjects() {
               {/* Action Buttons */}
               <div className="flex justify-between items-center flex-wrap ">
                 <div className="flex space-x-3 flex-wrap">
-                  <button
-                    type="button"
-                    className="w-[109px] h-[39px] bg-[#959595] rounded text-white text-[14px] font-bold font-figtree"
+                  <CommonButton
+                    label="CANCEL"
+                    bgColor="bg-[#959595]"
+                    textColor="text-[#ffffff]"
                     onClick={() => router.back()}
-                  >
-                    CANCEL
-                  </button>
+                    width="109px"
+                    height="39px"
+                  />
                   {projectId && (
-                    <button
-                      type="button"
-                      className="w-[109px] h-[39px] bg-white rounded text-black text-[14px] font-bold font-figtree border border-gray-300"
+                    <CommonButton
+                      label="DELETE"
+                      bgColor="bg-[#ffffff]"
+                      textColor="text-[#000000]"
+                      border="1px solid #d1d5db"
                       onClick={handleDelete}
-                    >
-                      DELETE
-                    </button>
+                      width="109px"
+                      height="39px"
+                    />
                   )}
                 </div>
-                <button
+
+                <CommonButton
+                  label="SAVE PROJECT"
                   type="submit"
-                  className="w-[148px] h-[39px] bg-[#217093] rounded text-white text-[14px] font-bold font-figtree"
-                >
-                  SAVE PROJECT
-                </button>
+                  bgColor="bg-[#217093]"
+                  textColor="text-[#ffffff]"
+                  width="148px"
+                  height="39px"
+                />
               </div>
             </div>
           </form>
