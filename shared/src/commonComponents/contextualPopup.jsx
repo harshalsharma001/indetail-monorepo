@@ -31,7 +31,7 @@ function ContextualPopup({ triggerIcon, options = [] }) {
               {option.icon && (
                 <div className="w-[14px] h-[14px]">{option.icon}</div>
               )}
-              <p className="text-[13px] font-Figtree text-black font-semibold leading-[14px]">
+              <p className="text-[13px] font-Figtree text-black font-semibold leading-[14px] mb-0">
                 {option.label}
               </p>
             </div>
