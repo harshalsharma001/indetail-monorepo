@@ -52,7 +52,7 @@ const Login = ({ projectType }) => {
       setIsLoading(false);
     } catch (error) {
       console.error('Login failed', error);
-      // Toster(error?.message || 'Login failed', 'error');
+    
     }
   };
 
@@ -74,7 +74,7 @@ const Login = ({ projectType }) => {
               : 'MEMBER LOGIN'}
           </h2>
 
-          {/* Login Form */}
+   
           <form onSubmit={handleSubmit(onSubmit)} className="w-full">
             <input
               {...register('emailaddress', ValidationSchema.emailaddress)}
@@ -112,12 +112,17 @@ const Login = ({ projectType }) => {
               <span className="text-blueShade text-[14px] font-medium">
                 Welcome Back!
               </span>
-              <button
+
+              <CommonButton
+                label="Submit"
                 type="submit"
-                className="bg-blueShade cursor-pointer text-white font-semibold px-5 py-2 rounded text-[14px]"
-              >
-                Submit
-              </button>
+                bgColor="bg-blueShade"
+                textColor="text-white"
+                fontSize="14px"
+                px="20px"
+                py="8px"
+                className="cursor-pointer rounded font-semibold"
+              />
             </div>
           </form>
         </div>

@@ -23,18 +23,16 @@ import { fetchSettings as fetchSettingsAPI } from '../services/APIClient';
 import { toast } from 'react-toastify';
 import Toster from '../utils/Toaster';
 import FormDropdown from './FormDropdown';
+import CommonButton from '../commonComponents/CommonButton';
 
 const AddTaskModal = ({
   onClose,
   teamMembers,
   projectId,
-  estimate,
-  invoice,
   approvalTypeId,
   onSuccess,
   selectedTask,
   isMember,
-  tasks,
 }) => {
   const { setIsLoading } = useContext(UserContext);
   const taskId = selectedTask?.taskId || null;
@@ -145,10 +143,6 @@ const AddTaskModal = ({
   const hourlyRateOptions = Array.from({ length: 150 }, (_, i) => ({
     _id: String(i + 1),
     value: String(i + 1),
-  }));
-  const billableHourOptions = hourlyRateOptions.map((val) => ({
-    label: val?.value,
-    value: val?.value,
   }));
 
   const descriptionRegister = register(
@@ -482,20 +476,28 @@ const AddTaskModal = ({
         </div>
 
         <div className="flex justify-between items-center ">
-          <button
-            type="button"
-            className="w-[109px] h-[39px] bg-[#F3F3F3] rounded text-[#000000] text-[14px] font-semibold font-figtree"
+          <CommonButton
+            label="CANCEL"
             onClick={onClose}
-          >
-            CANCEL
-          </button>
+            type="button"
+            bgColor="bg-[#F3F3F3]"
+            textColor="text-[#000000]"
+            width="109px"
+            height="39px"
+            fontSize="14px"
+            className="font-figtree font-semibold rounded"
+          />
 
-          <button
+          <CommonButton
+            label="SAVE TASK"
             type="submit"
-            className="w-[109px] h-[39px] bg-[#217093] rounded text-[#FFFFFF] text-[14px] font-semibold font-figtree "
-          >
-            SAVE TASK
-          </button>
+            bgColor="bg-[#217093]"
+            textColor="text-[#FFFFFF]"
+            width="109px"
+            height="39px"
+            fontSize="14px"
+            className="font-figtree font-semibold rounded"
+          />
         </div>
       </form>
     </div>

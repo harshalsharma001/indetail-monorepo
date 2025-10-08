@@ -16,12 +16,12 @@ import {
 } from '../../services/APIClient';
 import Toster from '../../utils/Toaster';
 import { UserContext } from '../../Context/UserContext';
+import CommonButton from '../CommonButton';
 
 export default function AddClient() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { setIsLoading } = useContext(UserContext);
-
   const clientId = searchParams.get('clientId');
   const [clientDetails, setClientDetail] = useState();
   const [hourlyRate, setHourlyRate] = useState([]);
@@ -91,7 +91,6 @@ export default function AddClient() {
       if (response?.code === STATUS_CODES.SUCCESS && response.data) {
         const client = response.data?.clientDetails;
 
-        // Set state (optional)
         setClientDetail(client);
         setValue('clientName', client.name);
         setValue('hourlyRate', client.defaultHourlyRate?.toString() || '');
@@ -99,7 +98,7 @@ export default function AddClient() {
         setValue('notes', client.notes);
         setValue('isActive', client.isActive);
 
-        setSelectedMembers(client.teamMembers || []); // Set selected members
+        setSelectedMembers(client.teamMembers || []);
       } else {
         setClientDetail(null);
       }
@@ -122,7 +121,7 @@ export default function AddClient() {
     formData.append('defaultHourlyRate', formDataValues.hourlyRate);
     formData.append('notes', formDataValues.notes);
     formData.append('isActive', formDataValues.isActive ? 'true' : 'false');
-    formData.append('teamMembers', selectedMembers.join(',')); // Join selected members as a comma-separated string
+    formData.append('teamMembers', selectedMembers.join(','));
 
     if (clientId) {
       formData.append('id', clientId);
@@ -389,19 +388,28 @@ export default function AddClient() {
 
                   {/* Action Buttons */}
                   <div className="flex justify-between gap-4 pt-6">
-                    <button
+                    <CommonButton
+                      label="Cancel"
                       type="button"
-                      className="bg-softGray px-8 py-2 rounded text-[14px] font-Figtree text-black font-semibold"
+                      bgColor="bg-softGray"
+                      textColor="text-black"
+                      px="32px"
+                      py="8px"
+                      fontSize="14px"
+                      className="font-Figtree font-semibold rounded"
                       onClick={() => router.push('/clients/clients-admin')}
-                    >
-                      Cancel
-                    </button>
-                    <button
+                    />
+
+                    <CommonButton
+                      label={clientId ? 'Update Client' : 'Save Client'}
                       type="submit"
-                      className="bg-blueShade px-8 py-2 rounded text-[14px] font-Figtree text-white font-semibold"
-                    >
-                      {clientId ? 'Update Client' : 'Save Client'}
-                    </button>
+                      bgColor="bg-blueShade"
+                      textColor="text-white"
+                      px="32px"
+                      py="8px"
+                      fontSize="14px"
+                      className="font-Figtree font-semibold rounded"
+                    />
                   </div>
                 </div>
               </div>

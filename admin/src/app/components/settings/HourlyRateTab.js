@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { ContextualPopup, images } from '@in-detail/shared';
+import { CommonButton, ContextualPopup, images } from '@in-detail/shared';
 
 export default function HourlyRateTab({ rates, formProps, onDelete }) {
   const { register, errors, handleSubmit, onSubmit } = formProps;
@@ -60,12 +60,18 @@ export default function HourlyRateTab({ rates, formProps, onDelete }) {
               placeholder="Input Rate (number only)"
               className="text-[var(--color-black)] text-[12.5px] font-Figtree font-normal outline-none px-3 py-2 rounded w-full bg-white placeholder:font-normal placeholder:text-gray-600"
             />
-            <button
+
+            <CommonButton
+              label="SAVE RATE"
               type="submit"
-              className="bg-blueShade w-[150px]  px-4 py-2 rounded text-[14px] font-Figtree text-white font-semibold"
-            >
-              SAVE RATE
-            </button>
+              bgColor="bg-blueShade"
+              textColor="text-white"
+              width="150px"
+              px="16px"
+              py="8px"
+              fontSize="14px"
+              className="font-Figtree font-semibold rounded"
+            />
           </div>
           <div className="max-w-[400px] w-full">
             <span className="text-red-500 text-xs mt-1 min-h-[18px] block">
