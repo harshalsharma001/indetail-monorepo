@@ -3,6 +3,7 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import 'react-quill-new/dist/quill.snow.css';
 import { IoAttach, IoClose } from 'react-icons/io5';
+import CommonButton from './CommonButton';
 
 const ReactQuill = dynamic(() => import('react-quill-new'), { ssr: false });
 
@@ -56,12 +57,14 @@ const CommonTextEditor = ({
               <span className="text-sm text-gray-700 truncate">
                 {file.name}
               </span>
-              <button
+
+              <CommonButton
+                label={<IoClose size={18} />}
                 onClick={() => handleRemoveFile(index)}
-                className="text-red-500 hover:text-red-700"
-              >
-                <IoClose size={18} />
-              </button>
+                bgColor=""
+                textColor="text-red-500"
+                className="hover:text-red-700 p-0"
+              />
             </div>
           ))}
         </div>
@@ -76,28 +79,39 @@ const CommonTextEditor = ({
             className="hidden"
             onChange={handleFileSelect}
           />
-          <button
+
+          <CommonButton
+            label={
+              <div className="flex items-center justify-center gap-2">
+                <IoAttach className="text-black text-[16px]" />
+                Attach Files
+              </div>
+            }
             onClick={() => document.getElementById('file-input').click()}
-            className="bg-[#E0F2F9] rounded px-4 py-3 sm:py-2 flex items-center justify-center gap-2 h-[44px] sm:h-[39px] sm:w-[150px] hover:bg-[#D0E8F5] transition-colors"
-          >
-            <IoAttach className="text-black text-[16px]" />
-            Attach Files
-          </button>
+            bgColor="bg-[#E0F2F9]"
+            className="rounded px-4 py-3 sm:py-2 sm:h-[39px] sm:w-[150px] hover:bg-[#D0E8F5] transition-colors"
+          />
         </div>
 
         <div className="flex gap-2">
-          <button
+          <CommonButton
+            label="Cancel"
             onClick={onCancel}
-            className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md text-sm font-medium hover:bg-gray-300 transition-colors"
-          >
-            Cancel
-          </button>
-          <button
+            bgColor="bg-gray-200"
+            textColor="text-gray-700"
+            px="16px"
+            py="8px"
+            className="rounded-md text-sm font-medium hover:bg-gray-300 transition-colors"
+          />
+          <CommonButton
+            label="Save Note"
             onClick={handleSave}
-            className="px-4 py-2 bg-[#217093] text-white rounded-md text-sm font-medium hover:bg-[#1a5a73] transition-colors"
-          >
-            Save Note
-          </button>
+            bgColor="bg-[#217093]"
+            textColor="text-white"
+            px="16px"
+            py="8px"
+            className="rounded-md text-sm font-medium hover:bg-[#1a5a73] transition-colors"
+          />
         </div>
       </div>
     </div>
