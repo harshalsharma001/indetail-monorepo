@@ -110,8 +110,8 @@ export default function TeamMemberComp() {
       <div className="w-full max-w-[1400px] mx-auto">
         <div className="w-full px-3 sm:px-8">
           <div className="bg-white flex flex-col  w-full">
-            <div className="flex mt-4 sm:mt-4 flex-col sm:flex-row justify-between items-start sm:items-center w-full mb-[18px] sm:mb-[18px] gap-3 sm:gap-0">
-              <h1 className="text-lg sm:text-xl md:text-2xl lg:text-[28px] text-black font-helvetica font-normal leading-tight">
+            <div className="flex mt-3 sm:mt-3 flex-col sm:flex-row justify-between items-start sm:items-center w-full gap-3 sm:gap-0">
+              <h1 className="text-lg sm:text-xl md:text-2xl lg:text-[28px] text-black font-helvetica font-normal leading-tight mb-0">
                 Team Members
               </h1>
               <button
@@ -132,10 +132,10 @@ export default function TeamMemberComp() {
               </button>
             </div>
 
-            <div className="flex items-center gap-2 text-[12px] font-figtree font-medium mb-4 sm:mb-6">
+            <div className="flex items-center gap-2 text-[12px] font-figtree font-medium mb-4 sm:mb-6 mt-4">
               <button
                 onClick={() => setActiveTab('ACTIVE')}
-                className={`px-3  py-1 rounded transition duration-200 ${
+                className={`px-3 py-2 rounded transition duration-200 ${
                   activeTab === 'ACTIVE'
                     ? 'bg-blueShade text-white'
                     : 'text-black hover:bg-gray-100'
@@ -144,11 +144,11 @@ export default function TeamMemberComp() {
                 ACTIVE
               </button>
 
-              <span className="text-black">|</span>
+              {/* <span className="text-black">|</span> */}
 
               <button
                 onClick={() => setActiveTab('INACTIVE')}
-                className={`px-3 sm:px-4 py-1 rounded transition duration-200 ${
+                className={`px-3 sm:px-4 py-2 rounded transition duration-200 ${
                   activeTab === 'INACTIVE'
                     ? 'bg-blueShade text-white'
                     : 'text-black hover:bg-gray-100'
