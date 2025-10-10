@@ -21,6 +21,7 @@ import { Controller } from 'react-hook-form';
 import FormDropdown from './FormDropdown';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import CommonButton from '../commonComponents/CommonButton';
 
 const AddLogModal = ({
   onClose,
@@ -99,7 +100,6 @@ const AddLogModal = ({
   }, []);
 
   const { setIsLoading } = useContext(UserContext);
-
 
   const callFetchTaskMembers = useCallback(
     async (taskId) => {
@@ -476,8 +476,8 @@ const AddLogModal = ({
                     value: val._id,
                     label: `${val.firstName} ${val.surname}`,
                   }))}
-                  value={field.value} 
-                  onChange={field.onChange} 
+                  value={field.value}
+                  onChange={field.onChange}
                   {...field}
                 />
               )}
@@ -493,19 +493,23 @@ const AddLogModal = ({
 
         {/* Buttons */}
         <div className="flex justify-between items-center mt-3">
-          <button
-            type="button"
-            className="w-[109px] h-[39px] bg-[#F3F3F3] rounded text-black text-[14px] font-semibold font-figtree"
+          <CommonButton
+            label="CANCEL"
             onClick={onClose}
-          >
-            CANCEL
-          </button>
-          <button
+            bgColor="bg-[#F3F3F3]"
+            textColor="text-black"
+            width="109px"
+            height="39px"
+          />
+
+          <CommonButton
+            label="LOG TIME"
             type="submit"
-            className="w-[109px] h-[39px] bg-[#217093] rounded text-white text-[14px] font-semibold font-figtree"
-          >
-            LOG TIME
-          </button>
+            bgColor="bg-[#217093]"
+            textColor="text-white"
+            width="109px"
+            height="39px"
+          />
         </div>
       </form>
     </div>

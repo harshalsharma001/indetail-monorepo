@@ -1,15 +1,14 @@
 'use client';
 
 import {
+  AntDatePicker,
   CommonLayout,
   fetchMembersList,
-  images,
   PROJECT_TYPES,
   STATUS_CODES,
   UserContext,
 } from '@in-detail/shared';
-import Image from 'next/image';
-import { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect , useState } from 'react';
 import HoursChart from './HoursChart';
 import Select, { components } from 'react-select';
 import {
@@ -19,9 +18,6 @@ import {
 import { FiUsers } from 'react-icons/fi';
 import { RiUser3Line } from 'react-icons/ri';
 import { useSelector } from 'react-redux';
-// import DatePicker from 'react-datepicker';
-import { formatToValue, parseToDate } from '../commonFunction/CommonFunction';
-import { DatePicker } from 'antd';
 import dayjs from 'dayjs';
 import 'antd/dist/reset.css';
 
@@ -30,7 +26,6 @@ export default function HoursPage() {
   const currentMonth = `${today.getFullYear()}-${(today.getMonth() + 1)
     .toString()
     .padStart(2, '0')}`;
-  const datePickerRef = useRef(null);
 
   const [selectedMonth, setSelectedMonth] = useState(currentMonth);
   const [teamMembers, setTeamMembers] = useState([]);
@@ -44,14 +39,6 @@ export default function HoursPage() {
 
   const userType = useSelector((state) => state.user.userDetail?.type);
   const isAdmin = userType === PROJECT_TYPES.ADMIN;
-
-  // const handleMonthSelect = (value) => {
-  //   if (!value) {
-  //     setSelectedMonth(currentMonth);
-  //   } else {
-  //     setSelectedMonth(value);
-  //   }
-  // };
 
   const handleMonthSelect = (date) => {
     if (!date) {
@@ -176,69 +163,11 @@ export default function HoursPage() {
             </div>
 
             <div className="flex">
-              {/* <div
-                className="flex flex-col relative"
-                onClick={() =>
-                  document.getElementById('month-input')?.showPicker?.()
-                }
-              >
-                <div className="pointer-events-none absolute bg-[#F0F0F0] h-[20px] w-[20px] top-[10px] right-[12px] flex justify-center items-center">
-                  <Image
-                    src={images.iconDropdownCalendar}
-                    alt="dropdown icon"
-                    width={11}
-                    height={9}
-                    className="flex-shrink-0"
-                  />
-                </div>
-
-                <input
-                  id="month-input"
-                  type="month"
-                  value={selectedMonth || ''}
-                  onChange={(e) => handleMonthSelect(e.target.value)}
-                  className="w-full h-[36px] sm:h-[38px] px-3 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150 flex items-center justify-between cursor-pointer"
-                />
-              </div> */}
-
-              <div className="relative flex flex-col">
-                {/* <DatePicker
-                ref={datePickerRef}
-                selected={parseToDate(selectedMonth)}
-                onChange={(date) => handleMonthSelect(formatToValue(date))}
-                dateFormat="MMMM yyyy"
-                showMonthYearPicker
-                placeholderText="Select Month"
-                onKeyDown={(e) => e.preventDefault()}
-                todayButton="This Month"
-                className="w-full h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150"
-              /> */}
-
-                <DatePicker
-                  ref={datePickerRef}
-                  picker="month"
-                  onChange={handleMonthSelect}
-                  placeholder="Select Month"
-                  format="MMMM YYYY"
-                  value={selectedMonth ? dayjs(selectedMonth, 'YYYY-MM') : null}
-                  suffixIcon={null}
-                  className="w-[200px] sm:w-[220px] h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] 
-    text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 
-    hover:bg-gray-100 transition-colors duration-150"
-                />
-                <div
-                  className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
-                  onClick={() => datePickerRef.current.setOpen(true)}
-                >
-                  <Image
-                    src={images.iconDropdownCalendar}
-                    alt="dropdown icon"
-                    width={11}
-                    height={9}
-                    className="flex-shrink-0"
-                  />
-                </div>
-              </div>
+              <AntDatePicker
+                picker="month"
+                value={selectedMonth}
+                onChange={handleMonthSelect}
+              />
 
               {isAdmin && (
                 <div className="w-64 ml-3">

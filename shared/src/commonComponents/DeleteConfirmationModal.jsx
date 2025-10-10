@@ -1,5 +1,6 @@
 'use client';
 import { IoClose } from 'react-icons/io5';
+import CommonButton from './CommonButton';
 
 const DeleteConfirmationModal = ({
   isOpen,
@@ -21,12 +22,12 @@ const DeleteConfirmationModal = ({
       onClick={handleOverlayClick}
     >
       <div className="bg-white rounded-md shadow-lg w-[400px] max-w-[90vw] p-7 relative">
-        <button
+        <CommonButton
+          label={<IoClose className="text-[20px]" />}
           onClick={onClose}
-          className="absolute top-1 right-2 curs text-mediumGray hover:text-black transition-colors cursor-pointer"
-        >
-          <IoClose className="text-[20px]" />
-        </button>
+          bgColor=""
+          className="absolute top-1 right-2 text-mediumGray hover:text-black transition-colors cursor-pointer p-0"
+        />
 
         <div className="text-center mt-2">
           <p className="text-[19px] font-Figtree text-[#217093] mb-6 leading-5 font-medium">
@@ -36,18 +37,27 @@ const DeleteConfirmationModal = ({
           </p>
 
           <div className="flex gap-3 justify-center pt-5">
-            <button
+            <CommonButton
+              label="CANCEL"
               onClick={onClose}
-              className="px-6 py-2 bg-softGray text-black rounded font-Figtree text-[14px] font-semibold hover:bg-mediumGray transition-colors cursor-pointer"
-            >
-              CANCEL
-            </button>
-            <button
+              bgColor="bg-softGray"
+              textColor="text-black"
+              px="24px"
+              py="8px"
+              fontSize="14px"
+              className="rounded font-Figtree font-semibold hover:bg-mediumGray transition-colors cursor-pointer"
+            />
+
+            <CommonButton
+              label="DELETE"
               onClick={onConfirm}
-              className="w-[148px] h-[39px] bg-[#217093] rounded-[4px] text-[14px] font-bold text-white hover:bg-[#1a5a78] transition-colors flex items-center justify-center cursor-pointer"
-            >
-              DELETE
-            </button>
+              bgColor="bg-[#217093]"
+              textColor="text-white"
+              width="148px"
+              height="39px"
+              fontSize="14px"
+              className="rounded-[4px] font-bold flex items-center justify-center hover:bg-[#1a5a78] transition-colors cursor-pointer"
+            />
           </div>
         </div>
       </div>

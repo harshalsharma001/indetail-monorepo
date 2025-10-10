@@ -15,6 +15,7 @@ import { STATUS_MSG } from '../utils/statusMsg';
 import { UserContext } from '../Context/UserContext';
 import { updateUserDetail } from '../redux/slices/userSlice';
 import { fetchMemberProfile, updateMemberProfile } from '../services/APIClient';
+import CommonButton from '../commonComponents/CommonButton';
 
 export default function ProfilePage() {
   const { register, handleSubmit, formState, reset, setValue } = useForm({
@@ -63,7 +64,6 @@ export default function ProfilePage() {
   const handleCancel = () => {
     reset();
     router.push('/team-dashboard');
-    // setProfilePreview("");
   };
   const dispatch = useDispatch();
   const router = useRouter();
@@ -157,7 +157,6 @@ export default function ProfilePage() {
             </div>
           </div>
 
-          {/* Profile Form Container */}
           <div className="w-[904px] min-h-[480px] bg-[#F5F5F5] rounded-[6px] px-[19px] py-[19px] mb-10">
             <div className="mb-[25px]">
               <h2
@@ -172,7 +171,6 @@ export default function ProfilePage() {
             </div>
 
             <form onSubmit={handleSubmit(onSubmit)}>
-              {/* First Name */}
               <div className="mb-[10px] max-w-[600px]">
                 <TextInput
                   label="First Name"
@@ -185,7 +183,6 @@ export default function ProfilePage() {
                 />
               </div>
 
-              {/* Surname */}
               <div className="mb-[15px] max-w-[600px]">
                 <TextInput
                   label="Surname"
@@ -206,7 +203,7 @@ export default function ProfilePage() {
               >
                 EMAIL AND PASSWORD
               </h2>
-              {/* Email */}
+
               <div className="mb-[10px] max-w-[600px]">
                 <TextInput
                   label="Email"
@@ -250,7 +247,7 @@ export default function ProfilePage() {
                   )}
                 </div>
               </div>
-              {/* Profile Icon */}
+
               <div className="mb-[50px]">
                 <label
                   className="block text-[13px] font-medium text-black mb-[7px]"
@@ -263,7 +260,6 @@ export default function ProfilePage() {
                 </label>
 
                 <div className="relative w-[80px] h-[80px]">
-                  {/* Hidden file input */}
                   <input
                     type="file"
                     accept="image/*"
@@ -272,12 +268,10 @@ export default function ProfilePage() {
                     onChange={handleImageUpload}
                   />
 
-                  {/* Profile Circle */}
                   <label
                     htmlFor="profileImageUpload"
                     className="w-full h-full rounded-full bg-black flex items-center justify-center cursor-pointer overflow-hidden relative"
                   >
-                    {/* Profile Image Preview */}
                     {profileImage ? (
                       <Image
                         src={profileImage}
@@ -288,7 +282,6 @@ export default function ProfilePage() {
                       />
                     ) : null}
 
-                    {/* Edit Icon (Always visible) */}
                     <div className="absolute inset-0 flex items-center justify-center bg-black/40">
                       <FiEdit className="text-white w-5 h-5" />
                     </div>
@@ -296,31 +289,29 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-              {/* Buttons moved inside gray box */}
               <div className="flex justify-between pt-[10px] max-w-[600px]">
-                <button
-                  type="button"
+                <CommonButton
+                  label="CANCEL"
                   onClick={handleCancel}
-                  className="w-[109px] h-[39px] bg-[#E7E7E7] rounded-[4px] text-[14px] font-bold text-black hover:bg-gray-300 transition-colors flex items-center justify-center"
-                  style={{
-                    fontFamily:
-                      'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
-                  }}
-                >
-                  CANCEL
-                </button>
+                  bgColor="bg-[#E7E7E7]"
+                  textColor="text-black"
+                  width="109px"
+                  height="39px"
+                  fontSize="14px"
+                  className="rounded-[4px] font-bold hover:bg-gray-300 transition-colors flex items-center justify-center"
+                />
 
-                <button
-                  onClick={handleSubmit(updateTeamMemberDetails)}
+                <CommonButton
+                  label="SAVE PROFILE"
                   type="submit"
-                  className="w-[148px] h-[39px] bg-[#217093] rounded-[4px] text-[14px] font-bold text-white hover:bg-[#1a5a78] transition-colors flex items-center justify-center"
-                  style={{
-                    fontFamily:
-                      'Figtree, -apple-system, Roboto, Helvetica, sans-serif',
-                  }}
-                >
-                  SAVE PROFILE
-                </button>
+                  onClick={handleSubmit(updateTeamMemberDetails)}
+                  bgColor="bg-[#217093]"
+                  textColor="text-white"
+                  width="148px"
+                  height="39px"
+                  fontSize="14px"
+                  className="rounded-[4px] font-bold hover:bg-[#1a5a78] transition-colors flex items-center justify-center"
+                />
               </div>
             </form>
           </div>

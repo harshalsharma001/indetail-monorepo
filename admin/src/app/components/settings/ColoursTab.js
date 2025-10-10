@@ -1,3 +1,4 @@
+import { CommonButton } from '@in-detail/shared';
 import React from 'react';
 
 const ColoursTab = ({ colors, onColorChange, onSave, onCancel }) => {
@@ -33,20 +34,23 @@ const ColoursTab = ({ colors, onColorChange, onSave, onCancel }) => {
           </div>
         ))}
         <div className="w-full max-w-sm p-3 my-1.5 flex justify-between items-center">
-          <button
-            className="bg-softGray transform transition-transform duration-300  px-8 py-2 rounded text-[14px] font-Figtree text-black font-semibold cursor-pointer"
-            type="button"
+          <CommonButton
+            label="Cancel"
+            bgColor="bg-softGray"
+            textColor="text-black"
+            px="32px"
+            py="8px"
             onClick={onCancel}
-          >
-            Cancel
-          </button>
-          <button
-            className="bg-blueShade transform transition-transform duration-300  px-6 py-2 rounded text-[14px] font-Figtree text-white font-semibold cursor-pointer"
+          />
+
+          <CommonButton
+            label="Save Colours"
+            bgColor="bg-blueShade"
+            textColor="text-white"
+            px="24px"
+            py="8px"
             onClick={onSave}
-            type="button"
-          >
-            Save Colours
-          </button>
+          />
         </div>
       </div>
       <div />

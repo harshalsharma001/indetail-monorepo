@@ -1,24 +1,15 @@
 'use client';
 import { useContext, useEffect, useRef, useState } from 'react';
 import {
+  AntDatePicker,
   CommonLayout,
-  images,
   MatrixCard,
   Pagination,
   ProgressBar,
 } from '@in-detail/shared';
 import { UserContext, STATUS_CODES } from '@in-detail/shared';
 import { fetchAdminDashboardList } from '../../../../shared/src/services/APIClient';
-import {
-  formatDate,
-  formatToValue,
-  parseToDate,
-} from '../../../../shared/src/commonFunction/CommonFunction';
-import Image from 'next/image';
-
-// import DatePicker from 'react-datepicker';
-// import 'react-datepicker/dist/react-datepicker.css';
-import { DatePicker } from 'antd';
+import { formatDate } from '../../../../shared/src/commonFunction/CommonFunction';
 import dayjs from 'dayjs';
 import 'antd/dist/reset.css';
 
@@ -31,8 +22,6 @@ export default function Dashboard() {
     memberList: [],
   });
 
-  const { MonthPicker } = DatePicker;
-  const datePickerRef = useRef(null);
   const [selectedMonth, setSelectedMonth] = useState();
 
   const [limit] = useState(50);
@@ -107,7 +96,6 @@ export default function Dashboard() {
     },
   ];
 
- 
   const handleMonthSelect = (date) => {
     if (!date) {
       const today = new Date();
@@ -119,7 +107,7 @@ export default function Dashboard() {
     }
 
     setSelectedMonth(date);
-    // setCurrentPage(1);
+    setCurrentPage(1);
   };
 
   return (
@@ -134,60 +122,11 @@ export default function Dashboard() {
               {selectedMonth && formatDate(selectedMonth)} Team Timesheet
             </div>
 
-            {/* <div className="relative flex flex-col">
-              <DatePicker
-                ref={datePickerRef}
-                selected={parseToDate(selectedMonth)}
-                onChange={(date) => handleMonthSelect(formatToValue(date))}
-                dateFormat="MMMM yyyy"
-                showMonthYearPicker
-                placeholderText="Select Month"
-                onKeyDown={(e) => e.preventDefault()}
-                todayButton="This Month"
-                className="w-full h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 hover:bg-gray-100 transition-colors duration-150"
-              />
-
-              <div
-                className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
-                onClick={() => datePickerRef.current.setOpen(true)}
-              >
-                <Image
-                  src={images.iconDropdownCalendar}
-                  alt="dropdown icon"
-                  width={11}
-                  height={9}
-                  className="flex-shrink-0"
-                />
-              </div>
-            </div> */}
-
-            <div className="relative flex flex-col">
-              <DatePicker
-                ref={datePickerRef}
-                picker="month"
-                onChange={handleMonthSelect}
-                placeholder="Select Month"
-                format="MMMM YYYY"
-                value={selectedMonth ? dayjs(selectedMonth, 'YYYY-MM') : null}
-                suffixIcon={null}
-                className="w-[200px] sm:w-[220px] h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] 
-      text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 
-      hover:bg-gray-100 transition-colors duration-150"
-              />
-
-              <div
-                className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
-                onClick={() => datePickerRef.current.focus()}
-              >
-                <Image
-                  src={images.iconDropdownCalendar}
-                  alt="dropdown icon"
-                  width={11}
-                  height={9}
-                  className="flex-shrink-0"
-                />
-              </div>
-            </div>
+            <AntDatePicker
+              picker="month"
+              value={selectedMonth}
+              onChange={handleMonthSelect}
+            />
           </div>
         </div>
 
@@ -196,7 +135,6 @@ export default function Dashboard() {
           className="px-3 sm:px-6 md:px-8 mt-4"
         />
 
-        {/* Progress Bar */}
         <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
           <ProgressBar
             totalTargetHours={dashboardHeaderData?.totalTargetHours}
@@ -213,7 +151,6 @@ export default function Dashboard() {
           />
         </div>
 
-        {/* for show member data */}
         <div
           className="text-[25px] text-black !font-helvetica px-3 sm:px-8 mt-5"
           style={{ fontWeight: 400 }}
@@ -228,11 +165,9 @@ export default function Dashboard() {
                 firstName,
                 surname,
                 memberTargetHours,
-                memberBillableHours,
                 profileIcon,
                 billableHoursPercentage,
                 loggedHoursPercentage,
-                totalMemberBillableHours,
               } = member;
 
               return (

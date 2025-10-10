@@ -2,15 +2,10 @@
 
 import Image from 'next/image';
 import { usePathname, useRouter } from 'next/navigation';
-import React, {
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import { images } from '../../../../shared/src/utils/Images';
 import {
+  AntDatePicker,
   CommonBrief,
   MatrixCard,
   ProgressBar,
@@ -23,7 +18,6 @@ import {
   fetchClientSettings,
 } from '../../../../shared/src/services/APIClient';
 
-import { DatePicker } from 'antd';
 import dayjs from 'dayjs';
 import 'antd/dist/reset.css';
 
@@ -37,7 +31,6 @@ export default function SingleProject({ id }) {
   const [projectDetails, setProjectDetails] = useState({});
 
   const [selectedMonth, setSelectedMonth] = useState();
-  const datePickerRef = useRef(null);
 
   const [clientSettingColor, setClientSettingColor] = useState([]);
 
@@ -225,6 +218,19 @@ export default function SingleProject({ id }) {
     }
   };
 
+  const handleMonthSelect = (date) => {
+    if (!date) {
+      const today = new Date();
+      const month = today.getMonth() + 1;
+      const year = today.getFullYear();
+      date = `${year}-${month.toString().padStart(2, '0')}`;
+    } else {
+      date = dayjs(date).format('YYYY-MM');
+    }
+
+    setSelectedMonth(date);
+  };
+
   return (
     <>
       <div className="w-full  max-w-[100vw] overflow-x-hidden p-4 sm:p-6">
@@ -253,37 +259,11 @@ export default function SingleProject({ id }) {
                   </div>
 
                   {projectDetails?.projectType == 'repeating' && (
-                    <div className="relative flex flex-col">
-                      <DatePicker
-                        ref={datePickerRef}
-                        picker="month"
-                        onChange={(date) => {
-                          setSelectedMonth(date ? date.format('YYYY-MM') : '');
-                        }}
-                        placeholder="Select Month"
-                        format="MMMM YYYY"
-                        value={
-                          selectedMonth ? dayjs(selectedMonth, 'YYYY-MM') : null
-                        }
-                        suffixIcon={null}
-                        className="w-[200px] sm:w-[220px] h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] 
-                          text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 
-                        hover:bg-gray-100 transition-colors duration-150"
-                      />
-
-                      <div
-                        className="absolute top-[50%] right-3 -translate-y-1/2 flex items-center justify-center cursor-pointer z-10"
-                        onClick={() => datePickerRef.current.setOpen(true)}
-                      >
-                        <Image
-                          src={images.iconDropdownCalendar}
-                          alt="dropdown icon"
-                          width={11}
-                          height={9}
-                          className="flex-shrink-0"
-                        />
-                      </div>
-                    </div>
+                    <AntDatePicker
+                      picker="month"
+                      value={selectedMonth}
+                      onChange={handleMonthSelect}
+                    />
                   )}
                 </div>
               </div>
@@ -312,10 +292,8 @@ export default function SingleProject({ id }) {
                   />
                 </div>
 
-                {/* Tabs + Legend */}
                 <div className="w-full mt-6">
                   <div className="flex flex-col sm:flex-row justify-between items-center flex-wrap gap-y-4">
-                    {/* Tabs (Left) */}
                     <div className="flex items-center">
                       {tabs.map((tab, index) => (
                         <button
@@ -340,7 +318,6 @@ export default function SingleProject({ id }) {
 
                 {activeTab === 'TIMESHEET' ? (
                   <>
-                    {/* Task Section */}
                     <div className="mt-3">
                       <div className="px-1 py-2">
                         <h2 className="text-[#000000] text-[21px] font-normal capitalize">
@@ -349,7 +326,6 @@ export default function SingleProject({ id }) {
                       </div>
 
                       <div className="bg-[#f7f7f7] overflow-hidden">
-                        {/* Project Header */}
                         <div className="bg-[#2489b3] px-3 py-2 text-white text-sm flex flex-wrap items-center gap-2 sm:flex-nowrap sm:h-[42px] sm:gap-4 sm:text-sm">
                           <span className="font-bold text-[14px] sm:text-[16px] uppercase">
                             {projectDetails?.projectTitle}
@@ -376,7 +352,6 @@ export default function SingleProject({ id }) {
                           </div>
                         </div>
 
-                        {/* Table */}
                         <div className="w-full overflow-x-auto">
                           <table className="w-full min-w-[600px] text-[9px] font-Figtree border border-gray-300">
                             <thead className="sticky top-0 text-black font-medium bg-[#C5C5C5]">
