@@ -1066,21 +1066,18 @@ export default function ClientCard({
                       >
                         {task?.variance ?? 'NA'}
                       </td>
-                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+
+                      {/* <td className="text-center px-4 py-2 text-[12px] font-bold">
                         {task?.isMemberDeleted
                           ? 'Deleted Member'
                           : task?.tm
                           ? task?.tm?.slice(0, 2)
                           : ''}
-                      </td>
-
-                      {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
-                        {task.invoice
-                          ? task.invoice
-                          : task.estimate
-                          ? task.estimate
-                          : task.taskApprovalTypeName}
                       </td> */}
+
+                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+                        {task?.timeSheetInitials}
+                      </td>
 
                       <td className="text-center px-4 py-2 text-[12px] font-medium">
                         {task.invoice

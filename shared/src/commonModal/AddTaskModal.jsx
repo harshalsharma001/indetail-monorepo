@@ -176,12 +176,15 @@ const AddTaskModal = ({
 
   // add task details api
   const fetchAdminTaskDetails = useCallback(async () => {
+
     if (!taskId) return;
     try {
       setIsLoading(true);
       const response = await fetchTaskDetails(taskId, isMember);
       if (response?.status === STATUS_CODES.SUCCESS) {
         const taskData = response?.data?.data;
+    console.log("taskData",taskData)
+
 
         if (taskData) {
           setValue('description', taskData.description || '');
@@ -191,8 +194,20 @@ const AddTaskModal = ({
           setValue('billableHours', taskData.billableHours ?? '');
           setHours(taskData.billableHours ?? '');
           setValue('teamMembers', taskData.assignees || []);
+
+
           setValue('approval', taskData.approvalTypeId);
           setApprovalId(taskData.approvalTypeId);
+
+             const approvalOption = approvalTypesList
+          .map((val) => ({
+            value: val._id,
+            label: val.value,
+          }))
+          .find((opt) => opt.value === taskData.approvalTypeId);
+
+        setValue('approval', approvalOption || null);
+        setApprovalId(taskData.approvalTypeId);
         }
       } else {
         response?.code && toast.error(STATUS_MSG[response.code]);
