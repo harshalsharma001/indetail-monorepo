@@ -1,7 +1,6 @@
 'use client';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { useCallback, useContext, useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
 import {
   adminAddProject,
   deleteProject,
@@ -18,7 +17,12 @@ import {
   Toster,
   ValidationSchema,
   CommonButton,
+  AntDatePicker,
+  CommonTextEditor,
 } from '@in-detail/shared';
+import dayjs from 'dayjs';
+import 'antd/dist/reset.css';
+import { useForm, Controller } from 'react-hook-form';
 
 export default function AddProjects() {
   const router = useRouter();
@@ -72,6 +76,7 @@ export default function AddProjects() {
     setValue,
     getValues,
     watch,
+    control,
     formState: { errors, isSubmitted },
     reset,
     setError,
@@ -541,35 +546,150 @@ export default function AddProjects() {
 
               {/* Date Fields */}
               {projectType === 'single' && (
+                // <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                //   {/* START DATE / MONTH */}
+                //   <div>
+                //     <label className="block text-[12px] text-black mb-2 font-figtree">
+                //       {projectType === 'single' ? 'Start Date' : 'Start Month'}
+                //     </label>
+                //     <div className="relative">
+                //       <AntDatePicker
+                //         picker={projectType === 'single' ? 'date' : 'month'}
+                //         value={startDate ? dayjs(startDate) : null}
+                //         onChange={(date) => {
+                //           if (!date) {
+                //             setStartDate('');
+                //             setValue('startDate', '');
+                //             return;
+                //           }
+
+                //           const formattedForApi =
+                //             projectType === 'single'
+                //               ? dayjs(date).format('YYYY-MM-DD')
+                //               : dayjs(date).format('YYYY-MM');
+
+                //           setStartDate(formattedForApi);
+                //           setValue('startDate', formattedForApi);
+                //           clearErrors('startDate');
+                //         }}
+                //         unstyled
+                //         className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
+                //         format={
+                //           projectType === 'single'
+                //             ? 'DD MMMM YYYY'
+                //             : 'MMMM YYYY'
+                //         }
+                //         placeholder={
+                //           projectType === 'single'
+                //             ? 'Select Date'
+                //             : 'Select Month'
+                //         }
+                //       />
+                //     </div>
+                //     {errors.startDate && (
+                //       <span className="text-red-500 text-xs">
+                //         {errors.startDate.message}
+                //       </span>
+                //     )}
+                //   </div>
+
+                //   {/* END DATE / MONTH */}
+                //   <div>
+                //     <label className="block text-[12px] text-black mb-2 font-figtree">
+                //       {projectType === 'single' ? 'Deadline Date' : 'End Month'}
+                //     </label>
+                //     <AntDatePicker
+                //       picker={projectType === 'single' ? 'date' : 'month'}
+                //       value={endDate ? dayjs(endDate) : null}
+                //       onChange={(date) => {
+                //         if (!date) {
+                //           setEndDate('');
+                //           setValue('endDate', '');
+                //           return;
+                //         }
+
+                //         const formattedForApi =
+                //           projectType === 'single'
+                //             ? dayjs(date).format('YYYY-MM-DD')
+                //             : dayjs(date).format('YYYY-MM');
+
+                //         setEndDate(formattedForApi);
+                //         setValue('endDate', formattedForApi);
+                //         clearErrors('endDate');
+                //       }}
+                //       unstyled
+                //       className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
+                //       format={
+                //         projectType === 'single' ? 'DD MMMM YYYY' : 'MMMM YYYY'
+                //       }
+                //       placeholder={
+                //         projectType === 'single'
+                //           ? 'Select Date'
+                //           : 'Select Month'
+                //       }
+                //       disabledDate={(current) => {
+                //         const start = getValues('startDate');
+                //         if (!start) return false;
+                //         const startDayjs = dayjs(start);
+                //         return (
+                //           current &&
+                //           current.isBefore(
+                //             startDayjs,
+                //             projectType === 'single' ? 'day' : 'month'
+                //           )
+                //         );
+                //       }}
+                //     />
+                //     {errors.endDate && (
+                //       <span className="text-red-500 text-xs">
+                //         {errors.endDate.message}
+                //       </span>
+                //     )}
+                //   </div>
+                // </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                  {/* START DATE / MONTH */}
                   <div>
                     <label className="block text-[12px] text-black mb-2 font-figtree">
                       {projectType === 'single' ? 'Start Date' : 'Start Month'}
                     </label>
                     <div className="relative">
-                      <input
-                        type={projectType === 'single' ? 'date' : 'month'}
-                        onClick={(e) =>
-                          e?.target?.showPicker && e?.target?.showPicker()
-                        }
-                        className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
-                        {...register('startDate', {
-                          validate: (value) => {
-                            if (projectTypeWatch === 'single' && !value) {
-                              return 'Start date is required';
+                      <Controller
+                        control={control}
+                        name="startDate"
+                        rules={{ required: 'Start date is required' }}
+                        render={({ field }) => (
+                          <AntDatePicker
+                            picker={projectType === 'single' ? 'date' : 'month'}
+                            value={field.value ? dayjs(field.value) : null}
+                            onChange={(date) => {
+                              if (!date) {
+                                field.onChange('');
+                                setStartDate('');
+                                return;
+                              }
+                              const formattedForApi =
+                                projectType === 'single'
+                                  ? dayjs(date).format('YYYY-MM-DD')
+                                  : dayjs(date).format('YYYY-MM');
+                              field.onChange(formattedForApi);
+                              setStartDate(formattedForApi);
+                            }}
+                            unstyled
+                            className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
+                            format={
+                              projectType === 'single'
+                                ? 'DD MMMM YYYY'
+                                : 'MMMM YYYY'
                             }
-                            if (projectTypeWatch === 'repeating' && !value) {
-                              return 'Start month is required';
+                            placeholder={
+                              projectType === 'single'
+                                ? 'Select Date'
+                                : 'Select Month'
                             }
-                            return true;
-                          },
-                        })}
-                        value={startDate}
-                        onChange={(e) => {
-                          setStartDate(e.target.value);
-                          setValue('startDate', e.target.value);
-                          clearErrors('startDate');
-                        }}
+                          />
+                        )}
                       />
                     </div>
                     {errors.startDate && (
@@ -578,53 +698,59 @@ export default function AddProjects() {
                       </span>
                     )}
                   </div>
+
+                  {/* END DATE / MONTH */}
                   <div>
                     <label className="block text-[12px] text-black mb-2 font-figtree">
                       {projectType === 'single' ? 'Deadline Date' : 'End Month'}
                     </label>
-                    <input
-                      type={projectType === 'single' ? 'date' : 'month'}
-                      onClick={(e) =>
-                        e?.target?.showPicker && e?.target?.showPicker()
-                      }
-                      className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
-                      {...register('endDate', {
-                        validate: (value) => {
-                          const start = getValues('startDate');
-                          if (projectTypeWatch === 'single' && !value) {
-                            return 'Deadline date is required';
+                    <Controller
+                      control={control}
+                      name="endDate"
+                      rules={{ required: 'Deadline date is required' }}
+                      render={({ field }) => (
+                        <AntDatePicker
+                          picker={projectType === 'single' ? 'date' : 'month'}
+                          value={field.value ? dayjs(field.value) : null}
+                          onChange={(date) => {
+                            if (!date) {
+                              field.onChange('');
+                              setEndDate('');
+                              return;
+                            }
+                            const formattedForApi =
+                              projectType === 'single'
+                                ? dayjs(date).format('YYYY-MM-DD')
+                                : dayjs(date).format('YYYY-MM');
+                            field.onChange(formattedForApi);
+                            setEndDate(formattedForApi);
+                          }}
+                          disabledDate={(current) => {
+                            const start = getValues('startDate');
+                            if (!start) return false;
+                            const startDayjs = dayjs(start);
+                            return (
+                              current &&
+                              current.isBefore(
+                                startDayjs,
+                                projectType === 'single' ? 'day' : 'month'
+                              )
+                            );
+                          }}
+                          unstyled
+                          className="w-full h-[38px] bg-white rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
+                          format={
+                            projectType === 'single'
+                              ? 'DD MMMM YYYY'
+                              : 'MMMM YYYY'
                           }
-                          if (projectTypeWatch === 'repeating' && !value) {
-                            return 'End month is required';
+                          placeholder={
+                            projectType === 'single'
+                              ? 'Select Date'
+                              : 'Select Month'
                           }
-                          if (start && value && value < start) {
-                            return projectTypeWatch === 'single'
-                              ? 'Deadline date must be after or equal to start Date'
-                              : 'End month must be after or equal to start Month';
-                          }
-                          return true;
-                        },
-                      })}
-                      value={endDate}
-                      onChange={(e) => {
-                        setEndDate(e.target.value);
-                        setValue('endDate', e.target.value);
-                        clearErrors('endDate');
-                      }}
-                      min={
-                        getValues('startDate')
-                          ? new Date(
-                              new Date(getValues('startDate')).getTime() +
-                                86400000
-                            )
-                              .toISOString()
-                              .split('T')[0]
-                          : projectType === 'single'
-                          ? new Date(Date.now() + 86400000)
-                              .toISOString()
-                              .split('T')[0]
-                          : new Date().toISOString().slice(0, 7)
-                      }
+                        />
+                      )}
                     />
                     {errors.endDate && (
                       <span className="text-red-500 text-xs">
@@ -695,7 +821,7 @@ export default function AddProjects() {
               )}
 
               {/* Brief */}
-              <div className="mb-8">
+              {/* <div className="mb-8">
                 <label className="block text-[13px] text-black mb-2 font-figtree">
                   Brief (Optional)
                 </label>
@@ -707,6 +833,26 @@ export default function AddProjects() {
                   })}
                   onInput={cleanInputSpaces}
                 />
+                {errors.brief && (
+                  <span className="text-red-500 text-xs">
+                    {errors.brief.message}
+                  </span>
+                )}
+              </div> */}
+
+              {/* Brief */}
+              <div className="mb-8">
+                <label className="block text-[13px] text-black mb-2 font-figtree">
+                  Brief (Optional)
+                </label>
+
+                <CommonTextEditor
+                  initialText={watch('brief') || ''}
+                  onChange={(val) => setValue('brief', val)}
+                  showActions={false}
+                  showFileUpload={false}
+                />
+
                 {errors.brief && (
                   <span className="text-red-500 text-xs">
                     {errors.brief.message}

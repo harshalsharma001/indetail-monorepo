@@ -175,6 +175,7 @@ export default function AdminSetting() {
       }
     } catch (error) {
     } finally {
+      
       setIsLoading(false);
     }
   };

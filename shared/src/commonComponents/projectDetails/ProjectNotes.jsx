@@ -64,7 +64,6 @@ const ProjectNotesPage = ({
     setEditingNote(null);
   };
 
-
   return (
     <>
       {notesData?.length > 0 ? (
@@ -136,13 +135,12 @@ const ProjectNotesPage = ({
                     {showEditor && editingNote?._id === note._id && (
                       <div className="mt-3 mb-5">
                         <CommonTextEditor
-                          onSave={handleSaveNote}
-                          onCancel={() => {
-                            setShowEditor(false);
-                            setEditingNote(null);
-                          }}
                           initialText={editingNote?.text || ''}
                           initialFiles={editingNote?.files || []}
+                          onSave={handleSaveNote}
+                          onCancel={() => setShowEditor(false)}
+                          showActions={true}
+                          showFileUpload={true}
                         />
                       </div>
                     )}
@@ -153,10 +151,12 @@ const ProjectNotesPage = ({
               {showEditor && !editingNote && (
                 <div className="mt-4 mb-5">
                   <CommonTextEditor
+                    initialText={editingNote?.text || ''}
+                    initialFiles={editingNote?.files || []}
                     onSave={handleSaveNote}
-                    onCancel={() => {
-                      setShowEditor(false);
-                    }}
+                    onCancel={() => setShowEditor(false)}
+                    showActions={true}
+                    showFileUpload={true}
                   />
                 </div>
               )}
@@ -181,7 +181,11 @@ const ProjectNotesPage = ({
         </div>
       ) : (
         <div className="text-center py-6">
-          {isMember && <p className='text-center text-gray-500 text-sm py-6'>NO NOTES FOUND</p>}
+          {isMember && (
+            <p className="text-center text-gray-500 text-sm py-6">
+              NO NOTES FOUND
+            </p>
+          )}
 
           <div className="flex justify-end mt-4">
             {!isMember && !showEditor && (
@@ -199,10 +203,12 @@ const ProjectNotesPage = ({
           {showEditor && (
             <div className="mt-4 mb-5">
               <CommonTextEditor
+                initialText={editingNote?.text || ''}
+                initialFiles={editingNote?.files || []}
                 onSave={handleSaveNote}
-                onCancel={() => {
-                  setShowEditor(false);
-                }}
+                onCancel={() => setShowEditor(false)}
+                showActions={true}
+                showFileUpload={true}
               />
             </div>
           )}

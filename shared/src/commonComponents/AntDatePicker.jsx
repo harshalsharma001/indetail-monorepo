@@ -12,8 +12,13 @@ const AntDatePicker = ({
   placeholder = 'Select Month',
   onChange,
   className = '',
+  unstyled = false,
 }) => {
   const datePickerRef = useRef(null);
+
+  const defaultStyles = `w-[200px] sm:w-[220px] h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] 
+    text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 
+    hover:bg-gray-100 transition-colors duration-150`;
 
   return (
     <div className={`relative flex flex-col ${className}`}>
@@ -25,9 +30,14 @@ const AntDatePicker = ({
         format={format}
         value={value ? dayjs(value, 'YYYY-MM') : null}
         suffixIcon={null}
-        className="w-[200px] sm:w-[220px] h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0] 
-        text-[13px] sm:text-[14px] text-black font-normal border border-gray-200 
-        hover:bg-gray-100 transition-colors duration-150"
+        className={
+          unstyled
+            ? 'w-full h-[38px] rounded border-0 shadow-none focus:border-0 focus:shadow-none hover:border-0 hover:shadow-none bg-white text-[13px] text-black'
+            : defaultStyles
+        }
+        // className="w-[200px] sm:w-[220px] h-[36px] sm:h-[38px] px-3 pr-8 bg-[#F0F0F0]
+        // text-[13px] sm:text-[14px] text-black font-normal border border-gray-200
+        // hover:bg-gray-100 transition-colors duration-150"
       />
 
       <div

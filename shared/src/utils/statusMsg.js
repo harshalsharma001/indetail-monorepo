@@ -84,4 +84,5 @@ export const STATUS_MSG = {
   186: 'Client is inactive',
   187: 'Client is deleted',
   188: 'Project is inactive',
+  189: 'DeadlineDate should be greater than startDate',
 };

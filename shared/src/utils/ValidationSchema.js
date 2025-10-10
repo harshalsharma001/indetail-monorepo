@@ -63,10 +63,6 @@ export const ValidationSchema = {
       value: 50,
       message: 'First name must not exceed 50 characters',
     },
-    // pattern: {
-    //   value: /^[a-zA-Z\s]+$/,
-    //   message: 'First name can only contain letters and spaces',
-    // },
   },
   surname: {
     required: 'Surname is required',
@@ -78,10 +74,6 @@ export const ValidationSchema = {
       value: 50,
       message: 'Surname must not exceed 50 characters',
     },
-    // pattern: {
-    //   value: /^[a-zA-Z\s]+$/,
-    //   message: 'Surname can only contain letters and spaces',
-    // },
   },
 
   timeSheetInitials: {
@@ -128,18 +120,6 @@ export const ValidationSchema = {
     },
   },
 
-  // billableHours: {
-  //   required: 'billableHours  is required',
-  //   pattern: {
-  //     value: /^\d+$/,
-  //     message: 'Please enter a valid number for billableHours ',
-  //   },
-  //   min: {
-  //     value: 0,
-  //     message: 'billableHours  must be a positive number',
-  //   },
-  // },
-
   clientName: {
     required: 'Client name is required',
     minLength: {
@@ -150,10 +130,6 @@ export const ValidationSchema = {
       value: 100,
       message: 'Client name must not exceed 100 characters',
     },
-    // pattern: {
-    //   value: /^[a-zA-Z\s]+$/,
-    //   message: 'Client name can only contain letters and spaces',
-    // },
   },
 
   notes: {
@@ -261,19 +237,18 @@ export const ValidationSchema = {
   },
 
   projectTitle: {
-    required: 'project title  is required',
+    required: 'Project title  is required',
     minLength: {
       value: 2,
-      message: 'project title must be at least 2 characters',
+      message: 'Project title must be at least 2 characters',
     },
     maxLength: {
       value: 100,
-      message: 'project title must not exceed 100 characters',
+      message: 'Project title must not exceed 100 characters',
     },
   },
 
   poNumber: {
-    // required: 'Purchase Order Number is required',
     minLength: {
       value: 3,
       message: 'Purchase Order Number must be at least 3 characters',
@@ -287,11 +262,11 @@ export const ValidationSchema = {
   brief: {
     minLength: {
       value: 3,
-      message: 'brief must be at least 3 characters',
+      message: 'Brief must be at least 3 characters',
     },
-    maxLength: {
-      value: 100,
-      message: 'brief must not exceed 100 characters',
-    },
+    // maxLength: {
+    //   value: 100,
+    //   message: 'Brief must not exceed 100 characters',
+    // },
   },
 };
