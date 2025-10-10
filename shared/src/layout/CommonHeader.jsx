@@ -11,6 +11,7 @@ import { adminLogout, memberLogout } from '../services/APIClient';
 import { UserContext } from '../Context/UserContext';
 import { PROJECT_TYPES } from '../utils/Constant';
 import Toster from '../utils/Toaster';
+import CommonButton from '../commonComponents/CommonButton';
 
 export default function CommonHeader({ setIsSidebarOpen }) {
   const router = useRouter();
@@ -169,12 +170,24 @@ export default function CommonHeader({ setIsSidebarOpen }) {
 
             {userType === 'teamMember' && (
               <>
-                <button
+                {/* <button
                   onClick={handleProfileClick}
                   className="w-full text-left px-4 py-1 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
                 >
                   Edit Profile
-                </button>
+                </button> */}
+
+                <CommonButton
+                  label="Edit Profile"
+                  onClick={handleProfileClick}
+                  width="100%" 
+                  px="16px"
+                  py="4px" 
+                  fontSize="14px" 
+                  textColor="text-gray-700"
+                  bgColor="bg-transparent"
+                  className="text-left hover:bg-gray-100 transition-colors font-medium"
+                />
 
                 <hr className="my-1 border-gray-200" />
               </>

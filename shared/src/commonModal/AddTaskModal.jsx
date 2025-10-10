@@ -23,18 +23,17 @@ import { fetchSettings as fetchSettingsAPI } from '../services/APIClient';
 import { toast } from 'react-toastify';
 import Toster from '../utils/Toaster';
 import FormDropdown from './FormDropdown';
+import CommonButton from '../commonComponents/CommonButton';
+import Select from 'react-select';
 
 const AddTaskModal = ({
   onClose,
   teamMembers,
   projectId,
-  estimate,
-  invoice,
   approvalTypeId,
   onSuccess,
   selectedTask,
   isMember,
-  tasks,
 }) => {
   const { setIsLoading } = useContext(UserContext);
   const taskId = selectedTask?.taskId || null;
@@ -101,7 +100,11 @@ const AddTaskModal = ({
         formData.append('assignees', assigneesString);
       }
 
-      formData.append('approvalTypeId', data.approval);
+      // formData.append('approvalTypeId', data.approval);
+
+      formData.append('approvalTypeId', data.approval?.value || '');
+
+
       if (data?.estimate) {
         formData.append('estimate', data.estimate);
       }
@@ -145,10 +148,6 @@ const AddTaskModal = ({
   const hourlyRateOptions = Array.from({ length: 150 }, (_, i) => ({
     _id: String(i + 1),
     value: String(i + 1),
-  }));
-  const billableHourOptions = hourlyRateOptions.map((val) => ({
-    label: val?.value,
-    value: val?.value,
   }));
 
   const descriptionRegister = register(
@@ -395,23 +394,94 @@ const AddTaskModal = ({
         <div className="my-4 bg-[#217093] W-[400px] h-[4px] rounded" />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-          <div className="w-full mt-[-8px]">
+          <div className="w-full">
             <Controller
               name="approval"
               control={control}
               rules={ValidationSchema.approval}
               render={({ field }) => (
-                <FormDropdown
-                  label="APPROVAL"
-                  placeholder="Select"
-                  options={approvalTypesList.map((val) => ({
-                    value: val._id,
-                    label: val.value,
-                  }))}
-                  error={errors.approval?.message}
-                  {...field}
-                  mb="mb-[8px]"
-                />
+                <>
+                  <label className="block text-[14px] font-medium text-[#000000] mb-[4px]">
+                    APPROVAL
+                  </label>
+
+                  <Select
+                    {...field}
+                    value={
+                      approvalTypesList
+                        .map((val) => ({
+                          value: val._id,
+                          label: val.value,
+                        }))
+                        .find(
+                          (option) => option.value === field.value?.value
+                        ) || field.value
+                    }
+                    onChange={(selectedOption) =>
+                      field.onChange(selectedOption)
+                    }
+                    options={approvalTypesList.map((val) => ({
+                      value: val._id,
+                      label: val.value,
+                    }))}
+                    placeholder="Select"
+                    menuPortalTarget={document.body}
+                    menuPosition="fixed"
+                    components={{
+                      IndicatorSeparator: () => null,
+                    }}
+                    styles={{
+                      control: (base, state) => ({
+                        ...base,
+                        borderColor: state.isFocused ? '#217093' : '#d1d5db',
+                        boxShadow: state.isFocused
+                          ? '0 0 0 1px #217093'
+                          : 'none',
+                        borderRadius: '6px',
+                        minHeight: '40px',
+                        fontSize: '14px',
+                        fontFamily: 'Figtree, sans-serif',
+                        paddingLeft: '2px',
+                        '&:hover': {
+                          borderColor: '#217093',
+                        },
+                      }),
+                      menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+                      menu: (base) => ({
+                        ...base,
+                        borderRadius: '6px',
+                        marginTop: '4px',
+                        zIndex: 9999,
+                      }),
+                      option: (base, state) => ({
+                        ...base,
+                        backgroundColor: state.isSelected
+                          ? '#217093'
+                          : state.isFocused
+                          ? '#f1f5f9'
+                          : '#ffffff',
+                        color: state.isSelected ? '#ffffff' : '#000000',
+                        fontSize: '14px',
+                        padding: '8px 10px',
+                        cursor: 'pointer',
+                      }),
+                      placeholder: (base) => ({
+                        ...base,
+                        color: '#9ca3af',
+                      }),
+                      singleValue: (base) => ({
+                        ...base,
+                        color: '#000000',
+                      }),
+                    }}
+                  />
+
+                  {errors.approval?.message && (
+                    <p className="text-red-500 text-[12px] mt-[2px]">
+                      {errors.approval?.message}
+                    </p>
+                  )}
+                </>
               )}
             />
           </div>
@@ -482,20 +552,28 @@ const AddTaskModal = ({
         </div>
 
         <div className="flex justify-between items-center ">
-          <button
-            type="button"
-            className="w-[109px] h-[39px] bg-[#F3F3F3] rounded text-[#000000] text-[14px] font-semibold font-figtree"
+          <CommonButton
+            label="CANCEL"
             onClick={onClose}
-          >
-            CANCEL
-          </button>
+            type="button"
+            bgColor="bg-[#F3F3F3]"
+            textColor="text-[#000000]"
+            width="109px"
+            height="39px"
+            fontSize="14px"
+            className="font-figtree font-semibold rounded"
+          />
 
-          <button
+          <CommonButton
+            label="SAVE TASK"
             type="submit"
-            className="w-[109px] h-[39px] bg-[#217093] rounded text-[#FFFFFF] text-[14px] font-semibold font-figtree "
-          >
-            SAVE TASK
-          </button>
+            bgColor="bg-[#217093]"
+            textColor="text-[#FFFFFF]"
+            width="109px"
+            height="39px"
+            fontSize="14px"
+            className="font-figtree font-semibold rounded"
+          />
         </div>
       </form>
     </div>

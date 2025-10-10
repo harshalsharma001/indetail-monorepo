@@ -46,3 +46,17 @@ body {
   left: -2px;
   top: 7px !important;
 }
+
+/* Custom overrides for unstyled AntDatePicker */
+.custom-ant-picker.ant-picker {
+  border: none !important;
+  box-shadow: none !important;
+  background: white !important;
+}
+
+.custom-ant-picker.ant-picker:hover,
+.custom-ant-picker.ant-picker:focus {
+  border: none !important;
+  box-shadow: none !important;
+}
+

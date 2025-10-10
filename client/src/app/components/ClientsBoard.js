@@ -53,7 +53,7 @@ export default function ClientBoard({ id }) {
   return (
     <div className="min-h-screen bg-white p-4 sm:p-6">
       <div className="flex flex-col md:flex-row gap-8 md:items-start">
-        <div className="flex justify-center md:justify-start">
+        <div className="flex justify-center md:justify-start cursor-pointer">
           <Image
             src={images.clientLogo}
             alt="Logo"

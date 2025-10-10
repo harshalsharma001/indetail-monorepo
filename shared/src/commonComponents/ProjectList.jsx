@@ -135,7 +135,7 @@ export default function ProjectList({
             <div className="flex items-center gap-2 text-[12px] font-figtree font-medium mt-4 ">
               <button
                 onClick={() => setActiveTab('ACTIVE')}
-                className={`px-3 py-1 rounded transition duration-200 ${
+                className={`px-3 py-2 rounded transition duration-200 ${
                   activeTab === 'ACTIVE'
                     ? 'bg-blueShade text-white'
                     : 'text-black'
@@ -143,10 +143,10 @@ export default function ProjectList({
               >
                 ACTIVE
               </button>
-              <span className="text-black">|</span>
+              {/* <span className="text-black">|</span> */}
               <button
                 onClick={() => setActiveTab('INACTIVE')}
-                className={`px-3 py-1 rounded transition duration-200 ${
+                className={`px-3 py-2 rounded transition duration-200 ${
                   activeTab === 'INACTIVE'
                     ? 'bg-blueShade text-white'
                     : 'text-black'

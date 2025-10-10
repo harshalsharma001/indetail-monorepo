@@ -55,9 +55,16 @@ function CommonBrief({ projectDetails }) {
                   </span>
                 </div>
 
-                <div className="text-[14px] text-[#000000] font-normal space-y-3  p-3">
+                {/* <div className="text-[14px] text-[#000000] font-normal space-y-3  p-3">
                   <p>{projectDetails?.brief}</p>
-                </div>
+                </div> */}
+
+                <div
+                  className="text-[14px] text-[#000000] font-normal space-y-3 p-3"
+                  dangerouslySetInnerHTML={{
+                    __html: projectDetails?.brief || '',
+                  }}
+                />
               </div>
 
               {/* Info Grid - Responsive */}
