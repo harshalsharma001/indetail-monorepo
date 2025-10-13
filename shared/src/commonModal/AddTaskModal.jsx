@@ -104,7 +104,6 @@ const AddTaskModal = ({
 
       formData.append('approvalTypeId', data.approval?.value || '');
 
-
       if (data?.estimate) {
         formData.append('estimate', data.estimate);
       }
@@ -176,15 +175,13 @@ const AddTaskModal = ({
 
   // add task details api
   const fetchAdminTaskDetails = useCallback(async () => {
-
     if (!taskId) return;
     try {
       setIsLoading(true);
       const response = await fetchTaskDetails(taskId, isMember);
       if (response?.status === STATUS_CODES.SUCCESS) {
         const taskData = response?.data?.data;
-    console.log("taskData",taskData)
-
+        console.log('taskData', taskData);
 
         if (taskData) {
           setValue('description', taskData.description || '');
@@ -195,19 +192,18 @@ const AddTaskModal = ({
           setHours(taskData.billableHours ?? '');
           setValue('teamMembers', taskData.assignees || []);
 
-
           setValue('approval', taskData.approvalTypeId);
           setApprovalId(taskData.approvalTypeId);
 
-             const approvalOption = approvalTypesList
-          .map((val) => ({
-            value: val._id,
-            label: val.value,
-          }))
-          .find((opt) => opt.value === taskData.approvalTypeId);
+          const approvalOption = approvalTypesList
+            .map((val) => ({
+              value: val._id,
+              label: val.value,
+            }))
+            .find((opt) => opt.value === taskData.approvalTypeId);
 
-        setValue('approval', approvalOption || null);
-        setApprovalId(taskData.approvalTypeId);
+          setValue('approval', approvalOption);
+          setApprovalId(taskData.approvalTypeId);
         }
       } else {
         response?.code && toast.error(STATUS_MSG[response.code]);
@@ -217,19 +213,18 @@ const AddTaskModal = ({
     } finally {
       setIsLoading(false);
     }
-  }, [taskId, setIsLoading]);
+  }, [taskId, isMember, setIsLoading, approvalTypesList]);
 
   useEffect(() => {
-    if (taskId) {
-      fetchAdminTaskDetails(taskId);
+    if (taskId && approvalTypesList.length > 0) {
+      fetchAdminTaskDetails();
     }
-  }, [taskId, approvalTypeId]);
+  }, [taskId, approvalTypesList]);
 
   const generateHoursOptions = () => {
     const options = [];
     for (let h = 0; h < 40; h++) {
       for (let m of [0, 15, 30, 45]) {
-        // skip 00:00
         if (h === 0 && m === 0) continue;
 
         const hour = h.toString().padStart(2, '0');
@@ -241,7 +236,7 @@ const AddTaskModal = ({
         });
       }
     }
-    // Add the explicit last time value of '40:00'
+
     options.push({
       value: '40:00',
       label: '40:00',
@@ -292,7 +287,7 @@ const AddTaskModal = ({
             placeholder="Add description"
             {...descriptionRegister}
             onChange={(e) => {
-              const value = e.target.value.replace(/^\s+/, ''); // Remove leading spaces
+              const value = e.target.value.replace(/^\s+/, '');
               setDescriptionCount(value.length);
               setValue('description', value, { shouldValidate: true });
             }}
@@ -422,16 +417,7 @@ const AddTaskModal = ({
 
                   <Select
                     {...field}
-                    value={
-                      approvalTypesList
-                        .map((val) => ({
-                          value: val._id,
-                          label: val.value,
-                        }))
-                        .find(
-                          (option) => option.value === field.value?.value
-                        ) || field.value
-                    }
+                    value={field.value}
                     onChange={(selectedOption) =>
                       field.onChange(selectedOption)
                     }

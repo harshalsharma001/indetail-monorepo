@@ -52,7 +52,6 @@ const Login = ({ projectType }) => {
       setIsLoading(false);
     } catch (error) {
       console.error('Login failed', error);
-    
     }
   };
 
@@ -74,7 +73,6 @@ const Login = ({ projectType }) => {
               : 'MEMBER LOGIN'}
           </h2>
 
-   
           <form onSubmit={handleSubmit(onSubmit)} className="w-full">
             <input
               {...register('emailaddress', ValidationSchema.emailaddress)}

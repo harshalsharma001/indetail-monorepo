@@ -53,9 +53,10 @@ export default function ClientCard({
   baseProjectId,
 }) {
   const { setIsLoading } = useContext(UserContext);
+  const colors = useSelector((state) => state.user.colors);
+
   const router = useRouter();
   const userDetail = useSelector((state) => state.user.userDetail);
-  const colors = useSelector((state) => state.user.colors);
 
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showLogModal, setShowLogModal] = useState(false);
@@ -66,23 +67,6 @@ export default function ClientCard({
   const [isReOpenTask, setIsReOpenTask] = useState(false);
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
-
-  // const getRowColor = (status) => {
-  //   switch (status) {
-  //     case 'completed':
-  //       return 'bg-[#e6efb5]';
-  //     case 'pending':
-  //       return 'bg-[#E0F2F9]';
-  //     case 'reopen':
-  //       return 'bg-[#E0F2F9]';
-  //     case 'closed':
-  //       return 'bg-[#cfdee5]';
-  //     case 'in-progress':
-  //       return 'bg-[#eaeaea]';
-  //     default:
-  //       return 'bg-lightWhite';
-  //   }
-  // };
 
   const getRowColor = (status) => {
     if (!status) return '#ffffff';
@@ -112,11 +96,38 @@ export default function ClientCard({
       return colors[key];
     }
 
-    //  Use fallback constant color
     if (key && statusFallbackMap[key]) return statusFallbackMap[key];
 
     return '#ffffff';
   };
+
+  //   const getRowColor = useCallback(
+  //   (status) => {
+  //     if (!status) return '#ffffff';
+
+  //     const lowerStatus = status.toLowerCase();
+  //     const statusKeyMap = {
+  //       pending: 'pending',
+  //       reopen: 'pending',
+  //       'in-progress': 'inProgress',
+  //       completed: 'completed',
+  //       invoiced: 'invoiced',
+  //       closed: 'closed',
+  //     };
+
+  //     const statusFallbackMap = {
+  //       pending: colors.pending,
+  //       inProgress: colors.inProgress,
+  //       completed: colors.completed,
+  //       invoiced: colors.invoiced,
+  //       closed: colors.closed,
+  //     };
+
+  //     const key = statusKeyMap[lowerStatus];
+  //     return key ? statusFallbackMap[key] : '#ffffff';
+  //   },
+  //   [colors]
+  // );
 
   const renderStatusContent = (status, task) => {
     switch (status?.toLowerCase()) {
