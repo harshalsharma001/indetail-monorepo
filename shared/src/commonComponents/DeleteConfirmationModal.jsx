@@ -33,7 +33,7 @@ const DeleteConfirmationModal = ({
           <p className="text-[19px] font-Figtree text-[#217093] mb-6 leading-5 font-medium">
             Delete <span className="font-semibold">{headingName}</span> – Are
             you
-            <span className="font-semibold"> SURE</span>?
+            <span className="font-semibold"> SURE</span> ?
           </p>
 
           <div className="flex gap-3 justify-center pt-5">

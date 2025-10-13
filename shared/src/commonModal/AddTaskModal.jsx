@@ -181,7 +181,6 @@ const AddTaskModal = ({
       const response = await fetchTaskDetails(taskId, isMember);
       if (response?.status === STATUS_CODES.SUCCESS) {
         const taskData = response?.data?.data;
-        console.log('taskData', taskData);
 
         if (taskData) {
           setValue('description', taskData.description || '');
