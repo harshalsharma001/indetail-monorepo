@@ -293,7 +293,7 @@ export default function AdminSetting() {
                 <React.Fragment key={tab}>
                   <span
                     onClick={() => setActiveTab(tab)}
-                    className={`cursor-pointer rounded px-3 py-1 ${
+                    className={`cursor-pointer rounded px-3 py-2 ${
                       activeTab === tab
                         ? 'bg-blueShade text-white'
                         : 'text-black'

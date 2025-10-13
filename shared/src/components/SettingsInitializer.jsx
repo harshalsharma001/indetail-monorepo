@@ -10,18 +10,16 @@ export default function SettingsInitializer() {
   const userToken = useSelector((state) => state.user.userToken);
 
   useEffect(() => {
-    // if (!userDetail || !userDetail?.type) return;
-    if (!userToken || !userDetail || userDetail?.type !== PROJECT_TYPES.ADMIN)
-      return;
+    if (!userToken || !userDetail) return;
 
     dispatch(fetchSettings());
 
     const intervalId = setInterval(() => {
       dispatch(fetchSettings());
-    }, 5 * 60 * 1000);
+    }, 1 * 60 * 1000);
 
     return () => clearInterval(intervalId);
-  }, [dispatch, userDetail]);
+  }, [dispatch, userDetail, userToken]);
 
   return null;
 }
