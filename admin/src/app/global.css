@@ -87,3 +87,16 @@ body {
 .ant-picker.ant-picker-outlined.css-dev-only-do-not-override-1odpy5d.w-full.h-\[38px\].rounded.border-0.shadow-none.focus\:border-0.focus\:shadow-none.hover\:border-0.hover\:shadow-none.bg-white.text-\[13px\].text-black :focus-within {
   border-color: transparent !important;
 }
+
+/* ✅ Force background for AntDatePicker when used inside .custom-ant-picker */
+.custom-ant-picker .ant-picker {
+  background-color: #f3f3f3 !important;
+  border-radius: 6px !important;
+  width: 100% !important;
+  height: 38px !important;
+}
+
+.custom-ant-picker .ant-picker-input > input {
+  background-color: transparent !important;
+}
+
