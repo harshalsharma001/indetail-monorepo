@@ -1,25 +1,21 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchSettings } from '../redux/slices/userSlice';
 
 export default function SettingsInitializer() {
   const dispatch = useDispatch();
 
-  const userDetail = useSelector((state) => state.user.userDetail);
-  const userToken = useSelector((state) => state.user.userToken);
+  const { token } = useSelector((state) => state.user);
+   const isInitialized = useRef(false); 
 
-  useEffect(() => {
-    if (!userToken || !userDetail) return;
+ useEffect(() => {
+   // only run once when logged in and not already initialized
+   if (!token || isInitialized.current) return;
 
-    dispatch(fetchSettings());
-
-    const intervalId = setInterval(() => {
-      dispatch(fetchSettings());
-    }, 1 * 60 * 1000);
-
-    return () => clearInterval(intervalId);
-  }, [dispatch, userDetail, userToken]);
+   isInitialized.current = true;
+   dispatch(fetchSettings(true));
+  }, [dispatch, token]);
 
   return null;
 }

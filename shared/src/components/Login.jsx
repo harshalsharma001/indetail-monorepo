@@ -3,11 +3,7 @@ import Image from 'next/image';
 import { images } from '../utils/Images';
 import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
-import {
-  fetchSettings,
-  handleAdminLogin,
-  handleMemberLogin,
-} from '../redux/slices/userSlice';
+import { handleAdminLogin, handleMemberLogin } from '../redux/slices/userSlice';
 import { STATUS_CODES } from '../utils/statusCode';
 import { useDispatch } from 'react-redux';
 import Toster from '../utils/Toaster';
@@ -43,7 +39,6 @@ const Login = ({ projectType }) => {
       }
 
       if (response?.code === STATUS_CODES.SUCCESS) {
-        await dispatch(fetchSettings());
         Toster('Login successful', 'success');
         router.push(
           projectType === PROJECT_TYPES.ADMIN ? '/dashboard' : '/team-dashboard'
