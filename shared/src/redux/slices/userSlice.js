@@ -6,6 +6,7 @@ import { fetchSettingsAPI, STATUS_CODES } from '@in-detail/shared';
 const initialState = {
   userDetail: {},
   projectType: PROJECT_TYPES,
+  token: null,
   colors: {},
   isLoading: false,
 };
@@ -40,9 +41,9 @@ export const handleMemberLogin = createAsyncThunk(
 // Async thunk to fetch settings
 export const fetchSettings = createAsyncThunk(
   'user/fetchSettings',
-  async (_, { rejectWithValue }) => {
+  async (withDeletedData = true, { rejectWithValue }) => {
     try {
-      const response = await fetchSettingsAPI(true);
+      const response = await fetchSettingsAPI(withDeletedData);
       if (response?.data?.code === STATUS_CODES.SUCCESS) {
         return response?.data?.data;
       }
@@ -62,7 +63,7 @@ const userSlice = createSlice({
       state.userDetail = {};
       state.colors = {};
       state.userDetail = {};
-      
+        state.token = null; 
     },
 
     updateUserDetail: (state, action) => {
@@ -83,11 +84,13 @@ const userSlice = createSlice({
         state.isLoading = true;
       })
       .addCase(handleAdminLogin.fulfilled, (state, { payload }) => {
+
         state.isLoading = false;
         state.userDetail = {
           ...payload?.data,
           type: PROJECT_TYPES.ADMIN,
         };
+          state.token = payload?.data?.token || null;
       })
       .addCase(handleAdminLogin.rejected, (state) => {
         state.isLoading = false;
@@ -104,6 +107,7 @@ const userSlice = createSlice({
           ...payload?.data,
           type: PROJECT_TYPES.TEAM_MEMBER,
         };
+         state.token = payload?.data?.token || null; 
       })
       .addCase(handleMemberLogin.rejected, (state) => {
         state.isLoading = false;

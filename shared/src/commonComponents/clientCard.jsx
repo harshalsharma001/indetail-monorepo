@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import ContextualPopup from './contextualPopup';
 import { images } from '../utils/Images';
-import React, { useCallback, useContext, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import AddTaskModal from '../commonModal/AddTaskModal';
 import AddLogModal from '../commonModal/AddLogModal';
 import {
@@ -28,7 +28,8 @@ import { UserContext } from '../Context/UserContext';
 import Toster from '../utils/Toaster';
 import { FiMoreHorizontal } from 'react-icons/fi';
 import { useRouter } from 'next/navigation';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchSettings } from '../redux/slices/userSlice';
 import AlertBeforeStatusChange from './AlertBeforeStatusChange';
 import { toast } from 'react-toastify';
 import { STATUS_MSG } from '../utils/statusMsg';
@@ -53,6 +54,7 @@ export default function ClientCard({
   baseProjectId,
 }) {
   const { setIsLoading } = useContext(UserContext);
+  const dispatch = useDispatch();
   const colors = useSelector((state) => state.user.colors);
 
   const router = useRouter();
@@ -67,6 +69,15 @@ export default function ClientCard({
   const [isReOpenTask, setIsReOpenTask] = useState(false);
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
+
+  useEffect(() => {
+    if (
+      (!colors || Object.keys(colors || {}).length === 0) &&
+      (userDetail?._id || userDetail?.token)
+    ) {
+      dispatch(fetchSettings(true));
+    }
+  }, [dispatch, colors, userDetail?._id, userDetail?.token]);
 
   const getRowColor = (status) => {
     if (!status) return '#ffffff';
@@ -100,34 +111,6 @@ export default function ClientCard({
 
     return '#ffffff';
   };
-
-  //   const getRowColor = useCallback(
-  //   (status) => {
-  //     if (!status) return '#ffffff';
-
-  //     const lowerStatus = status.toLowerCase();
-  //     const statusKeyMap = {
-  //       pending: 'pending',
-  //       reopen: 'pending',
-  //       'in-progress': 'inProgress',
-  //       completed: 'completed',
-  //       invoiced: 'invoiced',
-  //       closed: 'closed',
-  //     };
-
-  //     const statusFallbackMap = {
-  //       pending: colors.pending,
-  //       inProgress: colors.inProgress,
-  //       completed: colors.completed,
-  //       invoiced: colors.invoiced,
-  //       closed: colors.closed,
-  //     };
-
-  //     const key = statusKeyMap[lowerStatus];
-  //     return key ? statusFallbackMap[key] : '#ffffff';
-  //   },
-  //   [colors]
-  // );
 
   const renderStatusContent = (status, task) => {
     switch (status?.toLowerCase()) {
@@ -1217,9 +1200,7 @@ export default function ClientCard({
                   <td className="text-center px-4 py-2 text-[12px] font-bold">
                     NA
                   </td>
-                  {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
-                      {task.invoice ?? 'NA'}
-                    </td> */}
+
                   <td className="text-center px-4 py-2 text-[12px] font-bold">
                     NA
                   </td>
