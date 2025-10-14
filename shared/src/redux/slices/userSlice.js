@@ -63,7 +63,7 @@ const userSlice = createSlice({
       state.userDetail = {};
       state.colors = {};
       state.userDetail = {};
-        state.token = null; 
+      state.token = null;
     },
 
     updateUserDetail: (state, action) => {
@@ -84,13 +84,12 @@ const userSlice = createSlice({
         state.isLoading = true;
       })
       .addCase(handleAdminLogin.fulfilled, (state, { payload }) => {
-
         state.isLoading = false;
         state.userDetail = {
           ...payload?.data,
           type: PROJECT_TYPES.ADMIN,
         };
-          state.token = payload?.data?.token || null;
+        state.token = payload?.data?.token || null;
       })
       .addCase(handleAdminLogin.rejected, (state) => {
         state.isLoading = false;
@@ -107,7 +106,7 @@ const userSlice = createSlice({
           ...payload?.data,
           type: PROJECT_TYPES.TEAM_MEMBER,
         };
-         state.token = payload?.data?.token || null; 
+        state.token = payload?.data?.token || null;
       })
       .addCase(handleMemberLogin.rejected, (state) => {
         state.isLoading = false;
