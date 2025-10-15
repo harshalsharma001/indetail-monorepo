@@ -85,4 +85,7 @@ export const STATUS_MSG = {
   187: 'Client is deleted',
   188: 'Project is inactive',
   189: 'DeadlineDate should be greater than startDate',
+  190: 'At least 6 years of months are required.',
+  191: 'Duplicate years not allowed.',
+  192: 'Duplicate months not allowed.',
 };

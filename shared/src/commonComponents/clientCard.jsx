@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import ContextualPopup from './contextualPopup';
 import { images } from '../utils/Images';
-import React, { useCallback, useContext, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
 import AddTaskModal from '../commonModal/AddTaskModal';
 import AddLogModal from '../commonModal/AddLogModal';
 import {
@@ -28,7 +28,8 @@ import { UserContext } from '../Context/UserContext';
 import Toster from '../utils/Toaster';
 import { FiMoreHorizontal } from 'react-icons/fi';
 import { useRouter } from 'next/navigation';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchSettings } from '../redux/slices/userSlice';
 import AlertBeforeStatusChange from './AlertBeforeStatusChange';
 import { toast } from 'react-toastify';
 import { STATUS_MSG } from '../utils/statusMsg';
@@ -53,9 +54,11 @@ export default function ClientCard({
   baseProjectId,
 }) {
   const { setIsLoading } = useContext(UserContext);
+  const dispatch = useDispatch();
+  const colors = useSelector((state) => state.user.colors);
+
   const router = useRouter();
   const userDetail = useSelector((state) => state.user.userDetail);
-  const colors = useSelector((state) => state.user.colors);
 
   const [showTaskModal, setShowTaskModal] = useState(false);
   const [showLogModal, setShowLogModal] = useState(false);
@@ -67,22 +70,14 @@ export default function ClientCard({
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
 
-  // const getRowColor = (status) => {
-  //   switch (status) {
-  //     case 'completed':
-  //       return 'bg-[#e6efb5]';
-  //     case 'pending':
-  //       return 'bg-[#E0F2F9]';
-  //     case 'reopen':
-  //       return 'bg-[#E0F2F9]';
-  //     case 'closed':
-  //       return 'bg-[#cfdee5]';
-  //     case 'in-progress':
-  //       return 'bg-[#eaeaea]';
-  //     default:
-  //       return 'bg-lightWhite';
+  // useEffect(() => {
+  //   if (
+  //     (!colors || Object.keys(colors || {}).length === 0) &&
+  //     (userDetail?._id || userDetail?.token)
+  //   ) {
+  //     dispatch(fetchSettings(true));
   //   }
-  // };
+  // }, [dispatch, colors, userDetail?._id, userDetail?.token]);
 
   const getRowColor = (status) => {
     if (!status) return '#ffffff';
@@ -112,7 +107,6 @@ export default function ClientCard({
       return colors[key];
     }
 
-    //  Use fallback constant color
     if (key && statusFallbackMap[key]) return statusFallbackMap[key];
 
     return '#ffffff';
@@ -1066,21 +1060,18 @@ export default function ClientCard({
                       >
                         {task?.variance ?? 'NA'}
                       </td>
-                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+
+                      {/* <td className="text-center px-4 py-2 text-[12px] font-bold">
                         {task?.isMemberDeleted
                           ? 'Deleted Member'
                           : task?.tm
                           ? task?.tm?.slice(0, 2)
                           : ''}
-                      </td>
-
-                      {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
-                        {task.invoice
-                          ? task.invoice
-                          : task.estimate
-                          ? task.estimate
-                          : task.taskApprovalTypeName}
                       </td> */}
+
+                      <td className="text-center px-4 py-2 text-[12px] font-bold">
+                        {task?.timeSheetInitials}
+                      </td>
 
                       <td className="text-center px-4 py-2 text-[12px] font-medium">
                         {task.invoice
@@ -1209,9 +1200,7 @@ export default function ClientCard({
                   <td className="text-center px-4 py-2 text-[12px] font-bold">
                     NA
                   </td>
-                  {/* <td className="text-center px-4 py-2 text-[12px] font-medium">
-                      {task.invoice ?? 'NA'}
-                    </td> */}
+
                   <td className="text-center px-4 py-2 text-[12px] font-bold">
                     NA
                   </td>

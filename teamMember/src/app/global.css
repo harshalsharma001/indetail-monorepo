@@ -75,3 +75,15 @@ body {
   box-shadow: none !important;
 }
 
+/* Force background for AntDatePicker when used inside .custom-ant-picker */
+.custom-ant-picker .ant-picker {
+  background-color: #f3f3f3 !important;
+  border-radius: 6px !important;
+  width: 100% !important;
+  height: 38px !important;
+}
+
+.custom-ant-picker .ant-picker-input > input {
+  background-color: transparent !important;
+}
+
