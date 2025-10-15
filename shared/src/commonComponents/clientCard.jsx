@@ -70,14 +70,14 @@ export default function ClientCard({
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
 
-  useEffect(() => {
-    if (
-      (!colors || Object.keys(colors || {}).length === 0) &&
-      (userDetail?._id || userDetail?.token)
-    ) {
-      dispatch(fetchSettings(true));
-    }
-  }, [dispatch, colors, userDetail?._id, userDetail?.token]);
+  // useEffect(() => {
+  //   if (
+  //     (!colors || Object.keys(colors || {}).length === 0) &&
+  //     (userDetail?._id || userDetail?.token)
+  //   ) {
+  //     dispatch(fetchSettings(true));
+  //   }
+  // }, [dispatch, colors, userDetail?._id, userDetail?.token]);
 
   const getRowColor = (status) => {
     if (!status) return '#ffffff';
