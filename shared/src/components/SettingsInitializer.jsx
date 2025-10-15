@@ -2,26 +2,23 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchSettings } from '../redux/slices/userSlice';
+import { PROJECT_TYPES } from '../utils/Constant';
 
 export default function SettingsInitializer() {
   const dispatch = useDispatch();
-
-  const userDetail = useSelector((state) => state.user.userDetail);
-  const userToken = useSelector((state) => state.user.userToken);
+  const { userDetail, token } = useSelector((state) => state.user);
 
   useEffect(() => {
-    // if (!userDetail || !userDetail?.type) return;
-    if (!userToken || !userDetail || userDetail?.type !== PROJECT_TYPES.ADMIN)
-      return;
-
-    dispatch(fetchSettings());
-
-    const intervalId = setInterval(() => {
+    if (token && userDetail?.type !== PROJECT_TYPES.ADMIN) {
       dispatch(fetchSettings());
-    }, 5 * 60 * 1000);
 
-    return () => clearInterval(intervalId);
-  }, [dispatch, userDetail]);
+      const intervalId = setInterval(() => {
+        dispatch(fetchSettings());
+      }, 2 * 60 * 1000);
+
+      return () => clearInterval(intervalId);
+    }
+  }, [dispatch, token, userDetail?.type, userDetail?.projectType]);
 
   return null;
 }

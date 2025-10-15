@@ -24,8 +24,8 @@ import { updateColors } from '../../../../shared/src/redux/slices/userSlice';
 import { useDispatch } from 'react-redux';
 
 export default function AdminSetting() {
-  const dispatch = useDispatch()
-  
+  const dispatch = useDispatch();
+
   const {
     register,
     handleSubmit,
@@ -34,7 +34,6 @@ export default function AdminSetting() {
     reset,
   } = useForm();
 
-  // React Hook Form for approval types
   const {
     register: approvalRegister,
     handleSubmit: approvalSubmit,
@@ -43,7 +42,6 @@ export default function AdminSetting() {
     reset: resetApprovalValue,
   } = useForm();
 
-  // State for delete confirmation modal
   const [deleteModal, setDeleteModal] = useState({
     isOpen: false,
     id: null,
@@ -69,9 +67,7 @@ export default function AdminSetting() {
   const tabOptions = ['HOURLY RATE', 'COLOURS', 'APPROVAL TYPES'];
 
   const { setIsLoading } = useContext(UserContext);
-  
 
-  /** Returns the heading for the delete confirmation modal based on type. */
   const getDeleteMessage = () => {
     if (deleteModal.type === 'rate') return 'Hourly Rate';
     if (deleteModal.type === 'approval') return 'Approval Types';
@@ -118,17 +114,14 @@ export default function AdminSetting() {
     [fetchSettings, reset, setIsLoading]
   );
 
-  /** Handles hourly rate form submission.*/
   const onSubmit = (data) => {
     addUpdateHourlyRateHandler(data?.hourlyRate?.trim(), '');
   };
 
-  /** Handles approval type form submission.*/
   const onSubmitApproval = (data) => {
     handleAddApprovalType(data?.approvalType?.trim());
   };
 
-  /* Adds or updates an approval type via API, then refreshes settings.*/
   const handleAddApprovalType = useCallback(
     async (val, id) => {
       try {
@@ -163,7 +156,6 @@ export default function AdminSetting() {
     ]
   );
 
-  /* Deletes an approval type via API, then refreshes settings.*/
   const deleteApproval = async () => {
     try {
       setIsLoading(true);
@@ -175,12 +167,10 @@ export default function AdminSetting() {
       }
     } catch (error) {
     } finally {
-      
       setIsLoading(false);
     }
   };
 
-  /* Deletes an hourly rate via API, then refreshes settings. */
   const deleteHourleRate = async () => {
     try {
       setIsLoading(true);
@@ -191,23 +181,19 @@ export default function AdminSetting() {
         handleCloseModal();
       }
     } catch (error) {
-      // Optionally handle error
     } finally {
       setIsLoading(false);
     }
   };
 
-  /** Opens the delete confirmation modal for a given id and type.*/
   const handleOpenDeleteModal = (id, type) => {
     setDeleteModal({ isOpen: true, id, type });
   };
 
-  /** Closes the delete confirmation modal.*/
   const handleCloseModal = () => {
     setDeleteModal({ isOpen: false, id: null, type: '' });
   };
 
-  /** Handles confirmation of delete action based on type.*/
   const handleConfirmDelete = () => {
     if (deleteModal.type === 'rate') {
       deleteHourleRate();
@@ -216,7 +202,6 @@ export default function AdminSetting() {
     }
   };
 
-  /** Updates a color in the colors state array.*/
   const updateColor = (keyToUpdate, newColor) => {
     setColors((prevColors) =>
       prevColors.map((item) =>
@@ -225,7 +210,6 @@ export default function AdminSetting() {
     );
   };
 
-  /** Saves the current colors to the API*/
   const handleSaveColours = async () => {
     const postColors = colors.map((item) => ({
       id: item._id,
@@ -239,15 +223,13 @@ export default function AdminSetting() {
       if (response.code === STATUS_CODES.SUCCESS) {
         fetchSettings();
 
-         // ✅ Update Redux colors dynamically
-      const colorsObject = colors.reduce((acc, item) => {
-        if (item.key && item.color) {
-          acc[item.key] = item.color;
-        }
-        return acc;
-      }, {});
-      dispatch(updateColors(colorsObject));
-
+        const colorsObject = colors.reduce((acc, item) => {
+          if (item.key && item.color) {
+            acc[item.key] = item.color;
+          }
+          return acc;
+        }, {});
+        dispatch(updateColors(colorsObject));
 
         Toster('Colours saved successfully.', 'success');
         handleCloseModal();
@@ -258,7 +240,6 @@ export default function AdminSetting() {
     }
   };
 
-  // Fetch settings on mount
   useEffect(() => {
     fetchSettings();
   }, [fetchSettings]);
@@ -293,7 +274,7 @@ export default function AdminSetting() {
                 <React.Fragment key={tab}>
                   <span
                     onClick={() => setActiveTab(tab)}
-                    className={`cursor-pointer rounded px-3 py-1 ${
+                    className={`cursor-pointer rounded px-3 py-2 ${
                       activeTab === tab
                         ? 'bg-blueShade text-white'
                         : 'text-black'
@@ -301,9 +282,9 @@ export default function AdminSetting() {
                   >
                     {tab}
                   </span>
-                  {index !== tabOptions.length - 1 && (
+                  {/* {index !== tabOptions.length - 1 && (
                     <span className="text-black mx-1 my-1">|</span>
-                  )}
+                  )} */}
                 </React.Fragment>
               ))}
             </div>

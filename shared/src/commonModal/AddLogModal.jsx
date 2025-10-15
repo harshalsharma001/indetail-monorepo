@@ -16,12 +16,13 @@ import { fetchTaskMembers, saveLogTime } from '../services/APIClient';
 import { STATUS_CODES } from '../utils/statusCode';
 import { STATUS_MSG } from '../utils/statusMsg';
 import Toster from '../utils/Toaster';
-import { formatToYYYYMMDD } from '../commonFunction/CommonFunction';
 import { Controller } from 'react-hook-form';
 import FormDropdown from './FormDropdown';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import CommonButton from '../commonComponents/CommonButton';
+import AntDatePicker from '../commonComponents/AntDatePicker';
+import dayjs from 'dayjs';
 
 const AddLogModal = ({
   onClose,
@@ -49,10 +50,9 @@ const AddLogModal = ({
     },
   });
 
-  // ⬇️ when members are loaded, set default
   useEffect(() => {
     if (taskMembersList?.length > 0) {
-      setValue('MembersList', taskMembersList[0]._id); // prefill with first member
+      setValue('MembersList', taskMembersList[0]._id);
     }
   }, [taskMembersList, setValue]);
 
@@ -80,13 +80,19 @@ const AddLogModal = ({
 
   useEffect(() => {
     const handleOutsideClick = (event) => {
-      if (modalRef.current && !modalRef.current.contains(event.target)) {
+      const clickedInsideModal =
+        modalRef.current && modalRef.current.contains(event.target);
+
+      const clickedInsideDatePicker = event.target.closest(
+        '.ant-picker-dropdown'
+      );
+
+      if (!clickedInsideModal && !clickedInsideDatePicker) {
         onClose();
       }
     };
 
     document.addEventListener('mousedown', handleOutsideClick);
-
     return () => {
       document.removeEventListener('mousedown', handleOutsideClick);
     };
@@ -186,7 +192,6 @@ const AddLogModal = ({
       setValue('date', savedDate);
     }
 
-    // setValue('date', formatToYYYYMMDD(logDefaultData?.date));
     if (isShowMemberLog) {
       setValue('MembersList', logDefaultData?.creatorId);
     }
@@ -343,35 +348,31 @@ const AddLogModal = ({
           />
         </div>
 
-        {/* <div>
-          <label className="block text-[12px] text-black mb-2 font-figtree">
-            Date
-          </label>
-          <input
-            type="date"
-            {...register('date', {
-              required: 'Date is required',
-            })}
-            onClick={(e) => e.target.showPicker && e.target.showPicker()}
-            className="w-full h-[38px] bg-[#F3F3F3] rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
-          />
-          {errors.date && (
-            <p className="text-red-500 text-xs mt-1">{errors.date.message}</p>
-          )}
-
-
-        </div> */}
-
         <div>
           <label className="block text-[12px] text-black mb-2 font-figtree">
             Date
           </label>
           <div className="w-full">
-            <DatePicker
+            {/* <DatePicker
               selected={selectedDate}
               onChange={handleChange}
               dateFormat="dd MMM yyyy"
               className="w-full h-[38px] bg-[#F3F3F3] rounded border-0 px-3 text-[13px] text-black font-helvetica cursor-pointer"
+            /> */}
+
+            <AntDatePicker
+              picker="date"
+              value={selectedDate ? dayjs(selectedDate) : null}
+              onChange={(date) => {
+                const jsDate = date ? new Date(date) : null;
+                setSelectedDate(jsDate);
+                setValue('date', jsDate);
+              }}
+              format="DD MMM YYYY"
+              placeholder="Select Date"
+              allowClear={false}
+              unstyled
+              className="custom-ant-picker w-full h-[38px] rounded border-0  text-[13px] text-black font-helvetica cursor-pointer"
             />
           </div>
 
