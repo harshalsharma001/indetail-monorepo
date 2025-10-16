@@ -406,10 +406,14 @@ export default function SingleProject({ id }) {
                                           {task.variance ?? 'NA'}
                                         </td>
 
-                                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                        {/* <td className="text-center px-4 py-2 text-[12px] font-bold">
                                           {task?.tm
                                             ? task?.tm?.slice(0, 2)
                                             : ''}
+                                        </td> */}
+
+                                        <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                          {task?.timeSheetInitials}
                                         </td>
 
                                         <td className="text-center px-4 py-2 text-[12px] font-medium">
@@ -454,11 +458,20 @@ export default function SingleProject({ id }) {
                                               >
                                                 {log?.variance ?? 'NA'}
                                               </td>
-                                              <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                              {/* <td className="text-center px-4 py-2 text-[12px] font-bold">
                                                 {log?.timeSheetInitials?.slice(
                                                   0,
                                                   2
                                                 ) ?? 'NA'}
+                                              </td> */}
+
+                                              <td className="text-center px-4 py-2 text-[12px] font-bold">
+                                                {log?.isMemberDeleted
+                                                  ? 'Deleted Member'
+                                                  : log?.timeSheetInitials?.slice(
+                                                      0,
+                                                      2
+                                                    ) ?? 'NA'}
                                               </td>
                                               <td className="text-center px-4 py-2 text-[12px] font-bold"></td>
                                             </tr>
