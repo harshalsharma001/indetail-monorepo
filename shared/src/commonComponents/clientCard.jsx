@@ -29,7 +29,6 @@ import Toster from '../utils/Toaster';
 import { FiMoreHorizontal } from 'react-icons/fi';
 import { useRouter } from 'next/navigation';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchSettings } from '../redux/slices/userSlice';
 import AlertBeforeStatusChange from './AlertBeforeStatusChange';
 import { toast } from 'react-toastify';
 import { STATUS_MSG } from '../utils/statusMsg';
@@ -70,14 +69,7 @@ export default function ClientCard({
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
 
-  // useEffect(() => {
-  //   if (
-  //     (!colors || Object.keys(colors || {}).length === 0) &&
-  //     (userDetail?._id || userDetail?.token)
-  //   ) {
-  //     dispatch(fetchSettings(true));
-  //   }
-  // }, [dispatch, colors, userDetail?._id, userDetail?.token]);
+  console.log('teamMembers', teamMembers);
 
   const getRowColor = (status) => {
     if (!status) return '#ffffff';
