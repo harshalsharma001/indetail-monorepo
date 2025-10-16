@@ -60,3 +60,8 @@ body {
   box-shadow: none !important;
 }
 
+:where(.css-dev-only-do-not-override-1odpy5d).ant-picker-outlined:hover {
+    border-color: #e5e7eb;
+
+}
+
