@@ -447,14 +447,23 @@ export const fetchMemberDashboardList = async (params) => {
 //   } catch (error) {}
 // };
 
-export const fetchAdminProjectDetails = async (id, isMember, taskStatus) => {
+export const fetchAdminProjectDetails = async (
+  id,
+  isMember,
+  taskStatus,
+  repeatingMonth = ''
+) => {
   try {
     const url = isMember
       ? `${MEMBER_PROJECTS_DETAILS}/${id}/timesheet`
       : `${ADMIN_PROJECTS_DETAILS}/${id}/timesheet`;
 
-    const query = taskStatus ? `?taskStatus=${taskStatus}` : '';
-    const response = await getMethod(`${url}${query}`);
+    const params = new URLSearchParams();
+    if (taskStatus) params.append('taskStatus', taskStatus);
+    if (repeatingMonth) params.append('repeatingMonth', repeatingMonth);
+
+    const queryString = params.toString() ? `?${params.toString()}` : '';
+    const response = await getMethod(`${url}${queryString}`);
 
     return response;
   } catch (error) {

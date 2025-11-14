@@ -109,16 +109,13 @@ export default function ProfilePage() {
         if (profileImageFile) {
           formData.append('profileIcon', profileImageFile);
         }
-
         const response = await updateMemberProfile(formData);
-
         if (response?.code === STATUS_CODES.SUCCESS) {
           fetchTeamMemberDetails();
-
           toast.success('Profile updated successfully!');
           router.push('/team-dashboard');
         } else {
-          response?.code && toast.error(STATUS_MSG[response.code]);
+          // response?.code && toast.error(STATUS_MSG[response.code]);
         }
       } catch (error) {
         console.error('Error updating team member:', error);

@@ -29,8 +29,8 @@ export const ValidationSchema = {
       message: 'Email must be at least 5 character',
     },
     maxLength: {
-      value: 150,
-      message: 'Email must not exceed 150 characters',
+      value: 100,
+      message: 'Email must not exceed 100 characters',
     },
     pattern: {
       value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,

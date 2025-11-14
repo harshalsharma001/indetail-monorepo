@@ -1,12 +1,12 @@
 // middleware.js
-import { NextResponse } from "next/server";
+import { NextResponse } from 'next/server';
 
-const publicRoutes = ["/"];
-const protectedDashboardPrefix = "/dashboard";
+const publicRoutes = ['/'];
+const protectedDashboardPrefix = '/dashboard';
 
 const ROUTES = {
-  ADMIN_DASHBOARD: "/dashboard/dashboard-admin",
-  LOGIN: "/",
+  ADMIN_DASHBOARD: '/dashboard/dashboard-admin',
+  LOGIN: '/',
 };
 
 // Parse cookie JSON
@@ -21,8 +21,8 @@ function getUserData(cookie) {
 export function middleware(request) {
   const pathname = request.nextUrl.pathname;
   const cookies = request.cookies;
-  const token = cookies.get("authToken")?.value;
-  const userData = getUserData(cookies.get("userData"));
+  const token = cookies.get('authToken')?.value;
+  const userData = getUserData(cookies.get('userData'));
   const isAuthenticated = !!token;
 
   //  Prevent dashboard access if not authenticated
@@ -39,5 +39,5 @@ export function middleware(request) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
 };
