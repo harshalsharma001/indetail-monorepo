@@ -32,7 +32,11 @@ const MatrixCard = ({ metrics = [], className = '' }) => {
               {metric.title}
             </p>
             <p className="text-white text-[24px] sm:text-[28px] md:text-[32px] lg:text-[36px] xl:text-[38px] font-Figtree font-medium leading-none mb-0">
-              {metric.value ? metric.value : '00:00'}
+              {metric.value !== null && metric.value !== undefined
+                ? metric.value
+                : metric.title === 'TEAM MEMBERS'
+                ? 0
+                : '00:00'}
             </p>
           </div>
         );

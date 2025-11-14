@@ -12,7 +12,7 @@ import {
   STATUS_CODES,
   UserContext,
 } from '@in-detail/shared';
-
+import Select from 'react-select';
 import { useCallback, useContext, useEffect, useState } from 'react';
 import {
   fetchAdminProjectDetails,
@@ -35,20 +35,30 @@ export default function CommonProjectDetails({
   const [projectDetails, setProjectDetails] = useState({});
 
   const [taskStatus, setTaskStatus] = useState(null);
+  const [baseRepeatingMonths, setBaseRepeatingMonths] = useState([]);
+
+  const [selected, setSelected] = useState('');
+  const [repeatingMonth, setRepeatingMonth] = useState('');
 
   const getAdminProjectsDetails = useCallback(
-    async (id, taskStatus) => {
+    async (id, taskStatus, repeatingMonth = '') => {
       try {
         setIsLoading(true);
         const response = await fetchAdminProjectDetails(
           id,
           isMember,
-          taskStatus
+          taskStatus,
+          repeatingMonth
         );
 
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
           setHeaderData(response?.data?.data?.headerData);
           setProjectDetails(response?.data?.data?.timesheetData);
+          if (repeatingMonth === '') {
+            const monthsData =
+              response?.data?.data?.timesheetData?.repeatingMonths || [];
+            setBaseRepeatingMonths(monthsData);
+          }
         } else {
           response.code && toast.error(STATUS_MSG[response.code]);
         }
@@ -62,15 +72,16 @@ export default function CommonProjectDetails({
   );
 
   useEffect(() => {
-    if (activeTab === 'TIMESHEET' && id) {
-      getAdminProjectsDetails(id);
+    // if (activeTab === 'TIMESHEET' && id) {
+    if (id) {
+      getAdminProjectsDetails(id, taskStatus, repeatingMonth);
     }
-  }, [id, getAdminProjectsDetails]);
+  }, [id, taskStatus, repeatingMonth, activeTab, getAdminProjectsDetails]);
 
   const matrixMetrics = [
     {
-      title: 'TARGET HOURS',
-      value: headerData?.totalTargetHours ?? 0,
+      title: 'TEAM MEMBERS',
+      value: headerData?.teamMembersCount ?? 0,
       themeColor: 'orange',
     },
     {
@@ -115,10 +126,16 @@ export default function CommonProjectDetails({
   );
 
   useEffect(() => {
-    if (activeTab === 'NOTES' && id) {
-      getProjectNotes(id, offset);
+    if (activeTab === 'NOTES' && projectDetails?.projectId) {
+      getProjectNotes(projectDetails?.projectId, offset);
     }
-  }, [activeTab, id, offset, getProjectNotes, isMember]);
+  }, [activeTab, projectDetails?.projectId, offset, getProjectNotes, isMember]);
+
+  // useEffect(() => {
+  //   if (selected && id) {
+  //     getAdminProjectsDetails(id, taskStatus);
+  //   }
+  // }, [selected, id, taskStatus, getAdminProjectsDetails]);
 
   const handlePageChange = ({ selected }) => {
     setOffset(selected);
@@ -130,12 +147,82 @@ export default function CommonProjectDetails({
         <div className="mx-auto w-full">
           <div className="flex w-full px-3 sm:px-8 ">
             <div className="mt-3 w-full  flex justify-between items-center">
-              <div
-                className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
-                style={{ fontWeight: 400 }}
-              >
-                Project #{projectDetails.projectNumber}
-              </div>
+              {projectDetails?.projectNumber && (
+                <div
+                  className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
+                  style={{ fontWeight: 400 }}
+                >
+                  Project #{projectDetails?.projectNumber}
+                </div>
+              )}
+
+              {projectDetails?.projectType === 'repeating' &&
+                Array.isArray(baseRepeatingMonths) &&
+                baseRepeatingMonths.length > 0 && (
+                  <div className="flex flex-col items-start space-y-2">
+                    <Select
+                      value={
+                        selected
+                          ? { label: selected, value: selected }
+                          : { label: 'Base Project', value: '' }
+                      }
+                      onChange={(option) => {
+                        const value = option?.value;
+                        setSelected(value);
+
+                        let monthValue = '';
+                        if (value !== '') {
+                          const [monthName, year] = value.split(' ');
+                          const month =
+                            [
+                              'January',
+                              'February',
+                              'March',
+                              'April',
+                              'May',
+                              'June',
+                              'July',
+                              'August',
+                              'September',
+                              'October',
+                              'November',
+                              'December',
+                            ].indexOf(monthName) + 1;
+
+                          monthValue = `${year}-${month}`;
+                        }
+
+                        setRepeatingMonth(monthValue);
+                      }}
+                      options={[
+                        { label: 'Base Project', value: '' },
+                        ...baseRepeatingMonths.flatMap((item) =>
+                          item.months.map((month) => {
+                            const monthNames = [
+                              'January',
+                              'February',
+                              'March',
+                              'April',
+                              'May',
+                              'June',
+                              'July',
+                              'August',
+                              'September',
+                              'October',
+                              'November',
+                              'December',
+                            ];
+                            const monthName = monthNames[month - 1];
+                            const label = `${monthName} ${item.year}`;
+
+                            return { label, value: label };
+                          })
+                        ),
+                      ]}
+                      className="w-64" // set width as needed
+                    />
+                  </div>
+                )}
             </div>
           </div>
 
@@ -143,7 +230,6 @@ export default function CommonProjectDetails({
             metrics={matrixMetrics}
             className="px-3 sm:px-6 md:px-8 mt-4"
           />
-
           {projectDetails && (
             <div className="mb-4 pt-[20px] px-3 sm:px-6 md:px-8">
               <ProgressBar
@@ -175,7 +261,7 @@ export default function CommonProjectDetails({
             onStatusChange={(status) => {
               setTaskStatus(status);
               if (activeTab === 'TIMESHEET' && id) {
-                getAdminProjectsDetails(id, status);
+                getAdminProjectsDetails(id, status, repeatingMonth);
               }
             }}
           />
@@ -194,7 +280,7 @@ export default function CommonProjectDetails({
                 projectId={projectDetails?.projectId}
                 teamMembers={projectDetails?.teamMembers}
                 refreshDashboard={() => {
-                  getAdminProjectsDetails(id, taskStatus);
+                  getAdminProjectsDetails(id, taskStatus, repeatingMonth);
                 }}
                 memberId={id}
                 isShowMemberLog={isShowMemberLog}
@@ -212,8 +298,8 @@ export default function CommonProjectDetails({
             {activeTab === 'NOTES' && (
               <ProjectNotesPage
                 notesData={notesData}
-                projectId={id}
-                onRefresh={() => getProjectNotes(id)}
+                projectId={projectDetails?.projectId}
+                onRefresh={() => getProjectNotes(projectDetails?.projectId)}
                 projectDetails={notesProjectDetails}
                 isMember={isMember}
               />
