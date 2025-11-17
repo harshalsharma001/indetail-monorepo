@@ -20,7 +20,7 @@ import {
 
 import dayjs from 'dayjs';
 import 'antd/dist/reset.css';
-
+import Select from 'react-select';
 export default function SingleProject({ id }) {
   const projectId = id;
   const router = useRouter();
@@ -29,18 +29,18 @@ export default function SingleProject({ id }) {
   const [activeTab, setActiveTab] = useState('TIMESHEET');
   const [headerdData, setHeaderData] = useState({});
   const [projectDetails, setProjectDetails] = useState({});
-
-  const [selectedMonth, setSelectedMonth] = useState();
-
+  const [selected, setSelected] = useState('');
+  // const [selectedMonth, setSelectedMonth] = useState();
+  const [repeatingMonth, setRepeatingMonth] = useState('');
   const [clientSettingColor, setClientSettingColor] = useState([]);
-
+  const [baseRepeatingMonths, setBaseRepeatingMonths] = useState([]);
   const formatToDDMMYYYY = (dateString) => {
     if (!dateString) return '';
 
     const date = dayjs(dateString);
     if (!date.isValid()) return '';
 
-    return date.format('YYYY-MM');
+    return date.format('DD/MM/YYYY');
   };
 
   const returnColor = (value) => {
@@ -53,12 +53,12 @@ export default function SingleProject({ id }) {
     }
   };
 
-  useEffect(() => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    setSelectedMonth(`${year}-${month}`);
-  }, []);
+  // useEffect(() => {
+  //   const now = new Date();
+  //   const year = now.getFullYear();
+  //   const month = String(now.getMonth() + 1).padStart(2, '0');
+  //   setSelectedMonth(`${year}-${month}`);
+  // }, []);
 
   const pathname = usePathname();
 
@@ -90,13 +90,14 @@ export default function SingleProject({ id }) {
   }, []);
 
   const getClientProjectsDetails = useCallback(
-    async (projectId) => {
+    async (projectId, repeatingMonth = '') => {
       try {
         setIsLoading(true);
 
         const params = {
-          monthYear: selectedMonth,
+          monthYear: repeatingMonth || '', // send repeatingMonth
         };
+
         const response = await fetchClientProjectDetails(projectId, params);
 
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
@@ -107,6 +108,11 @@ export default function SingleProject({ id }) {
 
           if (projectData?.clientId) {
             getClientSetting(projectData.clientId);
+          }
+
+          if (repeatingMonth === '') {
+            const monthsData = projectData?.repeatingMonths || [];
+            setBaseRepeatingMonths(monthsData);
           }
         } else if (response?.data?.code === STATUS_CODES.INVALID_CLIENT_LINK) {
           router.push('/');
@@ -119,20 +125,20 @@ export default function SingleProject({ id }) {
         setIsLoading(false);
       }
     },
-    [selectedMonth, projectId]
+    [projectId, repeatingMonth]
   );
 
   useEffect(() => {
-    if (projectId && selectedMonth) {
-      getClientProjectsDetails(projectId);
+    if (projectId) {
+      getClientProjectsDetails(projectId, repeatingMonth);
     }
-  }, [projectId, selectedMonth, getClientProjectsDetails]);
+  }, [projectId, repeatingMonth, getClientProjectsDetails]);
 
   // dynamic matrix card data
   const matrixMetrics = [
     {
-      title: 'TARGET HOURS',
-      value: headerdData?.totalTargetHours ?? 0,
+      title: 'TEAM MEMBERS',
+      value: headerdData?.teamMembersCount ?? 0,
       themeColor: 'orange',
     },
     {
@@ -218,18 +224,18 @@ export default function SingleProject({ id }) {
     }
   };
 
-  const handleMonthSelect = (date) => {
-    if (!date) {
-      const today = new Date();
-      const month = today.getMonth() + 1;
-      const year = today.getFullYear();
-      date = `${year}-${month.toString().padStart(2, '0')}`;
-    } else {
-      date = dayjs(date).format('YYYY-MM');
-    }
+  // const handleMonthSelect = (date) => {
+  //   if (!date) {
+  //     const today = new Date();
+  //     const month = today.getMonth() + 1;
+  //     const year = today.getFullYear();
+  //     date = `${year}-${month.toString().padStart(2, '0')}`;
+  //   } else {
+  //     date = dayjs(date).format('YYYY-MM');
+  //   }
 
-    setSelectedMonth(date);
-  };
+  //   setSelectedMonth(date);
+  // };
 
   return (
     <>
@@ -249,22 +255,96 @@ export default function SingleProject({ id }) {
             <div className="pt-[30px] w-full lg:w-auto">
               <div className="flex w-full">
                 <div className="mt-3 w-full  flex justify-between items-center">
-                  <div
-                    className="sm:text-[28px] text-[20px] text-black !font-helvetica"
-                    style={{ fontWeight: 400 }}
-                  >
-                    <h1 className="text-[#000000] text-[31px] sm:text-[27px] font-normal">
-                      Project #{projectDetails?.projectNumber}
-                    </h1>
+                  <div className="mt-3 w-full  flex justify-between items-center">
+                    {projectDetails?.projectNumber && (
+                      <div
+                        className="sm:text-[28px] text-[20px] text-[var(--color-black)] !font-helvetica"
+                        style={{ fontWeight: 400 }}
+                      >
+                        Project #{projectDetails?.projectNumber}
+                      </div>
+                    )}
+
+                    {projectDetails?.projectType === 'repeating' &&
+                      Array.isArray(baseRepeatingMonths) &&
+                      baseRepeatingMonths.length > 0 && (
+                        <div className="flex flex-col items-start space-y-2">
+                          <Select
+                            value={
+                              selected
+                                ? { label: selected, value: selected }
+                                : { label: 'Base Project', value: '' }
+                            }
+                            onChange={(option) => {
+                              const value = option?.value;
+                              setSelected(value);
+
+                              let monthValue = '';
+                              if (value !== '') {
+                                const [monthName, year] = value.split(' ');
+                                const month =
+                                  [
+                                    'January',
+                                    'February',
+                                    'March',
+                                    'April',
+                                    'May',
+                                    'June',
+                                    'July',
+                                    'August',
+                                    'September',
+                                    'October',
+                                    'November',
+                                    'December',
+                                  ].indexOf(monthName) + 1;
+
+                                const paddedMonth = String(month).padStart(
+                                  2,
+                                  '0'
+                                );
+                                monthValue = `${year}-${paddedMonth}`;
+                              }
+
+                              setRepeatingMonth(monthValue);
+                            }}
+                            options={[
+                              { label: 'Base Project', value: '' },
+                              ...baseRepeatingMonths.flatMap((item) =>
+                                item.months.map((month) => {
+                                  const monthNames = [
+                                    'January',
+                                    'February',
+                                    'March',
+                                    'April',
+                                    'May',
+                                    'June',
+                                    'July',
+                                    'August',
+                                    'September',
+                                    'October',
+                                    'November',
+                                    'December',
+                                  ];
+                                  const monthName = monthNames[month - 1];
+                                  const label = `${monthName} ${item.year}`;
+
+                                  return { label, value: label };
+                                })
+                              ),
+                            ]}
+                            className="w-64" // set width as needed
+                          />
+                        </div>
+                      )}
                   </div>
 
-                  {projectDetails?.projectType == 'repeating' && (
+                  {/* {projectDetails?.projectType == 'repeating' && (
                     <AntDatePicker
                       picker="month"
                       value={selectedMonth}
                       onChange={handleMonthSelect}
                     />
-                  )}
+                  )} */}
                 </div>
               </div>
 

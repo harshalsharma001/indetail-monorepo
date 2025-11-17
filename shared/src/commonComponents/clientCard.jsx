@@ -53,7 +53,6 @@ export default function ClientCard({
   baseProjectId,
 }) {
   const { setIsLoading } = useContext(UserContext);
-  const dispatch = useDispatch();
   const colors = useSelector((state) => state.user.colors);
 
   const router = useRouter();
