@@ -50,11 +50,20 @@ const AddLogModal = ({
     },
   });
 
+  // useEffect(() => {
+  //   if (taskMembersList?.length > 0) {
+  //     setValue('MembersList', taskMembersList[0]._id);
+  //   }
+  // }, [taskMembersList, setValue]);
+
   useEffect(() => {
     if (taskMembersList?.length > 0) {
-      setValue('MembersList', taskMembersList[0]._id);
+      // Only set default for ADD mode, not EDIT mode
+      if (!logDefaultData?._id) {
+        setValue('MembersList', taskMembersList[0]._id);
+      }
     }
-  }, [taskMembersList, setValue]);
+  }, [taskMembersList, setValue, logDefaultData]);
 
   const modalRef = useRef(null);
   const descriptionRegister = register(

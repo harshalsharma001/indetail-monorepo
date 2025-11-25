@@ -21,7 +21,7 @@ import {
 import dayjs from 'dayjs';
 import 'antd/dist/reset.css';
 import Select from 'react-select';
-export default function SingleProject({ id }) {
+export default function SingleProject({ id, currentStatus }) {
   const projectId = id;
   const router = useRouter();
   const { setIsLoading } = useContext(UserContext);
@@ -34,6 +34,8 @@ export default function SingleProject({ id }) {
   const [repeatingMonth, setRepeatingMonth] = useState('');
   const [clientSettingColor, setClientSettingColor] = useState([]);
   const [baseRepeatingMonths, setBaseRepeatingMonths] = useState([]);
+  const [taskStatus, setTaskStatus] = useState(null);
+
   const formatToDDMMYYYY = (dateString) => {
     if (!dateString) return '';
 
@@ -90,12 +92,13 @@ export default function SingleProject({ id }) {
   }, []);
 
   const getClientProjectsDetails = useCallback(
-    async (projectId, repeatingMonth = '') => {
+    async (projectId, taskStatus, repeatingMonth = '') => {
       try {
         setIsLoading(true);
 
         const params = {
-          monthYear: repeatingMonth || '', // send repeatingMonth
+          monthYear: repeatingMonth || '',
+          taskStatus: taskStatus || '',
         };
 
         const response = await fetchClientProjectDetails(projectId, params);
@@ -221,6 +224,20 @@ export default function SingleProject({ id }) {
 
       default:
         return <span className="text-[12px]">{status || 'NA'}</span>;
+    }
+  };
+  const statuses = [
+    { label: 'Pending', value: 'pending', color: '#e0f2f9' },
+    { label: 'In Progress', value: 'in-progress', color: '#EAEAEA' },
+    { label: 'Completed', value: 'completed', color: '#E6EFB5' },
+    { label: 'Invoiced', value: 'invoiced', color: '#CFDEE5' },
+  ];
+
+  const onStatusChange = (status) => {
+    setTaskStatus(status);
+
+    if (activeTab === 'TIMESHEET' && id) {
+      getClientProjectsDetails(id, status, repeatingMonth);
     }
   };
 
@@ -394,6 +411,50 @@ export default function SingleProject({ id }) {
                       ))}
                     </div>
                   </div>
+
+                  {activeTab === 'TIMESHEET' && (
+                    <div className="flex-1 flex justify-center items-center flex-wrap gap-x-4 gap-y-2">
+                      <button
+                        onClick={() => onStatusChange(null)}
+                        className={`text-xs ${
+                          currentStatus === null
+                            ? 'font-bold text-black'
+                            : 'font-normal text-gray-700'
+                        }`}
+                      >
+                        All Tasks
+                      </button>
+
+                      {statuses.map(({ label, value, color }) => {
+                        const isActive = currentStatus === value;
+                        return (
+                          <button
+                            key={value}
+                            onClick={() => onStatusChange(value)}
+                            className="flex items-center gap-2"
+                          >
+                            <div
+                              className={`w-4 h-4 rounded-full border border-[#c4c4c4] flex items-center justify-center`}
+                              style={{ backgroundColor: color }}
+                            >
+                              {isActive && (
+                                <div className="w-2 h-2 rounded-full bg-black" />
+                              )}
+                            </div>
+                            <span
+                              className={`text-xs ${
+                                isActive
+                                  ? 'font-semibold text-black'
+                                  : 'text-gray-700'
+                              }`}
+                            >
+                              {label}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
 
                 {activeTab === 'TIMESHEET' ? (
