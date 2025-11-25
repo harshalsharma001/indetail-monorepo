@@ -28,7 +28,7 @@ import { UserContext } from '../Context/UserContext';
 import Toster from '../utils/Toaster';
 import { FiMoreHorizontal } from 'react-icons/fi';
 import { useRouter } from 'next/navigation';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import AlertBeforeStatusChange from './AlertBeforeStatusChange';
 import { toast } from 'react-toastify';
 import { STATUS_MSG } from '../utils/statusMsg';
@@ -51,6 +51,8 @@ export default function ClientCard({
   isMember,
   isShowMemberLog,
   baseProjectId,
+  projectType,
+  selectedMonth,
 }) {
   const { setIsLoading } = useContext(UserContext);
   const colors = useSelector((state) => state.user.colors);
@@ -67,8 +69,6 @@ export default function ClientCard({
   const [isReOpenTask, setIsReOpenTask] = useState(false);
   const [delId, setDelId] = useState('');
   const [deleteWho, setDeleteWho] = useState('');
-
-  console.log('teamMembers', teamMembers);
 
   const getRowColor = (status) => {
     if (!status) return '#ffffff';
@@ -463,7 +463,7 @@ export default function ClientCard({
       //         },
       //         ...(!isMember ||
       //         (isMember && userDetail?._id === task.taskCreatorId)
-      //           ? [
+      //           ? [team-members-details
       //               {
       //                 label: 'Delete Task',
       //                 icon: (
@@ -737,8 +737,11 @@ export default function ClientCard({
     }
   };
 
-  const handleProjectClick = (projectId) => {
-    router.push(`/project-details/${projectId}`);
+  // const handleProjectClick = (projectId) => {
+  //   router.push(`/project-details/${projectId}`);
+  // };
+  const handleProjectClick = (projectId, month) => {
+    router.push(`/project-details/${projectId}?month=${month}`);
   };
 
   // function for create duplicate project
@@ -780,7 +783,10 @@ export default function ClientCard({
           <div className="flex flex-wrap gap-3 items-center text-white text-[14px] font-Figtree">
             <span
               className="font-bold cursor-pointer uppercase"
-              onClick={() => handleProjectClick(projectId)}
+              onClick={() => {
+                console.log('Selected Month before navigation:', selectedMonth);
+                handleProjectClick(projectId, selectedMonth);
+              }}
             >
               {project}
             </span>
@@ -895,7 +901,23 @@ export default function ClientCard({
                       //   onClick: () => setShowClientModal(true),
                       // },
 
-                      ...(baseProjectId
+                      // ...(baseProjectId
+                      //   ? []
+                      //   : [
+                      //       {
+                      //         label: 'Duplicate Project',
+                      //         icon: (
+                      //           <Image
+                      //             src={images.duplicateImage}
+                      //             alt="Duplicate Project"
+                      //             width={16}
+                      //             height={16}
+                      //           />
+                      //         ),
+                      //         onClick: () => fetchDuplicateProject(projectId),
+                      //       },
+                      //     ]),
+                      ...(baseProjectId || projectType !== 'single'
                         ? []
                         : [
                             {

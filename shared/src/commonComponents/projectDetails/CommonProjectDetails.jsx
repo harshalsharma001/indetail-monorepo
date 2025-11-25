@@ -10,6 +10,7 @@ import {
   ProjectNotesPage,
   ProjectTabs,
   STATUS_CODES,
+  STATUS_MSG,
   UserContext,
 } from '@in-detail/shared';
 import Select from 'react-select';
@@ -18,6 +19,8 @@ import {
   fetchAdminProjectDetails,
   fetchAdminProjectsNotes,
 } from '../../services/APIClient';
+import { toast } from 'react-toastify';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export default function CommonProjectDetails({
   id,
@@ -39,6 +42,37 @@ export default function CommonProjectDetails({
 
   const [selected, setSelected] = useState('');
   const [repeatingMonth, setRepeatingMonth] = useState('');
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const defaultMonth = searchParams.get('month'); // e.g. "2025-01"
+  useEffect(() => {
+    if (defaultMonth) {
+      const [year, month] = defaultMonth.split('-');
+
+      // Convert month to number to remove leading zero => "03" → 3
+      const normalizedMonth = Number(month);
+
+      const monthNames = [
+        'January',
+        'February',
+        'March',
+        'April',
+        'May',
+        'June',
+        'July',
+        'August',
+        'September',
+        'October',
+        'November',
+        'December',
+      ];
+
+      const label = `${monthNames[normalizedMonth - 1]} ${year}`;
+
+      setSelected(label);
+      setRepeatingMonth(`${year}-${normalizedMonth}`); // IMPORTANT FIX
+    }
+  }, [defaultMonth]);
 
   const getAdminProjectsDetails = useCallback(
     async (id, taskStatus, repeatingMonth = '') => {
@@ -50,7 +84,11 @@ export default function CommonProjectDetails({
           taskStatus,
           repeatingMonth
         );
-
+        if (response?.data?.code === STATUS_CODES.INVALID_PROJECT_ID) {
+          toast.error(STATUS_MSG[response.code]);
+          router.back();
+          return;
+        }
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
           setHeaderData(response?.data?.data?.headerData);
           setProjectDetails(response?.data?.data?.timesheetData);
@@ -58,6 +96,31 @@ export default function CommonProjectDetails({
             const monthsData =
               response?.data?.data?.timesheetData?.repeatingMonths || [];
             setBaseRepeatingMonths(monthsData);
+          }
+          const repeatValue =
+            response?.data?.data?.timesheetData?.repeatOnMonthYear;
+          if (repeatValue && !defaultMonth) {
+            const [year, month] = repeatValue.split('-');
+
+            const monthNames = [
+              'January',
+              'February',
+              'March',
+              'April',
+              'May',
+              'June',
+              'July',
+              'August',
+              'September',
+              'October',
+              'November',
+              'December',
+            ];
+
+            const label = `${monthNames[Number(month) - 1]} ${year}`;
+
+            setSelected(label); // default dropdown selected value
+            setRepeatingMonth(repeatValue); // value for API call
           }
         } else {
           response.code && toast.error(STATUS_MSG[response.code]);
@@ -74,9 +137,18 @@ export default function CommonProjectDetails({
   useEffect(() => {
     // if (activeTab === 'TIMESHEET' && id) {
     if (id) {
+      console.log('projectid1', id, repeatingMonth);
+      // if (repeatingMonth === '') return;
       getAdminProjectsDetails(id, taskStatus, repeatingMonth);
     }
-  }, [id, taskStatus, repeatingMonth, activeTab, getAdminProjectsDetails]);
+  }, [
+    id,
+    taskStatus,
+    repeatingMonth,
+    defaultMonth,
+    activeTab,
+    getAdminProjectsDetails,
+  ]);
 
   const matrixMetrics = [
     {
@@ -131,12 +203,6 @@ export default function CommonProjectDetails({
     }
   }, [activeTab, projectDetails?.projectId, offset, getProjectNotes, isMember]);
 
-  // useEffect(() => {
-  //   if (selected && id) {
-  //     getAdminProjectsDetails(id, taskStatus);
-  //   }
-  // }, [selected, id, taskStatus, getAdminProjectsDetails]);
-
   const handlePageChange = ({ selected }) => {
     setOffset(selected);
   };
@@ -189,7 +255,7 @@ export default function CommonProjectDetails({
                               'December',
                             ].indexOf(monthName) + 1;
 
-                          monthValue = `${year}-${month}`;
+                          monthValue = `${year}-${Number(month)}`;
                         }
 
                         setRepeatingMonth(monthValue);
@@ -261,6 +327,7 @@ export default function CommonProjectDetails({
             onStatusChange={(status) => {
               setTaskStatus(status);
               if (activeTab === 'TIMESHEET' && id) {
+                console.log('projectid2', id);
                 getAdminProjectsDetails(id, status, repeatingMonth);
               }
             }}
@@ -271,6 +338,7 @@ export default function CommonProjectDetails({
               <ClientCard
                 clientName={projectDetails?.clientName}
                 project={projectDetails?.projectTitle}
+                projectType={projectDetails?.projectType}
                 isProjectActive={projectDetails?.isActive}
                 tasks={projectDetails?.tasks}
                 projectNumber={projectDetails?.projectNumber}
@@ -280,6 +348,7 @@ export default function CommonProjectDetails({
                 projectId={projectDetails?.projectId}
                 teamMembers={projectDetails?.teamMembers}
                 refreshDashboard={() => {
+                  console.log('projectid3', id);
                   getAdminProjectsDetails(id, taskStatus, repeatingMonth);
                 }}
                 memberId={id}
