@@ -21,6 +21,32 @@ import {
 } from '../../services/APIClient';
 import { toast } from 'react-toastify';
 import { useRouter, useSearchParams } from 'next/navigation';
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+const convertMonthParamToLabel = (paramMonth) => {
+  if (!paramMonth) return { label: '', formatted: '' };
+
+  const [year, month] = paramMonth.split('-');
+  const monthIndex = Number(month) - 1;
+
+  return {
+    label: `${MONTH_NAMES[monthIndex]} ${year}`,
+    formatted: `${year}-${Number(month)}`, // Removes leading zero
+  };
+};
 
 export default function CommonProjectDetails({
   id,
@@ -87,31 +113,17 @@ export default function CommonProjectDetails({
   );
 
   useEffect(() => {
-    if (id && defaultMonth) {
+    if (!id) return;
+
+    if (defaultMonth) {
       const [year, month] = defaultMonth.split('-');
+      const normalizedMonth = Number(month); // remove leading 0
 
-      // Convert month to number to remove leading zero => "03" → 3
-      const normalizedMonth = Number(month);
-
-      const monthNames = [
-        'January',
-        'February',
-        'March',
-        'April',
-        'May',
-        'June',
-        'July',
-        'August',
-        'September',
-        'October',
-        'November',
-        'December',
-      ];
-
-      const label = `${monthNames[normalizedMonth - 1]} ${year}`;
+      const label = `${MONTH_NAMES[normalizedMonth - 1]} ${year}`;
 
       setSelected(label);
       setRepeatingMonth(`${year}-${normalizedMonth}`);
+
       getAdminProjectsDetails(
         id,
         taskStatus,
@@ -121,7 +133,7 @@ export default function CommonProjectDetails({
     } else {
       getAdminProjectsDetails(id, taskStatus, '');
     }
-  }, []);
+  }, [id, defaultMonth, taskStatus]);
 
   const matrixMetrics = [
     {
@@ -323,6 +335,7 @@ export default function CommonProjectDetails({
                 isMember={isMember}
                 addTasksKey={projectDetails?.addTasks}
                 baseProjectId={projectDetails?.baseProjectId}
+                fromProjectDetails={true}
               />
             </div>
           )}

@@ -53,6 +53,7 @@ export default function ClientCard({
   baseProjectId,
   projectType,
   selectedMonth,
+  fromProjectDetails,
 }) {
   const { setIsLoading } = useContext(UserContext);
   const colors = useSelector((state) => state.user.colors);
@@ -738,6 +739,7 @@ export default function ClientCard({
   };
 
   const handleProjectClick = (projectId, month) => {
+    if (fromProjectDetails) return;
     router.push(`/project-details/${projectId}?month=${month}`);
   };
 
