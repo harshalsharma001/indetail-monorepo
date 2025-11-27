@@ -187,6 +187,7 @@ const AdminTeamMember = ({ memberId, monthYear, page, isShowMemberLog }) => {
                     isProjectActive={project?.isActive}
                     isShowMemberLog={isShowMemberLog}
                     selectedMonth={selectedMonth}
+                    fromProjectDetails={false}
                   />
                 ))
               )
