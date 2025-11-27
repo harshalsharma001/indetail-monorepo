@@ -757,8 +757,6 @@ export default function ClientCard({
         } else {
           toast.error('New project ID not found in response');
         }
-
-        // router.push(`/projects/add-projects?id=${projectId}`);
       } else {
         response.code && toast.error(STATUS_MSG[response.code]);
       }
@@ -884,35 +882,6 @@ export default function ClientCard({
                             },
                           ]),
 
-                      // {
-                      //   label: 'Add Client',
-                      //   icon: (
-                      //     <Image
-                      //       src={images.iconDelete}
-                      //       alt="Add Client"
-                      //       width={16}
-                      //       height={16}
-                      //     />
-                      //   ),
-                      //   onClick: () => setShowClientModal(true),
-                      // },
-
-                      // ...(baseProjectId
-                      //   ? []
-                      //   : [
-                      //       {
-                      //         label: 'Duplicate Project',
-                      //         icon: (
-                      //           <Image
-                      //             src={images.duplicateImage}
-                      //             alt="Duplicate Project"
-                      //             width={16}
-                      //             height={16}
-                      //           />
-                      //         ),
-                      //         onClick: () => fetchDuplicateProject(projectId),
-                      //       },
-                      //     ]),
                       ...(baseProjectId || projectType !== 'single'
                         ? []
                         : [
@@ -929,19 +898,6 @@ export default function ClientCard({
                               onClick: () => fetchDuplicateProject(projectId),
                             },
                           ]),
-
-                      // !baseProjectId ?  {
-                      //   label: 'Duplicate Project',
-                      //   icon: (
-                      //     <Image
-                      //       src={images.duplicateImage}
-                      //       alt="Duplicate Project"
-                      //       width={16}
-                      //       height={16}
-                      //     />
-                      //   ),
-                      //   onClick: () => fetchDuplicateProject(projectId),
-                      // } : "",
                     ]
               }
             />
