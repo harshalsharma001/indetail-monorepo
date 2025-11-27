@@ -93,10 +93,6 @@ export default function AddTeamMembers() {
     }
   };
 
-  const onSubmit = (data) => {
-    console.log('Form Data:', { ...data, isActive, profileImage });
-  };
-
   const handleCancel = () => {
     router.push('/team-members/team-member-list');
   };
@@ -120,8 +116,6 @@ export default function AddTeamMembers() {
         const response = await addMember(formData);
         if (response?.code === STATUS_CODES.SUCCESS) {
           toast.success('Team member added successfully!');
-          // reset();
-          // setProfileImage(null);
           router.push('/team-members/team-member-list');
         } else {
           // response?.code && toast.error(STATUS_MSG[response.code]);
