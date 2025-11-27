@@ -50,8 +50,6 @@ export default function CommonProjectDetails({
     async (id, taskStatus, monthToPreview = '', isFirst = false) => {
       try {
         setIsLoading(true);
-
-        console.log('monthToPreview', monthToPreview);
         const response = await fetchAdminProjectDetails(
           id,
           isMember,
@@ -64,7 +62,6 @@ export default function CommonProjectDetails({
           return;
         }
         if (response?.data?.code === STATUS_CODES.SUCCESS) {
-          console.log('project details response', response);
           setHeaderData(response?.data?.data?.headerData);
           setProjectDetails(response?.data?.data?.timesheetData);
           if (
@@ -73,8 +70,6 @@ export default function CommonProjectDetails({
             const monthsData =
               response?.data?.data?.timesheetData?.repeatingMonths || [];
             setBaseRepeatingMonths(monthsData);
-
-            console.log('months data', monthsData);
             if (response?.data?.data?.timesheetData?.baseProjectId == null) {
               setSelected(''); // reset selected value
             }
