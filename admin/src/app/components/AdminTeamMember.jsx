@@ -170,17 +170,23 @@ const AdminTeamMember = ({ memberId, monthYear, page, isShowMemberLog }) => {
                     key={`${clientIndex}-${projectIndex}`}
                     clientName={client.clientName}
                     project={project.projectTitle}
+                    projectType={project.projectType}
                     tasks={project.tasks}
                     projectNumber={project.projectNumber}
                     estimate={project.estimate}
                     invoice={project.invoice}
                     approvalTypeId={project.approvalTypeId}
-                    projectId={project.projectId}
+                    projectId={
+                      project.baseProjectId
+                        ? project.baseProjectId
+                        : project.projectId
+                    }
                     teamMembers={project.teamMembers}
                     refreshDashboard={getAdminDashboardDetails}
                     memberId={memberId}
                     isProjectActive={project?.isActive}
                     isShowMemberLog={isShowMemberLog}
+                    selectedMonth={selectedMonth}
                   />
                 ))
               )
