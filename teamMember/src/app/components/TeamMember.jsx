@@ -214,12 +214,18 @@ const TeamMember = () => {
                     estimate={project.estimate}
                     invoice={project.invoice}
                     approvalTypeId={project.approvalTypeId}
-                    projectId={project.projectId}
+                    // projectId={project.projectId}
+                    projectId={
+                      project.baseProjectId
+                        ? project.baseProjectId
+                        : project.projectId
+                    }
                     // creatorId={project.tasks.taskCreatorId}
                     teamMembers={project.teamMembers}
                     refreshDashboard={getMemberDashboardList}
                     isMember={true}
                     addTasksKey={project.addTasks}
+                    selectedMonth={selectedMonth}
                   />
                 ))
               )

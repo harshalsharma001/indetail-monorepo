@@ -737,9 +737,6 @@ export default function ClientCard({
     }
   };
 
-  // const handleProjectClick = (projectId) => {
-  //   router.push(`/project-details/${projectId}`);
-  // };
   const handleProjectClick = (projectId, month) => {
     router.push(`/project-details/${projectId}?month=${month}`);
   };
@@ -784,7 +781,6 @@ export default function ClientCard({
             <span
               className="font-bold cursor-pointer uppercase"
               onClick={() => {
-                console.log('Selected Month before navigation:', selectedMonth);
                 handleProjectClick(projectId, selectedMonth);
               }}
             >

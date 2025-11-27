@@ -133,9 +133,9 @@ export default function SingleProject({ id, currentStatus }) {
 
   useEffect(() => {
     if (projectId) {
-      getClientProjectsDetails(projectId, repeatingMonth);
+      getClientProjectsDetails(projectId, taskStatus, repeatingMonth);
     }
-  }, [projectId, repeatingMonth, getClientProjectsDetails]);
+  }, [projectId, taskStatus, repeatingMonth, getClientProjectsDetails]);
 
   // dynamic matrix card data
   const matrixMetrics = [
