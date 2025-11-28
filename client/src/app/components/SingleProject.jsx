@@ -227,6 +227,7 @@ export default function SingleProject({ id, currentStatus }) {
     }
   };
   const statuses = [
+    { label: 'All Tasks', value: '', color: '#ffffff' },
     { label: 'Pending', value: 'pending', color: '#e0f2f9' },
     { label: 'In Progress', value: 'in-progress', color: '#EAEAEA' },
     { label: 'Completed', value: 'completed', color: '#E6EFB5' },
@@ -414,7 +415,7 @@ export default function SingleProject({ id, currentStatus }) {
 
                   {activeTab === 'TIMESHEET' && (
                     <div className="flex-1 flex justify-center items-center flex-wrap gap-x-4 gap-y-2">
-                      <button
+                      {/* <button
                         onClick={() => onStatusChange(null)}
                         className={`text-xs ${
                           currentStatus === null
@@ -423,10 +424,11 @@ export default function SingleProject({ id, currentStatus }) {
                         }`}
                       >
                         All Tasks
-                      </button>
+                      </button> */}
 
                       {statuses.map(({ label, value, color }) => {
-                        const isActive = currentStatus === value;
+                        const isActive = taskStatus === value;
+
                         return (
                           <button
                             key={value}

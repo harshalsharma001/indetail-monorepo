@@ -23,6 +23,7 @@ const ProjectTabs = ({
   const [copied, setCopied] = useState(false);
 
   const statuses = [
+    { label: 'All Tasks', value: '', color: '#ffffff' },
     { label: 'Pending', value: 'pending', color: '#e0f2f9' },
     { label: 'In Progress', value: 'in-progress', color: '#EAEAEA' },
     { label: 'Completed', value: 'completed', color: '#E6EFB5' },
@@ -105,7 +106,7 @@ const ProjectTabs = ({
         {/* Task Status Filter */}
         {activeTab === 'TIMESHEET' && (
           <div className="flex-1 flex justify-center items-center flex-wrap gap-x-4 gap-y-2">
-            <button
+            {/* <button
               onClick={() => onStatusChange(null)}
               className={`text-xs ${
                 currentStatus === null
@@ -114,7 +115,7 @@ const ProjectTabs = ({
               }`}
             >
               All Tasks
-            </button>
+            </button> */}
 
             {statuses.map(({ label, value, color }) => {
               const isActive = currentStatus === value;
