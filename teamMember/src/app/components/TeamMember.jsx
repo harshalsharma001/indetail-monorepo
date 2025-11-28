@@ -10,7 +10,7 @@ import {
   STATUS_CODES,
   UserContext,
 } from '@in-detail/shared';
-import React, { useContext, useEffect, useRef, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { fetchMemberDashboardList } from '../../../../shared/src/services/APIClient';
 import { formatDate } from '../../../../shared/src/commonFunction/CommonFunction';
 import dayjs from 'dayjs';
@@ -45,7 +45,6 @@ const TeamMember = () => {
     } else {
       formattedValue = dayjs(date).format('YYYY-MM');
     }
-
     setSelectedMonth(formattedValue);
     setCurrentPage(1);
   };
@@ -177,7 +176,7 @@ const TeamMember = () => {
                     className="w-4 h-4 rounded-full border border-[#c4c4c4] flex items-center justify-center"
                     style={{ backgroundColor: color }}
                   >
-                    {!isAll && isActive && (
+                    {isActive && (
                       <div className="w-2 h-2 rounded-full bg-black" />
                     )}
                   </div>
@@ -236,7 +235,7 @@ const TeamMember = () => {
             )}
           </div>
 
-          <div className="flex w-full px-3 sm:px-8 ">
+          <div className="flex w-full px-3 sm:px-8">
             <Pagination
               totalRecords={totalRecords}
               limit={limit}

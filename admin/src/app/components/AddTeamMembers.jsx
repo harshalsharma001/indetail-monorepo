@@ -75,6 +75,9 @@ export default function AddTeamMembers() {
     getSettingsRate();
   }, []);
 
+  const onSubmit = (data) => {
+    console.log('Form Data:', { ...data, isActive, profileImage });
+  };
   const searchParams = useSearchParams();
   const source = searchParams.get('source');
   const isFromAdmin = source === 'add';
@@ -413,7 +416,10 @@ export default function AddTeamMembers() {
                         value={rate}
                         onChange={(e) => {
                           setRate(e.target.value);
-                          setValue('hourlyRate', e.target.value);
+                          setValue('hourlyRate', e.target.value, {
+                            shouldValidate: true,
+                            shouldDirty: true,
+                          });
                         }}
                       >
                         <option value="">Select Hourly Rate</option>
