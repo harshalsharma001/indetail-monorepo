@@ -157,7 +157,7 @@ const AdminTeamMember = ({ memberId, monthYear, page, isShowMemberLog }) => {
               }
               loggedHoursPercentage={dashboardHeaderData?.loggedHoursPercentage}
               title={`${dashboardHeaderData?.projectsCount || 0} Projects - ${
-                dashboardHeaderData?.TasksCount || 0
+                dashboardHeaderData?.tasksCount || 0
               } Tasks`}
             />
           </div>
