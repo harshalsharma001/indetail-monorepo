@@ -239,7 +239,7 @@ export default function AddTeamMembers() {
             </div>
 
             <div className="bg-[#F5F5F5] rounded-[6px] p-4 sm:p-6 w-full max-w-[904px] relative mt-4">
-              <form onSubmit={handleSubmit(onSubmit)}>
+              <form>
                 <div className="mb-6">
                   <h2
                     className="text-[14px] font-bold text-[#217093] mb-6"
@@ -413,7 +413,10 @@ export default function AddTeamMembers() {
                         value={rate}
                         onChange={(e) => {
                           setRate(e.target.value);
-                          setValue('hourlyRate', e.target.value);
+                          setValue('hourlyRate', e.target.value, {
+                            shouldValidate: true,
+                            shouldDirty: true,
+                          });
                         }}
                       >
                         <option value="">Select Hourly Rate</option>
