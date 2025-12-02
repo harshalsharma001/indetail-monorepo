@@ -75,9 +75,6 @@ export default function AddTeamMembers() {
     getSettingsRate();
   }, []);
 
-  const onSubmit = (data) => {
-    console.log('Form Data:', { ...data, isActive, profileImage });
-  };
   const searchParams = useSearchParams();
   const source = searchParams.get('source');
   const isFromAdmin = source === 'add';
@@ -242,7 +239,7 @@ export default function AddTeamMembers() {
             </div>
 
             <div className="bg-[#F5F5F5] rounded-[6px] p-4 sm:p-6 w-full max-w-[904px] relative mt-4">
-              <form onSubmit={handleSubmit(onSubmit)}>
+              <form>
                 <div className="mb-6">
                   <h2
                     className="text-[14px] font-bold text-[#217093] mb-6"
