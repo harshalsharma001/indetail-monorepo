@@ -63,7 +63,7 @@ export default function CommonProjectDetails({
   const [headerData, setHeaderData] = useState({});
   const [projectDetails, setProjectDetails] = useState({});
 
-  const [taskStatus, setTaskStatus] = useState(null);
+  const [taskStatus, setTaskStatus] = useState('');
   const [baseRepeatingMonths, setBaseRepeatingMonths] = useState([]);
 
   const [selected, setSelected] = useState('');
